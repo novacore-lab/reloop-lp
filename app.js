@@ -1,7 +1,6 @@
 (() => {
 'use strict';
 const lineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
-const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileNavigation = document.getElementById('mobile-navigation');
@@ -31,10 +30,6 @@ mobileNavigation.addEventListener('click',event=>{
 mobileLayout.addEventListener('change',event=>{if(!event.matches) closeNavigation();});
 
 document.querySelectorAll('.line-return').forEach(a => a.href=lineUrl);
-document.querySelectorAll('.application-link').forEach(a=>{
-  a.href=bookingUrl;
-  a.rel='noreferrer';
-});
 
 const videoUrl='https://videos.pexels.com/video-files/31387241/13393574_1920_1080_30fps.mp4';
 const scenes={
