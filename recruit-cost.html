@@ -11,6 +11,7 @@
   <meta property="og:description" content="掲載料と応募対応の時間、面接につながった件数を並べて、次の募集方法を考えます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/recruit-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
+  <script defer src="recruit-cost.js?v=20261203-interviews"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
     .recruit-header { background: var(--mint); padding-block: clamp(28px, 5vw, 52px); }
@@ -21,6 +22,11 @@
     .recruit-guide ul { margin-block: 12px; padding-left: 1.3em; }
     .recruit-guide a:not(.button), .recruit-header a { text-decoration: underline; text-underline-offset: .2em; }
     .recruit-example { margin-block: 12px; padding: 14px; background: var(--mint); border-radius: 8px; }
+    .recruit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 16px; }
+    .recruit-fields label { display: grid; gap: 4px; font-weight: 600; }
+    .recruit-fields input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; font: inherit; }
+    .recruit-fields input:focus-visible, #recruit-calculator button:focus-visible { outline: 3px solid #b56b1d; outline-offset: 3px; }
+    #recruit-result { margin-block: 12px; font-weight: 700; }
     .recruit-contact .button { margin-top: 12px; }
   </style>
 </head>
@@ -54,6 +60,17 @@
     <section aria-labelledby="examples">
       <h2 id="examples">面接1件にかかった費用を比べる</h2>
       <p class="recruit-example">仮例。掲載料が19,800円で面接が3件なら、掲載料は1件あたり6,600円です。同じ掲載料で面接が1件なら19,800円です。</p>
+      <form id="recruit-calculator">
+        <p>同じ求人の掲載期間の数字を入れてください。費用は税込か税抜にそろえ、同じ人との面接が複数回あっても1人として数えます。店内の応募対応や面接の人件費はこの試算に含めません。</p>
+        <div class="recruit-fields">
+          <label>掲載料（円）<input id="recruit-ad-cost" type="number" min="0" max="100000000" step="1" value="19800" required></label>
+          <label>スカウトなどの追加費用（円）<input id="recruit-extra-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
+          <label>応募した人数<input id="recruit-applicants" type="number" min="0" max="1000000" step="1" value="6" required></label>
+          <label>面接を実施した人数<input id="recruit-interviewed" type="number" min="0" max="1000000" step="1" value="3" required></label>
+        </div>
+        <button class="button outline" type="submit" disabled>応募・面接1人あたりの費用を計算する</button>
+        <p id="recruit-result" role="status" aria-atomic="true"></p>
+      </form>
       <p>掲載期間と募集職種が近い回で比べれば、どこを変えるべきか見えやすくなります。面接が0件のときは費用と件数をそのまま残し、次の募集では求人文や応募後の連絡など、見直す点を一つ決めてください。</p>
     </section>
     <aside class="katteni-offer recruit-contact" id="consult" aria-labelledby="recruit-contact-title">
