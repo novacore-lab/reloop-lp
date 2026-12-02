@@ -7,6 +7,7 @@
   const minutesAfter = form.querySelector('#minutes-after');
   const hourlyCost = form.querySelector('#hourly-cost');
   const toolFee = form.querySelector('#tool-fee');
+  const planStatus = form.querySelector('#plan-selection-status');
   const format = new Intl.NumberFormat('ja-JP');
   const formatMinutes = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
 
@@ -53,9 +54,22 @@
     target.textContent = threshold + estimate;
   });
 
-  form.addEventListener('input', () => {
+  function clearEstimate() {
     output.textContent = '';
     target.textContent = '';
+  }
+
+  form.addEventListener('input', clearEstimate);
+  toolFee.addEventListener('input', () => { planStatus.textContent = ''; });
+  document.querySelectorAll('[data-plan-fee]').forEach(button => {
+    button.addEventListener('click', () => {
+      const fee = Number(button.dataset.planFee);
+      toolFee.valueAsNumber = fee;
+      clearEstimate();
+      form.querySelector('h3').focus();
+      planStatus.textContent = `${button.dataset.planName}プランの月額${format.format(fee)}円を入れました。`;
+    });
+    button.hidden = false;
   });
   form.querySelector('button[type="submit"]').disabled = false;
 })();
