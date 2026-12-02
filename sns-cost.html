@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js"></script>
+  <script defer src="sns-cost.js?v=20261203-break-even"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -39,6 +39,8 @@
     .cost-fields label { display: grid; gap: 4px; font-weight: 600; }
     .cost-fields input { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: inherit; border: 1px solid var(--muted); border-radius: 6px; background: #fff; }
     .cost-result { margin-block: 12px; font-weight: 700; }
+    .cost-estimate p:empty { display: none; }
+    .cost-estimate p + p { margin-top: 4px; }
     .trial-steps { margin-top: 14px; }
     .trial-steps summary { font-weight: 700; cursor: pointer; }
   </style>
@@ -84,9 +86,13 @@
           <label>比較するツールの月額（税込・円）<input id="tool-fee" type="number" min="0" step="1" value="10978" required></label>
         </div>
         <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
-        <p class="cost-result" id="cost-result" role="status"></p>
+        <div class="cost-estimate" role="status" aria-atomic="true">
+          <p class="cost-result" id="cost-result"></p>
+          <p id="cost-break-even"></p>
+        </div>
         <p>月額の例はカッテニ週1プラン（動画月4本）です。<a href="#plans">プランごとの料金</a>を見て、使う本数に合う料金を入れてください。広告費や既存アプリ代の差はこの試算に含まれません。</p>
-        <p>見積もった作業時間をお店の写真で確かめたい方は、<a href="#consult">14日間の無料体験の条件へ</a>進んでください。</p>
+        <p>短縮できる時間を確かめたい方は、お店の写真で1本試して、撮影から投稿前の確認までにかかった時間を計ってみてください。</p>
+        <p><a href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">【PR】カッテニを14日間無料で試す</a>（初回・カード登録あり）。<a href="#consult">体験後の料金と解約方法</a></p>
         <noscript><p>計算フォームを使えない場合は、上の試算例を参考にしてください。</p></noscript>
       </form>
     </section>

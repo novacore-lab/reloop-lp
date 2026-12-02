@@ -1,33 +1,56 @@
 (() => {
   const form = document.querySelector('#cost-calculator');
   const output = form.querySelector('#cost-result');
+  const target = form.querySelector('#cost-break-even');
   const monthlyVideos = form.querySelector('#videos-per-month');
   const minutesBefore = form.querySelector('#minutes-before');
   const minutesAfter = form.querySelector('#minutes-after');
   const hourlyCost = form.querySelector('#hourly-cost');
   const toolFee = form.querySelector('#tool-fee');
   const format = new Intl.NumberFormat('ja-JP');
+  const formatMinutes = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const laborDifference = (minutesAfter.valueAsNumber - minutesBefore.valueAsNumber)
-      * monthlyVideos.valueAsNumber * hourlyCost.valueAsNumber / 60;
-    const monthlyDifference = Math.round(toolFee.valueAsNumber + laborDifference);
+    const videos = monthlyVideos.valueAsNumber;
+    const hourly = hourlyCost.valueAsNumber;
+    const fee = toolFee.valueAsNumber;
+    const savedMinutes = minutesBefore.valueAsNumber - minutesAfter.valueAsNumber;
+    const monthlyDifference = Math.round(fee - savedMinutes * videos * hourly / 60);
+    target.textContent = '';
 
-    if (!Number.isSafeInteger(monthlyDifference)) {
+    if (!Number.isSafeInteger(monthlyDifference) || videos < 1) {
       output.textContent = '入力した数字を確認してください。';
       return;
     }
 
     if (monthlyDifference === 0) {
       output.textContent = '月の費用は、今とほぼ同じになる試算です。';
-      return;
+    } else {
+      const change = monthlyDifference > 0 ? '増える' : '下がる';
+      output.textContent = `今と比べて、月の費用は約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
     }
 
-    const change = monthlyDifference > 0 ? '増える' : '下がる';
-    output.textContent = `今と比べて、月の費用は約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
+    if (fee === 0) return;
+    if (hourly === 0) {
+      target.textContent = '作業費を0円とした場合、時間を短縮しても月額料金分の費用は減りません。';
+      return;
+    }
+    const requiredMinutes = Math.ceil(fee * 600 / hourly / videos) / 10;
+    const threshold = `月額料金を作業時間だけで回収する目安は、1本あたり約${formatMinutes.format(requiredMinutes)}分の短縮です。`;
+    if (requiredMinutes > minutesBefore.valueAsNumber) {
+      target.textContent = threshold + 'いまの作業時間をすべて削っても届かない試算です。';
+      return;
+    }
+    const estimate = savedMinutes === 0
+      ? '入力した条件では作業時間は同じです。'
+      : `入力した条件では1本あたり${format.format(Math.abs(savedMinutes))}分${savedMinutes < 0 ? '長く' : '短く'}なります。`;
+    target.textContent = threshold + estimate;
   });
 
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', () => {
+    output.textContent = '';
+    target.textContent = '';
+  });
   form.querySelector('button[type="submit"]').disabled = false;
 })();
