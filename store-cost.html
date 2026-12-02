@@ -11,6 +11,7 @@
   <meta property="og:description" content="毎月の支払額、契約の見直し時期、切替費用をひとつずつ確かめる方法。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/store-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
+  <script defer src="payment-cost.js"></script>
   <style>
     .store-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
     .store-hero { background: var(--mint); padding-block: clamp(1.8rem, 5vw, 3.5rem); }
@@ -25,6 +26,10 @@
     .store-wrap a:not(.button) { text-decoration: underline; text-underline-offset: .2em; }
     .store-guide .button { margin-block-start: .9rem; }
     .store-example { background: var(--mint); border-radius: .55rem; padding: .9rem 1rem; }
+    .payment-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem 1rem; margin-block: .9rem; }
+    .payment-fields label { display: grid; gap: .2rem; }
+    .payment-fields input { min-width: 0; width: 100%; min-height: 44px; padding: .4rem .65rem; border: 1px solid var(--muted); border-radius: .4rem; font: inherit; }
+    #payment-result:not(:empty) { margin-block: .9rem; padding: .7rem; background: var(--mint); border-radius: .4rem; }
   </style>
 </head>
 <body>
@@ -43,7 +48,7 @@
       <dl>
         <dt>電気・ガス</dt><dd>基本料金、使用量、単価を確認します。営業時間や季節が近い月を比べます。</dd>
         <dt>電話・インターネット</dt><dd>回線ごとの月額、端末の残債、使っているオプションを分けます。</dd>
-        <dt>予約・レジ・決済</dt><dd>月額と1件ごとの手数料に、電話対応やレジ締めの時間を加えて考えます。</dd>
+        <dt>予約・レジ・決済</dt><dd>月額と1件ごとの手数料に、電話対応やレジ締めの時間を加えて考えます。 <a href="#payment-cost">店舗の決済費を試算する</a></dd>
         <dt>求人・採用</dt><dd>掲載料に加え、応募対応や面接の時間を確認します。 <a href="recruit-cost.html">求人費の比べ方</a></dd>
         <dt>SNS・販促</dt><dd>外注費やアプリ代、撮影・編集・投稿確認に使った時間を書き出します。 <a href="sns-cost.html">SNS運用費の試算を見る（PRを含む）</a></dd>
         <dt>仕入れ・消耗品</dt><dd>単価と廃棄の量を分けます。購入量や仕入れ先を変える場合は、品質や欠品時の対応を確認します。</dd>
@@ -54,6 +59,26 @@
       <h2 id="total">1年の総額で、切替費用まで比べる</h2>
       <p>月額の差を12か月分にして、初期費用・解約費用を差し引きます。使える機能、契約期間、利用量が近い条件で比べてください。</p>
       <p class="store-example">月18,000円から月10,000円に変更し、切替に24,000円かかる場合。月額の差は8,000円なので、3か月で切替費用を回収し、1年では72,000円の差になります。月額が一定で、他の手数料がない場合の試算です。</p>
+    </section>
+    <section aria-labelledby="payment-cost">
+      <h2 id="payment-cost">キャッシュレス決済費を、1年分で試算する</h2>
+      <p>月のキャッシュレス決済額と、現在・切替後の手数料率や月額費用を入れます。入力欄の数字は一例です。</p>
+      <form id="payment-cost-form">
+        <div class="payment-fields">
+          <label>月のキャッシュレス決済額（円）<input id="payment-sales" type="number" required min="0" max="1000000000" step="1" value="500000"></label>
+          <label>現在の手数料率（%）<input id="payment-current-rate" type="number" required min="0" max="100" step="0.01" value="3.25"></label>
+          <label>切替後の手数料率（%）<input id="payment-new-rate" type="number" required min="0" max="100" step="0.01" value="2.75"></label>
+          <label>現在のその他月額費用（円）<input id="payment-current-monthly" type="number" required min="0" max="1000000000" step="1" value="0"></label>
+          <label>切替後のその他月額費用（円）<input id="payment-new-monthly" type="number" required min="0" max="1000000000" step="1" value="1000"></label>
+          <label>端末代・解約料などの切替費用（円）<input id="payment-switching" type="number" required min="0" max="1000000000" step="1" value="6000"></label>
+        </div>
+        <button class="button outline" type="submit" disabled>月額と初年度の差を計算する</button>
+        <p id="payment-result" role="status"></p>
+        <noscript><p>試算例の条件では、現在は月16,250円、切替後は月14,750円です。初年度は切替費用込みで12,000円下がります。</p></noscript>
+      </form>
+      <p>カードやQRなどで料率が違う場合、決済方法ごとの売上と手数料を確認してください。今の平均料率の目安は、明細の決済手数料合計をキャッシュレス決済額で割って100を掛けて求めます。試算では同じ売上が12か月続くと仮定し、入金の間隔や手数料の細かい端数は個別に確認します。</p>
+      <p>見積もりを確認する際の公式料金表。 <a href="https://stores.fun/payments/pricing">STORES 決済</a> · <a href="https://squareup.com/jp/ja/payments/our-fees">Square</a></p>
+      <p><a href="#line-consult">決済費の見直しを公式LINEで相談する</a></p>
     </section>
     <section id="line-consult" aria-labelledby="line-consult-title">
       <h2 id="line-consult-title">見直したい費用をLINEで相談する</h2>
