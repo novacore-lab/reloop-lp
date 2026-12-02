@@ -37,10 +37,17 @@
   submit.disabled = false;
 
   const source = new URLSearchParams(window.location.search).get('from');
-  if (source === 'threads-pickup') {
-    const consultation = document.querySelector('#line-order-consult');
-    const draft = new URL(consultation.href);
-    draft.search = encodeURIComponent('Threads向けの受取枠・注文受付の試算ページを見ました。今の受付方法を見直したいです。');
-    consultation.href = draft.href;
-  }
+  const consultationSources = new Map([
+    ['threads-pickup', ['#line-order-consult', 'Threads向けの受取枠・注文受付の試算ページを見ました。今の受付方法を見直したいです。']],
+    ['threads-reservation', ['#line-reservation-consult', 'Threadsで予約窓口の切替の投稿を見ました。予約窓口の移行を相談したいです。今の受付方法：']],
+    ['x-reservation', ['#line-reservation-consult', 'Xで予約窓口の切替の投稿を見ました。予約窓口の移行を相談したいです。今の受付方法：']],
+  ]);
+  const sourceDetails = consultationSources.get(source);
+  if (!sourceDetails) return;
+  const [selector, message] = sourceDetails;
+  const consultation = document.querySelector(selector);
+  if (!consultation) return;
+  const draft = new URL(consultation.href);
+  draft.search = encodeURIComponent(message);
+  consultation.href = draft.href;
 })();
