@@ -30,7 +30,9 @@
     .plan-table tbody td { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .cost-guide ol { margin: 10px 0; padding-left: 1.4em; }
     .cost-example { padding: 16px; background: var(--mint); border-radius: 8px; }
-    .cost-shortcut { margin-top: 8px; }
+    .trial-entry { margin: 0; }
+    .trial-entry .katteni-offer-actions { align-items: center; }
+    .trial-entry .trial-entry-details { color: var(--deep); font-weight: 600; }
     .cost-calculator { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
     .cost-calculator h3 { margin-top: 0; }
     .cost-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 14px; }
@@ -50,8 +52,15 @@
     </div>
   </header>
   <main class="cost-guide cost-wrap">
-    <p class="katteni-offer-label">【PR】この記事には紹介リンクが含まれます。</p>
-    <p class="cost-shortcut"><a href="#consult">14日間の無料体験・利用条件を見る</a></p>
+    <aside class="katteni-offer trial-entry" aria-labelledby="trial-entry-title">
+      <p class="katteni-offer-label">【PR】カッテニ</p>
+      <h2 id="trial-entry-title">お店の写真で、まず動画を1本作ってみる</h2>
+      <p class="katteni-offer-terms">初めての方は、紹介リンクからブラウザで登録すると14日間で動画を3本まで試せます。カード登録が必要です。期間内に解約すれば請求はありません。継続すると選んだプランの料金が自動で請求されます。</p>
+      <div class="katteni-offer-actions">
+        <a class="button" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
+        <a class="trial-entry-details" href="#plans">料金と投稿上限を見る</a>
+      </div>
+    </aside>
     <section aria-labelledby="compare">
       <h2 id="compare">外注費と、店内に残る作業を一緒に見る</h2>
       <p>普段の投稿を1本選び、素材集め・文章作成・編集・公開前の確認に使った時間を書き出してください。月の投稿本数を掛けると、店内で使っている時間の目安が分かります。</p>
@@ -83,6 +92,7 @@
     </section>
     <section aria-labelledby="trial">
       <h2 id="trial">14日間で何を試すか決める</h2>
+      <p>最初は、料理の写真と、正しいメニュー名・価格を用意します。投稿文や動画を確認し、公開に進む前に内容と、店内に残った作業時間を見てみましょう。</p>
       <ol>
         <li><strong>定番メニュー。</strong> すでにある写真を使って、文章や動画の直しが何回必要かを確認する。</li>
         <li><strong>仕込みや店内の様子。</strong> 短い動画を使い、素材の準備から確認までの時間を計る。</li>
@@ -122,6 +132,7 @@
           <li>プランを選ぶ画面で、無料体験が14日間と表示されていることを確認します。紹介コードが入っていなければ、体験を始める前に紹介ガイドに沿って入力します。</li>
           <li>カードを登録すると無料体験が始まります。スマホで使う場合は、そのあとアプリで登録時と同じアカウントにログインします。</li>
         </ol>
+        <p>ブラウザから登録した方は、ブラウザ版の「設定」→「プラン管理」で解約できます。同じ画面で解約を受け付けた表示を確認できます。 <a href="https://katteni-app.com/faq">公式の解約手順を見る</a></p>
       </details>
     </aside>
     <p><a href="recruit-cost.html">飲食店の求人費の比べ方を見る</a></p>
