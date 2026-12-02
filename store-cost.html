@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/store-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="payment-cost.js"></script>
-  <script defer src="order-cost.js?v=20261203"></script>
+  <script defer src="order-cost.js?v=20261203-annual"></script>
   <style>
     .store-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
     .store-hero { background: var(--mint); padding-block: clamp(1.8rem, 5vw, 3.5rem); }
@@ -89,7 +89,7 @@
       <p>電話やメッセージで注文を受けているお店は、まず1週間、注文の確認・転記・日時変更にかかった時間を記録します。注文を受け損ねた件数も、分かる範囲で別に数えておきます。</p>
       <p>注文システムを検討するなら、月額に決済手数料と、店に残る作業の費用を加えます。導入費や端末代がかかる場合は初年度に含めます。</p>
       <form id="order-cost-form">
-        <h3>受付時間と月の費用差を試算する</h3>
+        <h3>受付時間と、月・初年度の費用差を試算する</h3>
         <p>初期値は仮の例です。変更後にも残る確認や入力の時間と、増減する手数料を含めてください。</p>
         <div class="cost-fields">
           <label>月の注文件数（件）<input id="order-count" type="number" min="0" max="1000000" step="1" value="90" required></label>
@@ -97,13 +97,14 @@
           <label>変更後に残る受付時間（1件・分）<input id="order-minutes-after" type="number" min="0" max="180" step="1" value="2" required></label>
           <label>作業1時間の費用（円）<input id="order-hourly-cost" type="number" min="0" max="100000" step="1" value="2000" required></label>
           <label>月額料・手数料の増減（円）<input id="order-added-monthly" type="number" min="-1000000" max="1000000" step="1" value="10000" required></label>
+          <label>初回だけかかる導入費・端末代（円）<input id="order-setup-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
         </div>
-        <p>月額料や手数料が下がる場合は、差額をマイナスで入力してください。</p>
+        <p>月額料や手数料が下がる場合は、差額をマイナスで入力してください。導入費や端末代がなければ0円のままで試算できます。</p>
         <button class="button outline" type="submit" disabled>受付時間と費用差を計算する</button>
         <p class="cost-result" id="order-result" role="status"></p>
-        <noscript><p>試算例では月7時間30分の削減で、1時間2,000円なら15,000円相当です。費用が月10,000円増える場合、作業時間を含めた費用は月5,000円下がります。</p></noscript>
+        <noscript><p>試算例では月7時間30分の削減で、1時間2,000円なら15,000円相当です。費用が月10,000円増える場合、作業時間を含めた費用は月5,000円下がります。導入費が36,000円なら、同じ条件が続いた場合の初年度の差は24,000円です。</p></noscript>
       </form>
-      <p>作業時間を金額に換算した月単位の試算です。勤務時間を変えず、浮いた時間を別の作業に使う場合は、その時間の目安として見てください。</p>
+      <p>作業時間を金額に換算します。初年度は月の条件が12か月続くとした試算です。勤務時間を変えず、浮いた時間を別の作業に使う場合は、その時間の目安として見てください。</p>
       <p>忙しい時間帯に試すなら、売り切れの表示、受け取れる時刻、厨房へ注文が届くかを優先して確認します。集客も担う予約・配達サービスを使っている場合は、そこから入る新規注文の価値も合わせて考えてください。</p>
       <p>LINEに「注文受付」の相談文が入ります。今の受付方法と、分かる範囲で月の注文件数を書き足してから送信してください。</p>
       <a class="button" id="line-order-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B3%A8%E6%96%87%E5%8F%97%E4%BB%98%E3%81%AE%E8%B2%BB%E7%94%A8%E6%AF%94%E8%BC%83%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E4%BB%8A%E3%81%AE%E5%8F%97%E4%BB%98%E6%96%B9%E6%B3%95%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで注文受付の費用を相談する</a>

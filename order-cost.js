@@ -2,7 +2,7 @@
   const form = document.querySelector('#order-cost-form');
   const output = form.querySelector('#order-result');
   const submit = form.querySelector('button[type="submit"]');
-  const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly']
+  const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
     .map(field => form.querySelector('#order-' + field));
   const number = new Intl.NumberFormat('ja-JP');
 
@@ -13,21 +13,25 @@
     return `${number.format(hours)}時間${remaining ? `${remaining}分` : ''}`;
   }
 
+  function costEffect(amount, period) {
+    if (amount === 0) return '今と同額です';
+    const direction = amount < 0 ? '下がる' : '上がる';
+    return `${period}${number.format(Math.abs(amount))}円${direction}試算です`;
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.checkValidity()) {
       output.textContent = '入力した件数、時間と費用を確認してください。';
       return;
     }
-    const [count, minutesBefore, minutesAfter, hourlyCost, addedMonthly] = fields.map(field => field.valueAsNumber);
+    const [count, minutesBefore, minutesAfter, hourlyCost, addedMonthly, setupCost] = fields.map(field => field.valueAsNumber);
     const before = count * minutesBefore;
     const after = count * minutesAfter;
     const timeCostChange = (after - before) * hourlyCost / 60;
-    const costChange = addedMonthly + Math.sign(timeCostChange) * Math.round(Math.abs(timeCostChange));
-    const costEffect = costChange === 0
-      ? '今と同額です'
-      : `月${number.format(Math.abs(costChange))}円${costChange < 0 ? '下がる' : '上がる'}試算です`;
-    output.textContent = `受付時間は月${duration(before)}から月${duration(after)}。作業時間を含めた費用は${costEffect}。`;
+    const monthlyChange = addedMonthly + Math.sign(timeCostChange) * Math.round(Math.abs(timeCostChange));
+    const firstYearChange = monthlyChange * 12 + setupCost;
+    output.textContent = `受付時間は月${duration(before)}から月${duration(after)}。作業時間を含めた費用は${costEffect(monthlyChange, '月')}。導入費を含む初年度の費用は${costEffect(firstYearChange, '')}。`;
   });
   form.addEventListener('input', () => { output.textContent = ''; });
   submit.disabled = false;
