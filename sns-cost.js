@@ -112,4 +112,11 @@
   });
   updatePlanFee();
   form.querySelector('button[type="submit"]').disabled = false;
+
+  if (new URLSearchParams(window.location.search).get('from') === 'restaurant-diagnosis') {
+    const consultation = document.querySelector('#sns-cost-consultation');
+    const url = new URL(consultation.href);
+    url.searchParams.set('source', 'reloop_diagnosis_sns');
+    consultation.href = url.href;
+  }
 })();
