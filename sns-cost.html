@@ -11,6 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
+  <script defer src="sns-cost.js"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -28,6 +29,12 @@
     .cost-guide ol { margin: 10px 0; padding-left: 1.4em; }
     .cost-example { padding: 16px; background: var(--mint); border-radius: 8px; }
     .cost-shortcut { margin-top: 8px; }
+    .cost-calculator { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+    .cost-calculator h3 { margin-top: 0; }
+    .cost-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 14px; }
+    .cost-fields label { display: grid; gap: 4px; font-weight: 600; }
+    .cost-fields input { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: inherit; border: 1px solid var(--muted); border-radius: 6px; background: #fff; }
+    .cost-result { margin-block: 12px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -53,15 +60,31 @@
         </tbody>
       </table>
       <p class="cost-example">試算例。お店で1時間を2,000円と見積もるなら、月額10,978円のツール料金を作業時間だけで回収するには、月に約5時間半の削減が目安です。撮影や確認に残る時間を含めて、自店の数字で比べてください。</p>
+      <form class="cost-calculator" id="cost-calculator">
+        <h3>店内に残る作業を入れて試算する</h3>
+        <p>入力欄は例です。撮影・確認・手直しも作業時間に入れてください。ツールの月額と店内作業費を比べます。</p>
+        <div class="cost-fields">
+          <label>月に作る動画（本）<input id="videos-per-month" type="number" min="1" step="1" value="4" required></label>
+          <label>現在の作業時間（1本・分）<input id="minutes-before" type="number" min="0" step="1" value="90" required></label>
+          <label>ツール利用時に残る作業時間（1本・分）<input id="minutes-after" type="number" min="0" step="1" value="30" required></label>
+          <label>作業費（1時間・円）<input id="hourly-cost" type="number" min="0" step="1" value="2000" required></label>
+          <label>比較するツールの月額（税込・円）<input id="tool-fee" type="number" min="0" step="1" value="10978" required></label>
+        </div>
+        <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
+        <p class="cost-result" id="cost-result" role="status"></p>
+        <p>月額の例はカッテニ週1プラン（動画月4本）です。使う本数に合う料金を入れてください。広告費や既存アプリ代の差はこの試算に含まれません。</p>
+        <noscript><p>計算フォームを使えない場合は、上の試算例を参考にしてください。</p></noscript>
+      </form>
     </section>
     <section aria-labelledby="trial">
-      <h2 id="trial">14日間で、自店の素材から3本を試す</h2>
+      <h2 id="trial">14日間で何を試すか決める</h2>
       <ol>
         <li><strong>定番メニュー。</strong> すでにある写真を使って、文章や動画の直しが何回必要かを確認する。</li>
         <li><strong>仕込みや店内の様子。</strong> 短い動画を使い、素材の準備から確認までの時間を計る。</li>
         <li><strong>営業日の案内。</strong> 営業時間や定休日を店側で確認し、投稿予約までの手順を確かめる。</li>
       </ol>
-      <p>続けるかどうかは、投稿本数と削減できた時間、手直しの量を見て判断します。カッテニの週1プランは動画が月4本で、月額10,978円（税込、2026年12月2日確認）です。最新の料金・本数は申込画面でご確認ください。 <a href="https://katteni-app.com/faq">カッテニ公式の料金・利用条件</a></p>
+      <p>台本ができた時点で1本に数えられ、作り直しも1本分です。無料体験の最初は素材がそろっている動画を選び、残った作業時間を上の試算に入れてみてください。</p>
+      <p>カッテニの週1プランは動画が月4本で、月額10,978円（税込、2026年12月2日確認）です。最新の料金・本数は申込画面でご確認ください。 <a href="https://katteni-app.com/faq">カッテニ公式の料金・利用条件</a></p>
     </section>
     <aside class="katteni-offer" id="consult" aria-labelledby="consult-title">
       <p class="katteni-offer-label">【PR】カッテニ</p>
