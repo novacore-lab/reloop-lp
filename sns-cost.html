@@ -26,6 +26,8 @@
     .cost-guide th, .cost-guide td { padding: 8px; border: 1px solid var(--line); text-align: start; }
     .cost-guide thead { background: var(--mint); }
     .cost-guide tbody th { min-width: 5em; }
+    .plan-table tbody th { min-width: 3rem; }
+    .plan-table tbody td { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .cost-guide ol { margin: 10px 0; padding-left: 1.4em; }
     .cost-example { padding: 16px; background: var(--mint); border-radius: 8px; }
     .cost-shortcut { margin-top: 8px; }
@@ -75,6 +77,7 @@
         <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
         <p class="cost-result" id="cost-result" role="status"></p>
         <p>月額の例はカッテニ週1プラン（動画月4本）です。<a href="#plans">プランごとの料金</a>を見て、使う本数に合う料金を入れてください。広告費や既存アプリ代の差はこの試算に含まれません。</p>
+        <p>見積もった作業時間をお店の写真で確かめたい方は、<a href="#consult">14日間の無料体験の条件へ</a>進んでください。</p>
         <noscript><p>計算フォームを使えない場合は、上の試算例を参考にしてください。</p></noscript>
       </form>
     </section>
@@ -88,15 +91,15 @@
       <p>台本ができた時点で1本に数えられ、作り直しも1本分です。無料体験の最初は素材がそろっている動画を選び、残った作業時間を上の試算に入れてみてください。</p>
     </section>
     <section aria-labelledby="plans">
-      <h2 id="plans">作りたい動画の本数で月額を比べる</h2>
-      <p>体験で1本作ったら、撮影・手直し・投稿前の確認に残った時間を計り、ひと月に無理なく作れる本数を決めましょう。</p>
-      <table>
-        <caption>カッテニの月払い料金と、生成できる動画の本数</caption>
-        <thead><tr><th scope="col">プラン</th><th scope="col">動画の本数</th><th scope="col">月額（税込）</th></tr></thead>
+      <h2 id="plans">動画の本数と投稿回数で月額を比べる</h2>
+      <p>ひと月に作りたい動画の本数と、SNSに出したい投稿の回数をそれぞれ数えてみましょう。カッテニはInstagram、TikTok、YouTube、Facebook、Threads、Xに対応しています。</p>
+      <table class="plan-table">
+        <caption>カッテニの月払い料金と、動画・投稿の上限</caption>
+        <thead><tr><th scope="col">プラン</th><th scope="col">動画</th><th scope="col">投稿</th><th scope="col">月額（税込）</th></tr></thead>
         <tbody>
-          <tr><th scope="row">週1</th><td>月4本</td><td>10,978円</td></tr>
-          <tr><th scope="row">週3</th><td>月13本</td><td>32,978円</td></tr>
-          <tr><th scope="row">毎日</th><td>月35本</td><td>87,780円</td></tr>
+          <tr><th scope="row">週1</th><td>月4本</td><td>月30回</td><td>10,978円</td></tr>
+          <tr><th scope="row">週3</th><td>月13本</td><td>月60回</td><td>32,978円</td></tr>
+          <tr><th scope="row">毎日</th><td>月35本</td><td>月120回</td><td>87,780円</td></tr>
         </tbody>
       </table>
       <p>月5本だけ作りたい場合は、週1プランに追加チケット1本（税込2,750円）を足して、計13,728円です。作り直しも本数に数えるため、体験中に必要だった本数を参考にしてください。</p>
@@ -107,6 +110,7 @@
       <h2 id="consult-title">カッテニを14日間試す</h2>
       <p>手元にあるお店の写真で1本作り、投稿までにかかる時間を確かめてみてください。</p>
       <p class="katteni-offer-terms">無料体験の対象は初めての方です。紹介ガイドからブラウザで登録すると、14日間で動画3本・スタイル登録1回を試せます。カード登録が必要です。体験期間内に解約すれば請求はありません。継続すると選択したプランの料金が自動で請求されます。</p>
+      <p class="katteni-offer-terms">公式FAQに記載の通常の無料体験は7日間です。14日間の体験は、下の紹介ガイドを開き、申込画面に「14日間」と表示されていることを確かめてから始めてください。</p>
       <div class="katteni-offer-actions">
         <a class="button" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間無料体験の案内を見る</a>
         <a class="button outline" href="https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4?pa1qouoklqink=%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%9B%B8%E8%AB%87%EF%BC%88SNS%E6%8A%95%E7%A8%BF%2B%E5%8B%95%E7%94%BB%EF%BC%89&amp;source=reloop_sns_cost">SNS運用を無料で相談する</a>
