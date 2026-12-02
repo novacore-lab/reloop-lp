@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261203-plan-choice"></script>
+  <script defer src="sns-cost.js?v=20261203-replaced-cost"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -79,13 +79,14 @@
       <p class="cost-example">試算例。お店で1時間を2,000円と見積もるなら、月額10,978円のツール料金を作業時間だけで回収するには、月に約5時間半の削減が目安です。撮影や確認に残る時間を含めて、自店の数字で比べてください。</p>
       <form class="cost-calculator" id="cost-calculator">
         <h3 tabindex="-1">店内に残る作業を入れて試算する</h3>
-        <p>入力欄は例です。撮影・確認・手直しも作業時間に入れてください。ツールの月額と店内作業費を比べます。</p>
+        <p>入力欄は例です。撮影・確認・手直しも作業時間に入れてください。見直し後も払い続ける外注費やアプリ代は、両方にかかるのでここでは入力不要です。</p>
         <p id="plan-selection-status" role="status"></p>
         <div class="cost-fields">
           <label>月に作る動画（本）<input id="videos-per-month" type="number" min="1" step="1" value="4" required></label>
           <label>現在の作業時間（1本・分）<input id="minutes-before" type="number" min="0" step="1" value="90" required></label>
           <label>ツール利用時に残る作業時間（1本・分）<input id="minutes-after" type="number" min="0" step="1" value="30" required></label>
           <label>作業費（1時間・円）<input id="hourly-cost" type="number" min="0" step="1" value="2000" required></label>
+          <label>見直しでなくなる外注費・アプリ代（月額・円）<input id="replaced-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
           <label>比較するツールの月額（税込・円）<input id="tool-fee" type="number" min="0" step="1" value="10978" required></label>
         </div>
         <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
@@ -93,7 +94,7 @@
           <p class="cost-result" id="cost-result"></p>
           <p id="cost-break-even"></p>
         </div>
-        <p>月額の例はカッテニ週1プラン（動画月4本）です。<a href="#plans">プランごとの料金</a>を見て、使う本数に合う料金を入れてください。広告費や既存アプリ代の差はこの試算に含まれません。</p>
+        <p>月額の例はカッテニ週1プラン（動画月4本）です。<a href="#plans">プランごとの料金</a>を見て、使う本数に合う料金を入れてください。費用は税込か税抜にそろえます。広告費や一時的な解約費は含みません。作業時間を金額に換算した試算です。</p>
         <p>短縮できる時間を確かめたい方は、お店の写真で1本試して、撮影から投稿前の確認までにかかった時間を計ってみてください。</p>
         <p>【PR】カッテニの14日間無料体験は初回限定で、カード登録が必要です。期間内に解約しない場合は選んだプランの料金がかかります。</p>
         <p><a href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a> · <a href="#consult">体験後の料金と解約方法</a></p>
@@ -141,7 +142,7 @@
         <summary>無料体験が始まるまでの手順を見る</summary>
         <ol>
           <li>上の紹介ガイドをSafariやChromeで開き、「このリンクから始める」を選びます。登録済みなら、登録した方法と同じアカウントでログインします。</li>
-          <li>プランを選ぶ画面で「14日間無料」の表示と、体験後の支払額を確認します。Web版は月払いと年払いを選べます。紹介コードが入っていなければ、体験を始める前に紹介ガイドに沿って入力します。</li>
+          <li>プランを選ぶ画面で「14日間無料」の表示と、体験後の支払額を確認します。Web版は月払いと年払いを選べます。コードが自動で入っていなければ、体験開始前に「紹介コード・代理店コードをお持ちの方」から <code>QNTEJW7R33</code> を入力し、14日間の表示を確認します。</li>
           <li>カードを登録すると無料体験が始まります。スマホで使う場合は、そのあとアプリで登録時と同じアカウントにログインします。</li>
         </ol>
         <p>ブラウザから登録した方は、ブラウザ版の「設定」→「プラン管理」で解約できます。同じ画面で解約を受け付けた表示を確認できます。 <a href="https://katteni-app.com/faq">公式の解約手順を見る</a></p>
