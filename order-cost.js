@@ -31,4 +31,12 @@
   });
   form.addEventListener('input', () => { output.textContent = ''; });
   submit.disabled = false;
+
+  const source = new URLSearchParams(window.location.search).get('from');
+  if (source === 'threads-pickup') {
+    const consultation = document.querySelector('#line-order-consult');
+    const draft = new URL(consultation.href);
+    draft.search = encodeURIComponent('Threads向けの受取枠・注文受付の試算ページを見ました。今の受付方法を見直したいです。');
+    consultation.href = draft.href;
+  }
 })();
