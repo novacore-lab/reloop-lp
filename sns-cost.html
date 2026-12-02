@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261203-replaced-cost"></script>
+  <script defer src="sns-cost.js?v=20261203-plan-capacity"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -59,7 +59,7 @@
     <aside class="katteni-offer trial-entry" aria-labelledby="trial-entry-title">
       <p class="katteni-offer-label">【PR】カッテニ</p>
       <h2 id="trial-entry-title">お店の写真で、まず動画を1本作ってみる</h2>
-      <p class="katteni-offer-terms">初めての方は、紹介リンクからブラウザで登録すると14日間で動画や画像を合わせて3本まで作れます。作り直しも1本分です。カード登録が必要です。期間内に解約すれば請求はありません。継続すると選んだプランの料金が自動で請求されます。</p>
+      <p class="katteni-offer-terms">初めての方は、紹介リンクからブラウザで登録すると14日間で動画や画像を合わせて3本まで作れます。作り直しも1本分です。カード登録が必要です。期間内に解約すれば請求はありません。継続すると選んだプランの料金が自動で請求されます。お支払い情報を入れる前に、申込画面の「14日間無料」の表示と、体験後の支払額をご確認ください。</p>
       <div class="katteni-offer-actions">
         <a class="button" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
         <a class="trial-entry-details" href="#plans">料金と投稿上限を見る</a>
@@ -77,24 +77,25 @@
         </tbody>
       </table>
       <p class="cost-example">試算例。お店で1時間を2,000円と見積もるなら、月額10,978円のツール料金を作業時間だけで回収するには、月に約5時間半の削減が目安です。撮影や確認に残る時間を含めて、自店の数字で比べてください。</p>
-      <form class="cost-calculator" id="cost-calculator">
+      <form class="cost-calculator" id="cost-calculator" data-ticket-price="2750">
         <h3 tabindex="-1">店内に残る作業を入れて試算する</h3>
         <p>入力欄は例です。撮影・確認・手直しも作業時間に入れてください。見直し後も払い続ける外注費やアプリ代は、両方にかかるのでここでは入力不要です。</p>
         <p id="plan-selection-status" role="status"></p>
         <div class="cost-fields">
           <label>月に作る動画（本）<input id="videos-per-month" type="number" min="1" step="1" value="4" required></label>
+          <label>月に作る画像・作り直し（回）<input id="extra-creations" type="number" min="0" step="1" value="0" required></label>
           <label>現在の作業時間（1本・分）<input id="minutes-before" type="number" min="0" step="1" value="90" required></label>
           <label>ツール利用時に残る作業時間（1本・分）<input id="minutes-after" type="number" min="0" step="1" value="30" required></label>
           <label>作業費（1時間・円）<input id="hourly-cost" type="number" min="0" step="1" value="2000" required></label>
           <label>見直しでなくなる外注費・アプリ代（月額・円）<input id="replaced-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
-          <label>比較するツールの月額（税込・円）<input id="tool-fee" type="number" min="0" step="1" value="10978" required></label>
+          <label>比較するツールの月額と追加費用（税込・円）<input id="tool-fee" type="number" min="0" step="1" value="10978" required></label>
         </div>
         <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
         <div class="cost-estimate" role="status" aria-atomic="true">
           <p class="cost-result" id="cost-result"></p>
           <p id="cost-break-even"></p>
         </div>
-        <p>月額の例はカッテニ週1プラン（動画月4本）です。<a href="#plans">プランごとの料金</a>を見て、使う本数に合う料金を入れてください。費用は税込か税抜にそろえます。広告費や一時的な解約費は含みません。作業時間を金額に換算した試算です。</p>
+        <p>初期値はカッテニ週1プランです。<a href="#plans">プランごとの料金</a>から選ぶと、動画・画像・作り直しの合計が制作枠を超えた分だけ、追加チケット代を月額に足します。料金欄を手入力すると、その額で比較できます。費用は税込か税抜にそろえます。広告費や一時的な解約費は含みません。作業時間は動画を作る分で試算します。</p>
         <p>短縮できる時間を確かめたい方は、お店の写真で1本試して、撮影から投稿前の確認までにかかった時間を計ってみてください。</p>
         <p>【PR】カッテニの14日間無料体験は初回限定で、カード登録が必要です。期間内に解約しない場合は選んだプランの料金がかかります。</p>
         <p><a href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a> · <a href="#consult">体験後の料金と解約方法</a></p>
@@ -120,9 +121,9 @@
         <caption>カッテニの月払い料金と、制作・投稿の上限</caption>
         <thead><tr><th scope="col">プラン</th><th scope="col">制作本数</th><th scope="col">投稿</th><th scope="col">月額（税込）</th></tr></thead>
         <tbody>
-          <tr><th scope="row">週1</th><td>月4本</td><td>月30回</td><td>10,978円<br><button class="plan-use" type="button" data-plan-name="週1" data-plan-fee="10978" aria-label="週1プランの月額を試算に入れる" hidden>試算に入れる</button></td></tr>
-          <tr><th scope="row">週3</th><td>月13本</td><td>月60回</td><td>32,978円<br><button class="plan-use" type="button" data-plan-name="週3" data-plan-fee="32978" aria-label="週3プランの月額を試算に入れる" hidden>試算に入れる</button></td></tr>
-          <tr><th scope="row">毎日</th><td>月35本</td><td>月120回</td><td>87,780円<br><button class="plan-use" type="button" data-plan-name="毎日" data-plan-fee="87780" aria-label="毎日プランの月額を試算に入れる" hidden>試算に入れる</button></td></tr>
+          <tr><th scope="row">週1</th><td>月4本</td><td>月30回</td><td>10,978円<br><button class="plan-use" type="button" data-plan-name="週1" data-plan-fee="10978" data-plan-capacity="4" data-default-plan="true" aria-label="週1プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
+          <tr><th scope="row">週3</th><td>月13本</td><td>月60回</td><td>32,978円<br><button class="plan-use" type="button" data-plan-name="週3" data-plan-fee="32978" data-plan-capacity="13" aria-label="週3プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
+          <tr><th scope="row">毎日</th><td>月35本</td><td>月120回</td><td>87,780円<br><button class="plan-use" type="button" data-plan-name="毎日" data-plan-fee="87780" data-plan-capacity="35" aria-label="毎日プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
         </tbody>
       </table>
       <p>月に動画4本と画像1本を作る場合は、週1プランに追加チケット1本（税込2,750円）を足して、計13,728円です。作り直した分も含め、体験中に実際に使った本数を参考にしてください。</p>

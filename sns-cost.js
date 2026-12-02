@@ -3,12 +3,18 @@
   const output = form.querySelector('#cost-result');
   const target = form.querySelector('#cost-break-even');
   const monthlyVideos = form.querySelector('#videos-per-month');
+  const extraCreations = form.querySelector('#extra-creations');
   const minutesBefore = form.querySelector('#minutes-before');
   const minutesAfter = form.querySelector('#minutes-after');
   const hourlyCost = form.querySelector('#hourly-cost');
   const replacedCost = form.querySelector('#replaced-cost');
   const toolFee = form.querySelector('#tool-fee');
   const planStatus = form.querySelector('#plan-selection-status');
+  const ticketPrice = Number(form.dataset.ticketPrice);
+  const planButtons = [...document.querySelectorAll('[data-plan-fee]')];
+  let selectedPlan = toolFee.value === toolFee.defaultValue
+    ? planButtons.find(button => button.dataset.defaultPlan === 'true')?.dataset
+    : undefined;
   const format = new Intl.NumberFormat('ja-JP');
   const formatMinutes = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
 
@@ -65,16 +71,45 @@
   }
 
   form.addEventListener('input', clearEstimate);
-  toolFee.addEventListener('input', () => { planStatus.textContent = ''; });
-  document.querySelectorAll('[data-plan-fee]').forEach(button => {
+  toolFee.addEventListener('input', () => {
+    selectedPlan = undefined;
+    planStatus.textContent = '手入力した料金で比較します。';
+  });
+
+  function updatePlanFee() {
+    if (!selectedPlan) return;
+
+    const videos = monthlyVideos.valueAsNumber;
+    const extra = extraCreations.valueAsNumber;
+    planStatus.textContent = '';
+    if (!Number.isSafeInteger(videos) || videos < 1 || !Number.isSafeInteger(extra) || extra < 0) return;
+
+    const { planName, planFee, planCapacity } = selectedPlan;
+    const tickets = Math.max(0, videos + extra - Number(planCapacity));
+    const fee = Number(planFee) + tickets * ticketPrice;
+    if (!Number.isSafeInteger(fee)) {
+      toolFee.value = '';
+      planStatus.textContent = '本数が大きすぎます。入力した数字を確認してください。';
+      return;
+    }
+    toolFee.valueAsNumber = fee;
+    const charge = tickets > 0
+      ? `追加チケット${format.format(tickets)}本を含めて月${format.format(fee)}円`
+      : `月額${format.format(fee)}円`;
+    planStatus.textContent = `${planName}プランの${charge}を入れました。`;
+  }
+
+  monthlyVideos.addEventListener('input', updatePlanFee);
+  extraCreations.addEventListener('input', updatePlanFee);
+  planButtons.forEach(button => {
     button.addEventListener('click', () => {
-      const fee = Number(button.dataset.planFee);
-      toolFee.valueAsNumber = fee;
+      selectedPlan = button.dataset;
       clearEstimate();
+      updatePlanFee();
       form.querySelector('h3').focus();
-      planStatus.textContent = `${button.dataset.planName}プランの月額${format.format(fee)}円を入れました。`;
     });
     button.hidden = false;
   });
+  updatePlanFee();
   form.querySelector('button[type="submit"]').disabled = false;
 })();
