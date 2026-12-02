@@ -12,14 +12,18 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    target.textContent = '';
+    if (!form.checkValidity()) {
+      output.textContent = '入力した数字を確認してください。';
+      return;
+    }
+
     const videos = monthlyVideos.valueAsNumber;
     const hourly = hourlyCost.valueAsNumber;
     const fee = toolFee.valueAsNumber;
     const savedMinutes = minutesBefore.valueAsNumber - minutesAfter.valueAsNumber;
     const monthlyDifference = Math.round(fee - savedMinutes * videos * hourly / 60);
-    target.textContent = '';
-
-    if (!Number.isSafeInteger(monthlyDifference) || videos < 1) {
+    if (!Number.isSafeInteger(monthlyDifference)) {
       output.textContent = '入力した数字を確認してください。';
       return;
     }
@@ -37,6 +41,7 @@
       return;
     }
     const requiredMinutes = Math.ceil(fee * 600 / hourly / videos) / 10;
+    if (!Number.isFinite(requiredMinutes)) return;
     const threshold = `月額料金を作業時間だけで回収する目安は、1本あたり約${formatMinutes.format(requiredMinutes)}分の短縮です。`;
     if (requiredMinutes > minutesBefore.valueAsNumber) {
       target.textContent = threshold + 'いまの作業時間をすべて削っても届かない試算です。';
