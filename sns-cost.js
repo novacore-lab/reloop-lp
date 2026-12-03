@@ -4,8 +4,8 @@
   const target = form.querySelector('#cost-break-even');
   const cashChange = form.querySelector('#cost-cash-change');
   const timeChange = form.querySelector('#cost-time-change');
-  const monthlyVideos = form.querySelector('#videos-per-month');
-  const extraCreations = form.querySelector('#extra-creations');
+  const monthlyCreations = form.querySelector('#creations-per-month');
+  const monthlyRemakes = form.querySelector('#remakes-per-month');
   const monthlyPosts = form.querySelector('#posts-per-month');
   const minutesBefore = form.querySelector('#minutes-before');
   const minutesAfter = form.querySelector('#minutes-after');
@@ -31,7 +31,7 @@
   }
 
   function planCost(plan) {
-    const creations = monthlyVideos.valueAsNumber + extraCreations.valueAsNumber;
+    const creations = monthlyCreations.valueAsNumber + monthlyRemakes.valueAsNumber;
     const tickets = Math.max(0, creations - Number(plan.planCapacity));
     return { plan, tickets, fee: Number(plan.planFee) + tickets * ticketPrice };
   }
@@ -74,12 +74,12 @@
       return;
     }
 
-    const videos = monthlyVideos.valueAsNumber;
+    const creations = monthlyCreations.valueAsNumber;
     const hourly = hourlyCost.valueAsNumber;
     const removedFees = replacedCost.valueAsNumber;
     const addedFees = toolFee.valueAsNumber - removedFees;
     const savedMinutes = minutesBefore.valueAsNumber - minutesAfter.valueAsNumber;
-    const monthlyMinutes = savedMinutes * videos;
+    const monthlyMinutes = savedMinutes * creations;
     const monthlyDifference = Math.round(addedFees - monthlyMinutes * hourly / 60);
     if (![addedFees, monthlyMinutes, monthlyDifference].every(Number.isSafeInteger)) {
       output.textContent = '入力した数字を確認してください。';
@@ -95,8 +95,8 @@
         ? `${format.format(absoluteMinutes)}分`
         : `約${formatTime.format(absoluteMinutes / 60)}時間`;
       timeChange.textContent = monthlyMinutes === 0
-        ? '月の動画作業時間は同じです。'
-        : `月の動画作業時間は${duration}${monthlyMinutes > 0 ? '短く' : '長く'}なる試算です。`;
+        ? '月の制作時間は同じです。'
+        : `月の制作時間は${duration}${monthlyMinutes > 0 ? '短く' : '長く'}なる試算です。`;
     }
 
     const combined = '毎月の支払額に、作業時間を円に換算した額を足すと、';
@@ -115,16 +115,16 @@
       target.textContent = '作業費を0円とした場合、時間を短縮しても毎月の支払いの差額は変わりません。';
       return;
     }
-    const requiredMinutes = Math.ceil(addedFees * 600 / hourly / videos) / 10;
+    const requiredMinutes = Math.ceil(addedFees * 600 / hourly / creations) / 10;
     if (!Number.isFinite(requiredMinutes)) return;
-    const threshold = `見直し後に増える月額分を作業時間で補う目安は、1本あたり約${formatTime.format(requiredMinutes)}分の短縮です。`;
+    const threshold = `見直し後に増える月額分を作業時間で補う目安は、1件あたり約${formatTime.format(requiredMinutes)}分の短縮です。`;
     if (requiredMinutes > minutesBefore.valueAsNumber) {
       target.textContent = threshold + 'いまの作業時間をすべて削っても届かない試算です。';
       return;
     }
     const estimate = savedMinutes === 0
       ? '入力した条件では作業時間は同じです。'
-      : `入力した条件では1本あたり${format.format(Math.abs(savedMinutes))}分${savedMinutes < 0 ? '長く' : '短く'}なります。`;
+      : `入力した条件では1件あたり${format.format(Math.abs(savedMinutes))}分${savedMinutes < 0 ? '長く' : '短く'}なります。`;
     target.textContent = threshold + estimate;
   }
 
@@ -158,10 +158,10 @@
   function updatePlanFee() {
     if (!selectedPlan) return;
 
-    const videos = monthlyVideos.valueAsNumber;
-    const extra = extraCreations.valueAsNumber;
+    const creations = monthlyCreations.valueAsNumber;
+    const remakes = monthlyRemakes.valueAsNumber;
     planStatus.textContent = '';
-    if (!Number.isSafeInteger(videos) || videos < 1 || !Number.isSafeInteger(extra) || extra < 0) return;
+    if (!Number.isSafeInteger(creations) || creations < 1 || !Number.isSafeInteger(remakes) || remakes < 0) return;
 
     const { planName } = selectedPlan;
     const { tickets, fee } = planCost(selectedPlan);
@@ -177,8 +177,8 @@
     planStatus.textContent = postLimitNotice() || `${planName}プランの${charge}を入れました。`;
   }
 
-  monthlyVideos.addEventListener('input', updatePlanFee);
-  extraCreations.addEventListener('input', updatePlanFee);
+  monthlyCreations.addEventListener('input', updatePlanFee);
+  monthlyRemakes.addEventListener('input', updatePlanFee);
   monthlyPosts.addEventListener('input', updatePlanFee);
   planButtons.forEach(button => {
     button.addEventListener('click', () => {
