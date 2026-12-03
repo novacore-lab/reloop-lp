@@ -11,6 +11,8 @@
   const replacedCost = form.querySelector('#replaced-cost');
   const toolFee = form.querySelector('#tool-fee');
   const planStatus = form.querySelector('#plan-selection-status');
+  const alternative = form.querySelector('#plan-alternative');
+  const applyAlternative = form.querySelector('#apply-plan-alternative');
   const ticketPrice = Number(form.dataset.ticketPrice);
   const planButtons = [...document.querySelectorAll('[data-plan-fee]')];
   let selectedPlan = toolFee.value === toolFee.defaultValue
@@ -18,6 +20,7 @@
     : undefined;
   const format = new Intl.NumberFormat('ja-JP');
   const formatMinutes = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
+  let alternativePlan;
 
   function postLimitNotice() {
     if (!selectedPlan || !(monthlyPosts.valueAsNumber > Number(selectedPlan.planPostLimit))) return '';
@@ -25,13 +28,43 @@
     return `入力した投稿回数は${planName}プランの月${format.format(Number(planPostLimit))}回を超えています。投稿回数かプランを見直してください。`;
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    target.textContent = '';
+  function planCost(plan) {
+    const creations = monthlyVideos.valueAsNumber + extraCreations.valueAsNumber;
+    const tickets = Math.max(0, creations - Number(plan.planCapacity));
+    return { plan, tickets, fee: Number(plan.planFee) + tickets * ticketPrice };
+  }
+
+  function showPlanAlternative() {
+    if (!selectedPlan) return;
+    const current = planCost(selectedPlan);
+    const posts = monthlyPosts.valueAsNumber;
+    const eligible = planButtons.filter(({ dataset }) => !(posts > Number(dataset.planPostLimit)));
+    const options = eligible.map(({ dataset }) => planCost(dataset))
+      .filter(({ fee }) => Number.isSafeInteger(fee))
+      .sort((first, second) => first.fee - second.fee);
+    const lowest = options[0];
+    if (!lowest) {
+      if (eligible.length === 0) {
+        alternative.textContent = '掲載中の月払いプランでは投稿枠が足りません。予約するSNSや回数を見直してから、料金を比べてください。';
+      }
+      return;
+    }
+    if (!postLimitNotice() && lowest.fee >= current.fee) return;
+    alternativePlan = lowest.plan;
+    const scope = Number.isNaN(posts) ? '制作本数で比べると' : '制作本数と投稿回数で比べると';
+    const tickets = lowest.tickets ? `（追加チケット${format.format(lowest.tickets)}本込み）` : '';
+    alternative.textContent = `${scope}、掲載中の月払いでは${lowest.plan.planName}プランが最も安く、税込月${format.format(lowest.fee)}円${tickets}です。`;
+    applyAlternative.textContent = `${lowest.plan.planName}プランで試算する`;
+    applyAlternative.hidden = false;
+  }
+
+  function estimate() {
+    clearEstimate();
     if (!form.checkValidity()) {
       output.textContent = '入力した数字を確認してください。';
       return;
     }
+    showPlanAlternative();
 
     const limitNotice = postLimitNotice();
     if (limitNotice) {
@@ -76,17 +109,33 @@
       ? '入力した条件では作業時間は同じです。'
       : `入力した条件では1本あたり${format.format(Math.abs(savedMinutes))}分${savedMinutes < 0 ? '長く' : '短く'}なります。`;
     target.textContent = threshold + estimate;
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    estimate();
   });
 
   function clearEstimate() {
     output.textContent = '';
     target.textContent = '';
+    alternative.textContent = '';
+    applyAlternative.hidden = true;
+    alternativePlan = undefined;
   }
 
   form.addEventListener('input', clearEstimate);
   toolFee.addEventListener('input', () => {
     selectedPlan = undefined;
+    clearEstimate();
     planStatus.textContent = '手入力した料金で比較します。';
+  });
+  applyAlternative.addEventListener('click', () => {
+    if (!alternativePlan) return;
+    selectedPlan = alternativePlan;
+    updatePlanFee();
+    estimate();
+    form.querySelector('h3').focus();
   });
 
   function updatePlanFee() {
@@ -97,9 +146,8 @@
     planStatus.textContent = '';
     if (!Number.isSafeInteger(videos) || videos < 1 || !Number.isSafeInteger(extra) || extra < 0) return;
 
-    const { planName, planFee, planCapacity } = selectedPlan;
-    const tickets = Math.max(0, videos + extra - Number(planCapacity));
-    const fee = Number(planFee) + tickets * ticketPrice;
+    const { planName } = selectedPlan;
+    const { tickets, fee } = planCost(selectedPlan);
     if (!Number.isSafeInteger(fee)) {
       toolFee.value = '';
       planStatus.textContent = '本数が大きすぎます。入力した数字を確認してください。';

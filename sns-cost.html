@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261203-trial-browser"></script>
+  <script defer src="sns-cost.js?v=20261203-plan-comparison"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -48,7 +48,7 @@
     .trial-steps { margin-top: 14px; }
     .trial-steps summary { font-weight: 700; cursor: pointer; }
     #copy-trial-url { margin-top: 8px; font-family: inherit; cursor: pointer; }
-    #copy-trial-url[hidden] { display: none; }
+    #copy-trial-url[hidden], #apply-plan-alternative[hidden] { display: none; }
     #trial-url-status:empty { margin: 0; }
   </style>
 </head>
@@ -129,7 +129,9 @@
         <div class="cost-estimate" role="status" aria-atomic="true">
           <p class="cost-result" id="cost-result"></p>
           <p id="cost-break-even"></p>
+          <p id="plan-alternative"></p>
         </div>
+        <button class="button outline" id="apply-plan-alternative" type="button" hidden></button>
         <aside class="calculator-trial" id="calculator-trial" aria-labelledby="calculator-trial-title">
           <p id="calculator-trial-title"><strong>【PR】カッテニで1本作り、作業時間を測る</strong></p>
           <p>看板メニューの写真を使い、撮影から投稿前の確認までにかかった時間を試算に入れて比べられます。</p>
