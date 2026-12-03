@@ -128,16 +128,22 @@
   form.querySelector('button[type="submit"]').disabled = false;
 
   const sourceEntries = new URLSearchParams(window.location.search).getAll('from');
-  const bookingSources = new Map([
-    ['restaurant-diagnosis', 'reloop_diagnosis_sns'],
-    ['diagnosis-uptenpo-x', 'reloop_diagnosis_x'],
-    ['diagnosis-uptenpo-threads', 'reloop_diagnosis_threads'],
+  const consultationSources = new Map([
+    ['restaurant-diagnosis', { booking: 'reloop_diagnosis_sns', line: '飲食店の経営診断からSNS運用費のページを見ました。' }],
+    ['diagnosis-uptenpo-x', { booking: 'reloop_diagnosis_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
+    ['diagnosis-uptenpo-threads', { booking: 'reloop_diagnosis_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
   ]);
-  const bookingSource = sourceEntries.length === 1 ? bookingSources.get(sourceEntries[0]) : undefined;
-  if (bookingSource) {
+  const consultationSource = sourceEntries.length === 1 ? consultationSources.get(sourceEntries[0]) : undefined;
+  if (consultationSource) {
     const consultation = document.querySelector('#sns-cost-consultation');
-    const url = new URL(consultation.href);
-    url.searchParams.set('source', bookingSource);
-    consultation.href = url.href;
+    const bookingUrl = new URL(consultation.href);
+    bookingUrl.searchParams.set('source', consultationSource.booking);
+    consultation.href = bookingUrl.href;
+
+    const lineConsultation = document.querySelector('#sns-line-consultation');
+    const lineUrl = new URL(lineConsultation.href);
+    const message = decodeURIComponent(lineUrl.search.slice(1));
+    lineUrl.search = encodeURIComponent(consultationSource.line + message);
+    lineConsultation.href = lineUrl.href;
   }
 })();
