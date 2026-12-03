@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>飲食店の年末年始の営業案内｜SNS投稿の文例と予約前チェック｜UP TENPO</title>
-  <meta name="description" content="飲食店の年末年始の営業時間、ラストオーダー、休業日、年始の営業再開を知らせるSNS投稿の文例。Googleマップや予約ページとそろえる手順も掲載。">
+  <meta name="description" content="飲食店の年末年始のSNS告知文を、お店の営業時間・ラストオーダー・営業再開日から作れます。Googleマップや予約ページの確認手順も掲載。">
   <link rel="canonical" href="https://novacore-lab.github.io/reloop-lp/holiday-hours.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="飲食店の年末年始の営業案内｜SNS投稿の文例と予約前チェック">
@@ -23,6 +23,12 @@
     .holiday-guide li + li { margin-top: 6px; }
     .holiday-guide a:not(.button), .holiday-header a { text-decoration: underline; text-underline-offset: .2em; }
     .holiday-example { margin: 0; padding: 14px; background: var(--mint); border-radius: 8px; }
+    .holiday-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; margin-block: 16px; }
+    .holiday-fields label, .holiday-draft label { display: grid; gap: 4px; min-width: 0; }
+    .holiday-fields input, .holiday-draft textarea { width: 100%; min-height: 44px; border: 1px solid #80938b; border-radius: 6px; padding: 8px 10px; font: inherit; }
+    .holiday-draft { margin-top: 14px; }
+    .holiday-draft textarea { resize: vertical; }
+    .holiday-draft .button { margin-top: 8px; }
     .holiday-offer { margin-top: 24px; }
   </style>
 </head>
@@ -31,10 +37,33 @@
     <div class="holiday-wrap">
       <a href="./">UP TENPOの店舗支援</a>
       <h1>飲食店の年末年始の営業案内</h1>
-      <p>「何日まで営業していますか？」「何時まで注文できますか？」。店休日・ラストオーダー・営業再開日をまとめて伝える、SNS用の文例です。</p>
+      <p>「何日まで営業していますか？」「何時まで注文できますか？」。お店の予定を入れて、SNSに載せる営業案内を作れます。</p>
     </div>
   </header>
   <main class="holiday-guide holiday-wrap">
+    <section aria-labelledby="holiday-maker-title">
+      <h2 id="holiday-maker-title">お店の予定から告知文を作る</h2>
+      <p>最終営業日と再開日の間を、休業日として文面に入れます。閉店が翌日になる日や、ランチとディナーで時間が分かれる日は、作った文面に時刻を追記してください。</p>
+      <form id="holiday-maker">
+        <div class="holiday-fields">
+          <label>店名<input id="holiday-shop" type="text" maxlength="80" required></label>
+          <label>年内の最終営業日<input id="holiday-last-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
+          <label>最終営業日の閉店時刻<input id="holiday-close-time" type="time" required></label>
+          <label>ラストオーダー（任意）<input id="holiday-last-order" type="time"></label>
+          <label>営業再開日<input id="holiday-reopen-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
+          <label>再開日の開店時刻<input id="holiday-reopen-time" type="time" required></label>
+          <label>予約・問い合わせ先（任意）<input id="holiday-contact" type="text" maxlength="200" placeholder="例　プロフィールの予約リンク"></label>
+        </div>
+        <button class="button outline" id="holiday-create" type="submit" disabled>告知文を作る</button>
+        <div class="holiday-draft" id="holiday-draft" hidden>
+          <label>告知文<textarea id="holiday-message" rows="6"></textarea></label>
+          <button class="button outline" id="holiday-copy" type="button">告知文をコピー</button>
+          <p><a href="#holiday-trial">写真を添えて予約投稿する方法を見る（PR）</a></p>
+        </div>
+        <p id="holiday-status" role="status"></p>
+      </form>
+      <noscript><p>入力フォームを使えない場合は、下の文例を使えます。</p></noscript>
+    </section>
     <section aria-labelledby="holiday-examples">
       <h2 id="holiday-examples">お店の予定に合わせて使える文例</h2>
       <p>［　］を差し替えて使います。ランチとディナーが分かれる日は、それぞれの営業時間とラストオーダーを書きます。</p>
@@ -52,7 +81,7 @@
       <h2 id="holiday-check">予約投稿を入れる前に確認すること</h2>
       <ol>
         <li><strong>営業と予約の時間を確認。</strong> 日付、営業時間、ラストオーダー、予約受付の終了時刻を店舗内でそろえます。テイクアウトが別の時刻なら一行加えます。</li>
-        <li><strong>Googleマップと予約ページを更新。</strong> Googleビジネスプロフィールでは日付ごとに特別営業時間を設定します。予約ページで休業日や営業外の枠が取れないことも確認します。</li>
+        <li><strong>Googleマップと予約ページを更新。</strong> Googleビジネスプロフィールでは日付ごとに特別営業時間を設定します。連続7日以上の休みや再開日が未定の休みは、公式手順に沿って臨時休業を設定します。予約ページで休業日や営業外の枠が取れないことも確認します。</li>
         <li><strong>公開後にお客さまと同じ画面を見る。</strong> SNSの日時と予約先をスマホで開きます。営業時間や空席が変わったら、これから出る予約投稿も更新します。</li>
       </ol>
       <p><a href="https://support.google.com/business/answer/6303076?hl=ja">Google公式の特別営業時間の設定手順</a></p>
@@ -70,5 +99,73 @@
       </div>
     </aside>
   </main>
+  <script type="module">
+    const form = document.getElementById('holiday-maker');
+    const draft = document.getElementById('holiday-draft');
+    const message = document.getElementById('holiday-message');
+    const copy = document.getElementById('holiday-copy');
+    const status = document.getElementById('holiday-status');
+    const dateFormat = new Intl.DateTimeFormat('ja-JP', { month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC' });
+    const day = 24 * 60 * 60 * 1000;
+    const value = name => document.getElementById('holiday-' + name).value.trim();
+    const date = name => Date.parse(value(name) + 'T00:00:00Z');
+
+    function closureText(lastDay, reopenDay) {
+      const firstClosed = lastDay + day;
+      const lastClosed = reopenDay - day;
+      if (firstClosed > lastClosed) return '';
+      const start = dateFormat.format(firstClosed);
+      const end = firstClosed === lastClosed ? '' : '〜' + dateFormat.format(lastClosed);
+      return `${start}${end}はお休みをいただきます。`;
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const lastDay = date('last-day');
+      const reopenDay = date('reopen-day');
+      const closeTime = value('close-time');
+      const lastOrder = value('last-order');
+      const shop = value('shop');
+      const contact = value('contact');
+      if (!shop || !(reopenDay > lastDay)) {
+        status.textContent = '店名を入力し、最終営業日より後の日を営業再開日に選んでください。';
+        return;
+      }
+      if (lastOrder > closeTime) {
+        status.textContent = '同じ日に閉店する場合は、ラストオーダーを閉店時刻までの時間にしてください。';
+        return;
+      }
+      const orderNote = lastOrder ? `（ラストオーダー ${lastOrder}）` : '';
+      message.value = [
+        `いつも${shop}をご利用いただき、ありがとうございます。`,
+        `年内は${dateFormat.format(lastDay)}の${closeTime}まで営業します${orderNote}。`,
+        closureText(lastDay, reopenDay),
+        `${dateFormat.format(reopenDay)}の${value('reopen-time')}から営業を再開します。`,
+        contact && `ご予約・お問い合わせは${contact}へ。`,
+        '皆さまのご来店をお待ちしております。',
+      ].filter(Boolean).join('\n');
+      draft.hidden = false;
+      copy.disabled = false;
+      status.textContent = '告知文を作りました。日付と時刻を確認して、必要に応じて直してください。';
+    });
+
+    form.addEventListener('input', event => {
+      if (event.target === message || draft.hidden) return;
+      copy.disabled = true;
+      status.textContent = '予定を変更しました。「告知文を作る」を押すと文面が更新されます。';
+    });
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message.value);
+        status.textContent = '告知文をコピーしました。';
+      } catch {
+        message.focus();
+        message.select();
+        status.textContent = '告知文を選択しました。端末の操作でコピーできます。';
+      }
+    });
+    document.getElementById('holiday-create').disabled = false;
+  </script>
 </body>
 </html>
