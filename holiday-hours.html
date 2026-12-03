@@ -30,6 +30,8 @@
     .holiday-draft textarea { resize: vertical; }
     .holiday-draft .button { margin-top: 8px; }
     .holiday-offer { margin-top: 24px; }
+    #store-analytics { margin-top: 24px; font-size: .875rem; }
+    #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
   </style>
 </head>
 <body>
@@ -93,12 +95,19 @@
       <p class="katteni-offer-terms">初めての方は下のURLからブラウザで登録すると14日間無料で使えます。カード登録が必要で、期間内に解約しない場合は選んだプランの料金が自動で請求されます。登録前に「14日間無料」の表示と体験後の支払額をご確認ください。</p>
       <p class="katteni-offer-terms">ブラウザで申込みを完了したあと、スマホのアプリでも同じアカウントで体験を使えます。</p>
       <div class="katteni-offer-actions">
-        <a class="button" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
+        <a class="button" data-katteni-trial href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
         <a href="sns-cost.html#trial-schedule">SNS連携と予約投稿の手順</a>
         <a href="sns-cost.html#trial-start">登録・解約の手順</a>
       </div>
     </aside>
+    <section id="store-analytics" hidden aria-label="アクセス計測の設定">
+      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリックを集計します。フォームの入力値はブラウザ内で処理します。</p>
+      <button type="button" data-analytics-choice="yes">計測を許可</button>
+      <button type="button" data-analytics-choice="no">計測を停止</button>
+      <p id="store-analytics-status" role="status"></p>
+    </section>
   </main>
+  <script src="store-analytics.js" defer></script>
   <script type="module">
     const form = document.getElementById('holiday-maker');
     const draft = document.getElementById('holiday-draft');
