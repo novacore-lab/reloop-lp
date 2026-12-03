@@ -132,6 +132,9 @@
     ['restaurant-diagnosis', { booking: 'reloop_diagnosis_sns', line: '飲食店の経営診断からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-x', { booking: 'reloop_diagnosis_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-threads', { booking: 'reloop_diagnosis_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
+    ['diagnosis-note-reservation', { booking: 'reloop_note_reservation', line: 'noteの予約・空席対策の記事からSNS運用費のページを見ました。' }],
+    ['diagnosis-note-staffing', { booking: 'reloop_note_staffing', line: 'noteの人件費・シフト対策の記事からSNS運用費のページを見ました。' }],
+    ['diagnosis-note-opening', { booking: 'reloop_note_opening', line: 'noteの開業前の投資回収の記事からSNS運用費のページを見ました。' }],
   ]);
   const consultationSource = sourceEntries.length === 1 ? consultationSources.get(sourceEntries[0]) : undefined;
   if (consultationSource) {
