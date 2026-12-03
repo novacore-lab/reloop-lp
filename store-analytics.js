@@ -4,6 +4,7 @@
 
   const measurementId = 'G-H6J6L5E0SV';
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
+  const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
   const bookingEvents = new Map([
     ['RE:LOOPの相談（公式LINE）', 'reloop_booking_open'],
@@ -18,7 +19,10 @@
     'uptenpo-x': 'x',
     'uptenpo-threads': 'threads',
     'diagnosis-uptenpo-x': 'x',
-    'diagnosis-uptenpo-threads': 'threads'
+    'diagnosis-uptenpo-threads': 'threads',
+    'threads-pickup': 'threads',
+    'threads-reservation': 'threads',
+    'x-reservation': 'x'
   };
   const socialSource = campaign.get('utm_source') ?? previousSocialLinks[campaign.get('from')];
   const referrerHosts = new Set([
@@ -99,6 +103,11 @@
   for (const link of document.querySelectorAll(`a[rel~="sponsored"][href="${trialUrl}"]`)) {
     link.addEventListener('click', () => {
       if (allowed) recordAction('katteni_trial_click');
+    });
+  }
+  for (const link of document.querySelectorAll(`a[data-store-cost-line][href^="${costLineUrl}?"]`)) {
+    link.addEventListener('click', () => {
+      if (allowed) recordAction('store_cost_line_open');
     });
   }
   if (settings.hasAttribute('data-track-booking')) {
