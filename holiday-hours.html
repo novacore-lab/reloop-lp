@@ -99,6 +99,13 @@
         <a href="sns-cost.html#trial-schedule">SNS連携と予約投稿の手順</a>
         <a href="sns-cost.html#trial-start">登録・解約の手順</a>
       </div>
+      <details data-katteni-browser-entry>
+        <summary>SNSアプリの中で登録画面が開かないとき</summary>
+        <p>紹介リンクをコピーしてSafariやChromeのアドレス欄に貼り付けます。プラン選択画面で「14日間無料」を確認してから、カードを登録してください。</p>
+        <button type="button" hidden>ブラウザ用の紹介リンクをコピー</button>
+        <label hidden>手動でコピーする紹介リンク <input type="text" readonly></label>
+        <p role="status"></p>
+      </details>
     </aside>
     <section id="store-analytics" hidden aria-label="アクセス計測の設定">
       <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリックを集計します。フォームの入力値はブラウザ内で処理します。</p>
@@ -108,6 +115,7 @@
     </section>
   </main>
   <script src="store-analytics.js" defer></script>
+  <script src="katteni-browser-entry.js" defer></script>
   <script type="module">
     const form = document.getElementById('holiday-maker');
     const draft = document.getElementById('holiday-draft');
