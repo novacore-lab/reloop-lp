@@ -4,6 +4,10 @@
 
   const measurementId = 'G-H6J6L5E0SV';
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
+  const trialPlacements = new Set([
+    'trial-referral', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
+    'retention-trial-before', 'retention-trial-after',
+  ]);
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
   const bookingEvents = new Map([
@@ -156,8 +160,7 @@
   for (const link of document.querySelectorAll(`a[rel~="sponsored"][href="${trialUrl}"]`)) {
     link.addEventListener('click', () => {
       if (!allowed) return;
-      const linkId = link.id === 'retention-trial-before' || link.id === 'retention-trial-after' ? link.id : undefined;
-      recordAction('katteni_trial_click', linkId ? { link_id: linkId } : {});
+      recordAction('katteni_trial_click', trialPlacements.has(link.id) ? { link_id: link.id } : {});
     });
   }
   for (const link of document.querySelectorAll(`a[data-store-cost-line][href^="${costLineUrl}?"]`)) {
