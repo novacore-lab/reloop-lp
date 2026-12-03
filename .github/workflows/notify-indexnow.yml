@@ -1,0 +1,24 @@
+name: Notify IndexNow of RE LOOP updates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.repository == 'novacore-lab/reloop-lp' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: novacore-lab/restaurant-diagnosis/.github/actions/notify-indexnow@47c2d6f4ab33e6233bc3172dd8a433987e15691f
+        with:
+          before-commit: ${{ github.event.before }}
