@@ -143,10 +143,12 @@
     bookingUrl.searchParams.set('source', consultationSource.booking);
     consultation.href = bookingUrl.href;
 
-    const lineConsultation = document.querySelector('#sns-line-consultation');
-    const lineUrl = new URL(lineConsultation.href);
-    const message = decodeURIComponent(lineUrl.search.slice(1));
-    lineUrl.search = encodeURIComponent(consultationSource.line + message);
-    lineConsultation.href = lineUrl.href;
+    for (const selector of ['#sns-line-consultation', '#sns-trial-line-consultation']) {
+      const lineConsultation = document.querySelector(selector);
+      const lineUrl = new URL(lineConsultation.href);
+      const message = decodeURIComponent(lineUrl.search.slice(1));
+      lineUrl.search = encodeURIComponent(consultationSource.line + message);
+      lineConsultation.href = lineUrl.href;
+    }
   }
 })();
