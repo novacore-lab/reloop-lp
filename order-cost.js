@@ -36,18 +36,31 @@
   form.addEventListener('input', () => { output.textContent = ''; });
   submit.disabled = false;
 
-  const source = new URLSearchParams(window.location.search).get('from');
+  const sourceEntries = new URLSearchParams(window.location.search).getAll('from');
   const consultationSources = new Map([
-    ['threads-pickup', ['#line-order-consult', 'Threads向けの受取枠・注文受付の試算ページを見ました。今の受付方法を見直したいです。']],
-    ['threads-reservation', ['#line-reservation-consult', 'Threadsで予約窓口の切替の投稿を見ました。予約窓口の移行を相談したいです。今の受付方法：']],
-    ['x-reservation', ['#line-reservation-consult', 'Xで予約窓口の切替の投稿を見ました。予約窓口の移行を相談したいです。今の受付方法：']],
+    ['threads-pickup', ['#line-order-consult', 'Threads向けの受取枠・注文受付の試算ページを見ました。今の受付方法を見直したいです。', 'Threadsで注文受付の投稿を見ました。']],
+    ['threads-reservation', ['#line-reservation-consult', 'Threadsで予約窓口の切替の投稿を見ました。予約窓口の移行を相談したいです。今の受付方法：', 'Threadsで予約窓口の切替の投稿を見ました。']],
+    ['x-reservation', ['#line-reservation-consult', 'Xで予約窓口の切替の投稿を見ました。予約窓口の移行を相談したいです。今の受付方法：', 'Xで予約窓口の切替の投稿を見ました。']],
   ]);
+  const source = sourceEntries.length === 1 ? sourceEntries[0] : undefined;
   const sourceDetails = consultationSources.get(source);
   if (!sourceDetails) return;
-  const [selector, message] = sourceDetails;
+  const [selector, message, sourceLabel] = sourceDetails;
   const consultation = document.querySelector(selector);
-  if (!consultation) return;
-  const draft = new URL(consultation.href);
-  draft.search = encodeURIComponent(message);
-  consultation.href = draft.href;
+  if (consultation) {
+    const draft = new URL(consultation.href);
+    draft.search = encodeURIComponent(message);
+    consultation.href = draft.href;
+  }
+  for (const link of document.querySelectorAll('a[data-store-cost-line]')) {
+    const draft = new URL(link.href);
+    const originalMessage = decodeURIComponent(draft.search.slice(1));
+    draft.search = encodeURIComponent(`${sourceLabel}\n${originalMessage}`);
+    link.href = draft.href;
+  }
+  for (const link of document.querySelectorAll('a[href^="sns-cost.html#"]')) {
+    const destination = new URL(link.href);
+    destination.searchParams.set('from', source);
+    link.href = destination.href;
+  }
 })();

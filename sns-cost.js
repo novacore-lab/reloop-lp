@@ -267,6 +267,9 @@
   const consultationSources = new Map([
     ['uptenpo-x', { booking: 'reloop_sns_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
     ['uptenpo-threads', { booking: 'reloop_sns_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
+    ['threads-pickup', { booking: 'reloop_sns_threads_pickup', line: 'Threadsの注文受付の投稿を見て、SNS運用費のページに進みました。' }],
+    ['threads-reservation', { booking: 'reloop_sns_threads_reservation', line: 'Threadsの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。' }],
+    ['x-reservation', { booking: 'reloop_sns_x_reservation', line: 'Xの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。' }],
     ['restaurant-diagnosis', { booking: 'reloop_diagnosis_sns', line: '飲食店の経営診断からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-x', { booking: 'reloop_diagnosis_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-threads', { booking: 'reloop_diagnosis_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
@@ -285,7 +288,7 @@
       const lineConsultation = document.querySelector(selector);
       const lineUrl = new URL(lineConsultation.href);
       const message = decodeURIComponent(lineUrl.search.slice(1));
-      lineUrl.search = encodeURIComponent(consultationSource.line + message);
+      lineUrl.search = encodeURIComponent(`${consultationSource.line}\n${message}`);
       lineConsultation.href = lineUrl.href;
     }
   }
