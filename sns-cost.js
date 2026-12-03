@@ -193,6 +193,39 @@
   form.querySelector('button[type="submit"]').disabled = false;
 
   const clipboard = window.navigator?.clipboard;
+  const postTheme = document.querySelector('#post-example-theme');
+  if (postTheme) {
+    const postDraft = document.querySelector('#post-example-draft');
+    const postStatus = document.querySelector('#post-example-status');
+    const copyPost = document.querySelector('#copy-post-example');
+    const drafts = new Map([
+      ['menu', postDraft.defaultValue],
+      ['hours', '［店名］の［日付］の営業案内を作る。\n実際のお店の写真を使い、変更する日と［営業時間・店休日］を見やすく表示する。\n前後の日と間違えないよう、通常営業に戻る［日付］も添える。'],
+      ['seats', '［店名］の［日付］に予約できる時間を案内する。\n［案内する時間帯］と［人数の目安］、［予約方法］を入れる。\n公開直前に状況を確認し、空きが変わっていたら日時や文面を更新する。'],
+    ]);
+    let currentTheme = postTheme.value;
+    postTheme.disabled = false;
+    postTheme.addEventListener('change', () => {
+      drafts.set(currentTheme, postDraft.value);
+      currentTheme = postTheme.value;
+      postDraft.value = drafts.get(currentTheme);
+      postStatus.textContent = '';
+    });
+    postDraft.addEventListener('input', () => { postStatus.textContent = ''; });
+    if (clipboard?.writeText) {
+      copyPost.hidden = false;
+      copyPost.addEventListener('click', async () => {
+        try {
+          await clipboard.writeText(postDraft.value);
+          postStatus.textContent = '制作メモをコピーしました。';
+        } catch {
+          postDraft.focus();
+          postDraft.select();
+          postStatus.textContent = '選択した制作メモを端末の操作でコピーしてください。';
+        }
+      });
+    }
+  }
   if (clipboard?.writeText) {
     const copyButton = document.querySelector('#copy-trial-url');
     const referral = document.querySelector('#trial-referral');
