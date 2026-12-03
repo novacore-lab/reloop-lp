@@ -5,13 +5,14 @@
   const measurementId = 'G-H6J6L5E0SV';
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
   const trialPlacements = new Set([
-    'trial-referral', 'trial-quick-start', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
+    'trial-referral', 'trial-quick-start', 'trial-handover-start', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
     'retention-trial-before', 'retention-trial-after', 'reloop-video-trial', 'diagnosis-result-trial',
   ]);
   const internalRoutes = new Map([
     ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit']])],
     ['/reloop-lp/katteni-trial.html', new Map([
       ['reloop-video', 'reloop-video'],
+      ['trial-handover', 'trial-handover'],
       ...['restaurant-diagnosis', 'diagnosis-uptenpo-x', 'diagnosis-uptenpo-threads',
         'diagnosis-note-reservation', 'diagnosis-note-staffing', 'diagnosis-note-opening']
         .map(source => [source, 'restaurant-diagnosis']),
