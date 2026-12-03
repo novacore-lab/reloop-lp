@@ -41,6 +41,8 @@
     .cost-result { margin-block: 12px; font-weight: 700; }
     .cost-estimate p:empty { display: none; }
     .cost-estimate p + p { margin-top: 4px; }
+    .calculator-trial { margin-block: 16px; padding: 14px; background: var(--mint); border-radius: 8px; }
+    .calculator-trial .katteni-offer-actions { align-items: center; }
     #plan-selection-status:empty { margin: 0; }
     .plan-use { font: inherit; font-size: .85rem; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; cursor: pointer; }
     .trial-steps { margin-top: 14px; }
@@ -105,10 +107,17 @@
           <p class="cost-result" id="cost-result"></p>
           <p id="cost-break-even"></p>
         </div>
+        <aside class="calculator-trial" id="calculator-trial" aria-labelledby="calculator-trial-title">
+          <p id="calculator-trial-title"><strong>【PR】カッテニで1本作り、作業時間を測る</strong></p>
+          <p>看板メニューの写真を使い、撮影から投稿前の確認までにかかった時間を試算に入れて比べられます。</p>
+          <p>以下の紹介リンクからブラウザで登録すると、初めての方は14日間無料です。カード登録が必要です。期間内に解約しない場合は選んだプランの料金がかかります。</p>
+          <div class="katteni-offer-actions">
+            <a class="button" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
+            <a href="#trial-start">登録・解約の手順</a>
+            <a href="#plans">体験後の料金</a>
+          </div>
+        </aside>
         <p>初期値はカッテニ週1プランです。<a href="#plans">プランごとの料金</a>から選ぶと、動画・画像・作り直しの合計が制作枠を超えた分だけ、追加チケット代を月額に足します。料金欄を手入力すると、その額で比較できます。費用は税込か税抜にそろえます。広告費や一時的な解約費は含みません。作業時間は動画を作る分で試算します。</p>
-        <p>短縮できる時間を確かめたい方は、お店の写真で1本試して、撮影から投稿前の確認までにかかった時間を計ってみてください。</p>
-        <p>【PR】カッテニの14日間無料体験は初回限定で、カード登録が必要です。期間内に解約しない場合は選んだプランの料金がかかります。</p>
-        <p><a href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a> · <a href="#consult">体験後の料金と解約方法</a></p>
         <noscript><p>計算フォームを使えない場合は、上の試算例を参考にしてください。</p></noscript>
       </form>
     </section>
