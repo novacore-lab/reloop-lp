@@ -127,10 +127,17 @@
   updatePlanFee();
   form.querySelector('button[type="submit"]').disabled = false;
 
-  if (new URLSearchParams(window.location.search).get('from') === 'restaurant-diagnosis') {
+  const sourceEntries = new URLSearchParams(window.location.search).getAll('from');
+  const bookingSources = new Map([
+    ['restaurant-diagnosis', 'reloop_diagnosis_sns'],
+    ['diagnosis-uptenpo-x', 'reloop_diagnosis_x'],
+    ['diagnosis-uptenpo-threads', 'reloop_diagnosis_threads'],
+  ]);
+  const bookingSource = sourceEntries.length === 1 ? bookingSources.get(sourceEntries[0]) : undefined;
+  if (bookingSource) {
     const consultation = document.querySelector('#sns-cost-consultation');
     const url = new URL(consultation.href);
-    url.searchParams.set('source', 'reloop_diagnosis_sns');
+    url.searchParams.set('source', bookingSource);
     consultation.href = url.href;
   }
 })();
