@@ -15,34 +15,47 @@
   const status = document.getElementById('store-analytics-status');
   const page = new URL(location.pathname, location.origin);
   const campaign = new URLSearchParams(location.search);
-  const previousSocialLinks = {
-    'uptenpo-x': 'x',
-    'uptenpo-threads': 'threads',
-    'diagnosis-uptenpo-x': 'x',
-    'diagnosis-uptenpo-threads': 'threads',
-    'threads-pickup': 'threads',
-    'threads-reservation': 'threads',
-    'x-reservation': 'x'
-  };
-  const socialSource = campaign.get('utm_source') ?? previousSocialLinks[campaign.get('from')];
+  const knownSocialLinks = new Map([
+    ['uptenpo-x', ['x', 'restaurant_diagnosis']],
+    ['uptenpo-threads', ['threads', 'restaurant_diagnosis']],
+    ['diagnosis-uptenpo-x', ['x', 'restaurant_diagnosis']],
+    ['diagnosis-uptenpo-threads', ['threads', 'restaurant_diagnosis']],
+    ['threads-pickup', ['threads', 'pickup_cost']],
+    ['threads-reservation', ['threads', 'reservation_migration']],
+    ['x-reservation', ['x', 'reservation_migration']],
+  ]);
+  const knownLink = knownSocialLinks.get(campaign.get('from'));
+  const socialSource = campaign.get('utm_source') ?? knownLink?.[0];
+  const socialReferrers = new Map([
+    ['t.co', 'x'], ['x.com', 'x'], ['www.x.com', 'x'], ['twitter.com', 'x'],
+    ['threads.com', 'threads'], ['www.threads.com', 'threads'], ['l.threads.com', 'threads'],
+    ['threads.net', 'threads'], ['www.threads.net', 'threads'], ['l.threads.net', 'threads'],
+  ]);
   const referrerHosts = new Set([
-    't.co', 'x.com', 'www.x.com', 'twitter.com',
-    'threads.com', 'www.threads.com', 'l.threads.com', 'threads.net', 'www.threads.net', 'l.threads.net',
+    ...socialReferrers.keys(),
     'note.com', 'www.google.com', 'www.google.co.jp', 'www.bing.com'
   ]);
   let referrer = '';
+  let referringPlatform;
   if (document.referrer) {
     try {
       const source = new URL(document.referrer);
       if (referrerHosts.has(source.hostname) || source.origin === page.origin) referrer = source.origin + '/';
+      if (source.protocol === 'https:') referringPlatform = socialReferrers.get(source.hostname);
     } catch {
       // Referrer data can be absent or unavailable in an in-app browser.
     }
   }
-  if (socialSource === 'x' || socialSource === 'threads') {
+  const medium = campaign.get('utm_medium') ?? '';
+  const hasAdMarker = ['gclid', 'dclid', 'gbraid', 'wbraid'].some(name => campaign.has(name));
+  if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && (socialSource === 'x' || socialSource === 'threads')) {
     page.searchParams.set('utm_source', socialSource);
     page.searchParams.set('utm_medium', 'organic_social');
     page.searchParams.set('utm_campaign', 'store_tools');
+    if (knownLink?.[0] === socialSource) page.searchParams.set('utm_content', knownLink[1]);
+  } else if (!hasAdMarker && !medium && !socialSource && referringPlatform) {
+    page.searchParams.set('utm_source', referringPlatform);
+    page.searchParams.set('utm_medium', 'referral');
   }
   const pageData = { page_location: page.href, page_referrer: referrer, page_title: document.title };
   const denied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
