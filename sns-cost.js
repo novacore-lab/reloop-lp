@@ -127,8 +127,26 @@
   updatePlanFee();
   form.querySelector('button[type="submit"]').disabled = false;
 
+  const clipboard = window.navigator?.clipboard;
+  if (clipboard?.writeText) {
+    const copyButton = document.querySelector('#copy-trial-url');
+    const referral = document.querySelector('#trial-referral');
+    const copyStatus = document.querySelector('#trial-url-status');
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await clipboard.writeText(referral.href);
+        copyStatus.textContent = '紹介リンクをコピーしました。SafariやChromeのアドレス欄に貼り付けて開いてください。';
+      } catch {
+        copyStatus.textContent = '上の体験リンクを長押しするか、右クリックしてコピーしてください。';
+      }
+    });
+  }
+
   const sourceEntries = new URLSearchParams(window.location.search).getAll('from');
   const consultationSources = new Map([
+    ['uptenpo-x', { booking: 'reloop_sns_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
+    ['uptenpo-threads', { booking: 'reloop_sns_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
     ['restaurant-diagnosis', { booking: 'reloop_diagnosis_sns', line: '飲食店の経営診断からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-x', { booking: 'reloop_diagnosis_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-threads', { booking: 'reloop_diagnosis_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],

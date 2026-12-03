@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261203-trial-line"></script>
+  <script defer src="sns-cost.js?v=20261203-trial-browser"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -47,6 +47,9 @@
     .plan-use { font: inherit; font-size: .85rem; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; cursor: pointer; }
     .trial-steps { margin-top: 14px; }
     .trial-steps summary { font-weight: 700; cursor: pointer; }
+    #copy-trial-url { margin-top: 8px; font-family: inherit; cursor: pointer; }
+    #copy-trial-url[hidden] { display: none; }
+    #trial-url-status:empty { margin: 0; }
   </style>
 </head>
 <body>
@@ -64,11 +67,17 @@
       <p class="katteni-offer-terms">初めての方は、紹介リンクからブラウザで登録すると14日間で動画や画像を合わせて3本まで作れます。作り直しも1本分です。カード登録が必要です。期間内に解約すれば請求はありません。継続すると選んだプランの料金が自動で請求されます。お支払い情報を入れる前に、申込画面の「14日間無料」の表示と、体験後の支払額をご確認ください。</p>
       <p class="katteni-offer-terms">体験後の週1プランは月払いで税込10,978円です。年払いを選ぶ場合は、申込画面で年間の支払額を確認してください。</p>
       <div class="katteni-offer-actions">
-        <a class="button" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
+        <a class="button" id="trial-referral" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
         <a class="button outline" id="sns-trial-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E5%BA%97%E8%88%97%E3%81%AESNS%E9%81%8B%E7%94%A8%E3%81%A8%E3%80%81%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">無料体験の前にLINEで相談する</a>
         <a class="trial-entry-details" href="#plans">料金と投稿上限を見る</a>
         <a class="trial-entry-details" href="#connect-store-sns">先にSNS連携の手順を見る</a>
       </div>
+      <details class="trial-steps">
+        <summary>SNSアプリ内で登録画面が開かないとき</summary>
+        <p>上の体験リンクを長押ししてコピーし、SafariやChromeのアドレス欄に貼り付けて開いてください。登録後にアプリを使う場合は、同じアカウントでログインします。</p>
+        <button type="button" class="button outline" id="copy-trial-url" hidden>紹介リンクをコピー</button>
+        <p id="trial-url-status" role="status"></p>
+      </details>
       <p class="katteni-offer-terms">申込画面に「7日間」と出た場合は、カードを登録する前に、プラン選択画面で紹介コード <code>QNTEJW7R33</code> を確認してください。</p>
       <details class="trial-steps">
         <summary>紹介コードの確認と、無料体験を始める手順</summary>
