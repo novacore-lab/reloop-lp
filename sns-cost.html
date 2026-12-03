@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261203-plan-comparison"></script>
+  <script defer src="sns-cost.js?v=20261203-cash-and-time"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -127,6 +127,8 @@
         <p id="post-limit-help">投稿枠は制作本数と別です。複数SNSに予約する場合は、体験中の利用状況を見て、ひと月に使う投稿枠の目安を入れてください。分からない場合は空欄で試算できます。</p>
         <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
         <div class="cost-estimate" role="status" aria-atomic="true">
+          <p id="cost-cash-change"></p>
+          <p id="cost-time-change"></p>
           <p class="cost-result" id="cost-result"></p>
           <p id="cost-break-even"></p>
           <p id="plan-alternative"></p>
@@ -142,7 +144,7 @@
             <a href="#plans">体験後の料金</a>
           </div>
         </aside>
-        <p>初期値はカッテニ週1プランです。<a href="#plans">プランごとの料金</a>から選ぶと、動画・画像・作り直しの合計が制作枠を超えた分だけ、追加チケット代を月額に足します。料金欄を手入力すると、その額で比較できます。費用は税込か税抜にそろえます。広告費や一時的な解約費は含みません。作業時間は動画を作る分で試算します。</p>
+        <p>初期値はカッテニ週1プランです。<a href="#plans">プランごとの料金</a>から選ぶと、動画・画像・作り直しの合計が制作枠を超えた分だけ、追加チケット代を月額に足します。料金欄を手入力すると、その額で比較できます。費用は税込か税抜にそろえます。広告費や一時的な解約費は含みません。作業時間の換算には、動画を作る時間と入力した時給を使います。</p>
         <noscript><p>計算フォームを使えない場合は、上の試算例を参考にしてください。</p></noscript>
       </form>
     </section>

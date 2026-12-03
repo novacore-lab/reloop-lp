@@ -2,6 +2,8 @@
   const form = document.querySelector('#cost-calculator');
   const output = form.querySelector('#cost-result');
   const target = form.querySelector('#cost-break-even');
+  const cashChange = form.querySelector('#cost-cash-change');
+  const timeChange = form.querySelector('#cost-time-change');
   const monthlyVideos = form.querySelector('#videos-per-month');
   const extraCreations = form.querySelector('#extra-creations');
   const monthlyPosts = form.querySelector('#posts-per-month');
@@ -19,7 +21,7 @@
     ? planButtons.find(button => button.dataset.defaultPlan === 'true')?.dataset
     : undefined;
   const format = new Intl.NumberFormat('ja-JP');
-  const formatMinutes = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
+  const formatTime = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
   let alternativePlan;
 
   function postLimitNotice() {
@@ -77,17 +79,32 @@
     const removedFees = replacedCost.valueAsNumber;
     const addedFees = toolFee.valueAsNumber - removedFees;
     const savedMinutes = minutesBefore.valueAsNumber - minutesAfter.valueAsNumber;
-    const monthlyDifference = Math.round(addedFees - savedMinutes * videos * hourly / 60);
-    if (!Number.isSafeInteger(monthlyDifference)) {
+    const monthlyMinutes = savedMinutes * videos;
+    const monthlyDifference = Math.round(addedFees - monthlyMinutes * hourly / 60);
+    if (![addedFees, monthlyMinutes, monthlyDifference].every(Number.isSafeInteger)) {
       output.textContent = '入力した数字を確認してください。';
       return;
     }
 
+    if (cashChange && timeChange) {
+      cashChange.textContent = addedFees === 0
+        ? 'ツール代・外注費として毎月支払う額は同じです。'
+        : `ツール代・外注費として毎月支払う額は${format.format(Math.abs(addedFees))}円${addedFees > 0 ? '増えます' : '減ります'}。`;
+      const absoluteMinutes = Math.abs(monthlyMinutes);
+      const duration = absoluteMinutes < 60
+        ? `${format.format(absoluteMinutes)}分`
+        : `約${formatTime.format(absoluteMinutes / 60)}時間`;
+      timeChange.textContent = monthlyMinutes === 0
+        ? '月の動画作業時間は同じです。'
+        : `月の動画作業時間は${duration}${monthlyMinutes > 0 ? '短く' : '長く'}なる試算です。`;
+    }
+
+    const combined = '毎月の支払額に、作業時間を円に換算した額を足すと、';
     if (monthlyDifference === 0) {
-      output.textContent = '月の費用は、今とほぼ同じになる試算です。';
+      output.textContent = combined + '今とほぼ同じになる試算です。';
     } else {
       const change = monthlyDifference > 0 ? '増える' : '下がる';
-      output.textContent = `今と比べて、月の費用は約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
+      output.textContent = combined + `今より月に約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
     }
 
     if (addedFees <= 0) {
@@ -100,7 +117,7 @@
     }
     const requiredMinutes = Math.ceil(addedFees * 600 / hourly / videos) / 10;
     if (!Number.isFinite(requiredMinutes)) return;
-    const threshold = `見直し後に増える月額分を作業時間で補う目安は、1本あたり約${formatMinutes.format(requiredMinutes)}分の短縮です。`;
+    const threshold = `見直し後に増える月額分を作業時間で補う目安は、1本あたり約${formatTime.format(requiredMinutes)}分の短縮です。`;
     if (requiredMinutes > minutesBefore.valueAsNumber) {
       target.textContent = threshold + 'いまの作業時間をすべて削っても届かない試算です。';
       return;
@@ -117,9 +134,9 @@
   });
 
   function clearEstimate() {
-    output.textContent = '';
-    target.textContent = '';
-    alternative.textContent = '';
+    for (const line of [output, target, cashChange, timeChange, alternative]) {
+      if (line) line.textContent = '';
+    }
     applyAlternative.hidden = true;
     alternativePlan = undefined;
   }
