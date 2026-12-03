@@ -271,6 +271,7 @@
     ['threads-reservation', { booking: 'reloop_sns_threads_reservation', line: 'Threadsの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。' }],
     ['x-reservation', { booking: 'reloop_sns_x_reservation', line: 'Xの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。' }],
     ['restaurant-diagnosis', { booking: 'reloop_diagnosis_sns', line: '飲食店の経営診断からSNS運用費のページを見ました。' }],
+    ['repeat-visit', { booking: 'reloop_repeat_visit', line: '再来店の試算から、カッテニの案内を見ました。' }],
     ['diagnosis-uptenpo-x', { booking: 'reloop_diagnosis_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
     ['diagnosis-uptenpo-threads', { booking: 'reloop_diagnosis_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
     ['diagnosis-note-reservation', { booking: 'reloop_note_reservation', line: 'noteの予約・空席対策の記事からSNS運用費のページを見ました。' }],

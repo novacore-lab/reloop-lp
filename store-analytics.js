@@ -99,6 +99,10 @@
 
   function collectPageData() {
     const locationForAnalytics = new URL(page);
+    const from = campaign.getAll('from');
+    if (page.pathname === '/reloop-lp/sns-cost.html' && from.length === 1 && from[0] === 'repeat-visit') {
+      locationForAnalytics.searchParams.set('from', 'repeat-visit');
+    }
     const source = socialAttribution();
     if (source) {
       locationForAnalytics.searchParams.set('utm_source', source.source);
