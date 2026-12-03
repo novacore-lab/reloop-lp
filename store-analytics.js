@@ -150,12 +150,14 @@
   for (const button of settings.querySelectorAll('[data-analytics-choice]')) {
     button.addEventListener('click', () => saveChoice(button.dataset.analyticsChoice));
   }
-  function recordAction(name) {
-    tag('event', name, { ...pageData, send_to: measurementId });
+  function recordAction(name, fields = {}) {
+    tag('event', name, { ...pageData, ...fields, send_to: measurementId });
   }
   for (const link of document.querySelectorAll(`a[rel~="sponsored"][href="${trialUrl}"]`)) {
     link.addEventListener('click', () => {
-      if (allowed) recordAction('katteni_trial_click');
+      if (!allowed) return;
+      const linkId = link.id === 'retention-trial-before' || link.id === 'retention-trial-after' ? link.id : undefined;
+      recordAction('katteni_trial_click', linkId ? { link_id: linkId } : {});
     });
   }
   for (const link of document.querySelectorAll(`a[data-store-cost-line][href^="${costLineUrl}?"]`)) {
@@ -177,6 +179,7 @@
   for (const [attribute, signal, eventName] of [
     ['data-track-trial-copy', 'katteni-trial-link-copied', 'katteni_trial_link_copy'],
     ['data-track-post-draft', 'katteni-post-draft-ready', 'katteni_post_draft_ready'],
+    ['data-track-promotion-estimate', 'promotion-estimate-ready', 'promotion_estimate_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;
     document.addEventListener(signal, () => {
