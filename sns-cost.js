@@ -15,6 +15,8 @@
   const planStatus = form.querySelector('#plan-selection-status');
   const alternative = form.querySelector('#plan-alternative');
   const applyAlternative = form.querySelector('#apply-plan-alternative');
+  const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
+  const trialLine = document.querySelector('#sns-trial-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
   const planButtons = [...document.querySelectorAll('[data-plan-fee]')];
   let selectedPlan = toolFee.value === toolFee.defaultValue
@@ -23,6 +25,16 @@
   const format = new Intl.NumberFormat('ja-JP');
   const formatTime = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
   let alternativePlan;
+
+  function updateCalculatorConsultation(planName) {
+    if (!calculatorLine || !trialLine) return;
+    const url = new URL(trialLine.href);
+    if (planName) {
+      const message = decodeURIComponent(url.search.slice(1));
+      url.search = encodeURIComponent(`${message}\n試算したプラン：${planName}（Web月払い）`);
+    }
+    calculatorLine.href = url.href;
+  }
 
   function postLimitNotice() {
     if (!selectedPlan || !(monthlyPosts.valueAsNumber > Number(selectedPlan.planPostLimit))) return '';
@@ -85,6 +97,7 @@
       output.textContent = '入力した数字を確認してください。';
       return;
     }
+    updateCalculatorConsultation(selectedPlan?.planName);
 
     if (cashChange && timeChange) {
       cashChange.textContent = addedFees === 0
@@ -139,6 +152,7 @@
     }
     applyAlternative.hidden = true;
     alternativePlan = undefined;
+    updateCalculatorConsultation();
   }
 
   form.addEventListener('input', clearEstimate);
@@ -293,4 +307,5 @@
       lineConsultation.href = lineUrl.href;
     }
   }
+  updateCalculatorConsultation();
 })();

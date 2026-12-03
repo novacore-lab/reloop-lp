@@ -11,6 +11,7 @@
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
   const snsLineEvents = new Map([
     ['sns-trial-line-consultation', 'katteni_consult_line_open'],
+    ['sns-calculator-line-consultation', 'katteni_calculator_line_open'],
     ['sns-trial-payment-line', 'katteni_first_payment_line_open'],
     ['sns-line-consultation', 'store_sns_line_open'],
   ]);
