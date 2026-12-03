@@ -4,6 +4,11 @@
 
   const measurementId = 'G-H6J6L5E0SV';
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
+  const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
+  const bookingEvents = new Map([
+    ['RE:LOOPの相談（公式LINE）', 'reloop_booking_open'],
+    ['カッテニの相談（SNS投稿+動画）', 'katteni_booking_open'],
+  ]);
   const choiceKey = 'uptenpo-store-analytics-v1';
   const disableKey = 'ga-disable-' + measurementId;
   const status = document.getElementById('store-analytics-status');
@@ -88,13 +93,24 @@
   for (const button of settings.querySelectorAll('[data-analytics-choice]')) {
     button.addEventListener('click', () => saveChoice(button.dataset.analyticsChoice));
   }
-  function recordTrialAction(name) {
+  function recordAction(name) {
     tag('event', name, { ...pageData, send_to: measurementId });
   }
   for (const link of document.querySelectorAll(`a[rel~="sponsored"][href="${trialUrl}"]`)) {
     link.addEventListener('click', () => {
-      if (allowed) recordTrialAction('katteni_trial_click');
+      if (allowed) recordAction('katteni_trial_click');
     });
+  }
+  if (settings.hasAttribute('data-track-booking')) {
+    for (const link of document.querySelectorAll(`a[href^="${bookingUrl}?"]`)) {
+      link.addEventListener('click', () => {
+        if (!allowed) return;
+        const destination = new URL(link.href, location.href);
+        if (destination.origin + destination.pathname !== bookingUrl) return;
+        const name = bookingEvents.get(destination.searchParams.get('pa1qouoklqink'));
+        if (name) recordAction(name);
+      });
+    }
   }
   for (const [attribute, signal, eventName] of [
     ['data-track-trial-copy', 'katteni-trial-link-copied', 'katteni_trial_link_copy'],
@@ -103,7 +119,7 @@
     if (!settings.hasAttribute(attribute)) continue;
     document.addEventListener(signal, () => {
       if (!allowed || recordedActions.has(eventName)) return;
-      recordTrialAction(eventName);
+      recordAction(eventName);
       recordedActions.add(eventName);
     });
   }
