@@ -3,12 +3,19 @@
   if (!settings) return;
 
   const measurementId = 'G-H6J6L5E0SV';
+  const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
   const choiceKey = 'uptenpo-store-analytics-v1';
   const disableKey = 'ga-disable-' + measurementId;
   const status = document.getElementById('store-analytics-status');
   const page = new URL(location.pathname, location.origin);
   const campaign = new URLSearchParams(location.search);
-  const socialSource = campaign.get('utm_source');
+  const previousSocialLinks = {
+    'uptenpo-x': 'x',
+    'uptenpo-threads': 'threads',
+    'diagnosis-uptenpo-x': 'x',
+    'diagnosis-uptenpo-threads': 'threads'
+  };
+  const socialSource = campaign.get('utm_source') ?? previousSocialLinks[campaign.get('from')];
   const referrerHosts = new Set([
     't.co', 'x.com', 'www.x.com', 'twitter.com',
     'threads.com', 'www.threads.com', 'l.threads.com', 'threads.net', 'www.threads.net', 'l.threads.net',
@@ -80,7 +87,7 @@
   for (const button of settings.querySelectorAll('[data-analytics-choice]')) {
     button.addEventListener('click', () => saveChoice(button.dataset.analyticsChoice));
   }
-  for (const link of document.querySelectorAll('[data-katteni-trial]')) {
+  for (const link of document.querySelectorAll(`a[rel~="sponsored"][href="${trialUrl}"]`)) {
     link.addEventListener('click', () => {
       if (allowed) tag('event', 'katteni_trial_click', { ...pageData, send_to: measurementId });
     });

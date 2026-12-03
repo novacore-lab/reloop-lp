@@ -12,11 +12,14 @@
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="sns-cost.js?v=20261203-image-and-video-estimate"></script>
+  <script defer src="store-analytics.js?v=20261203-social-source"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
     .cost-header a, .cost-guide a:not(.button) { text-decoration: underline; text-underline-offset: .2em; }
     .cost-header h1 { margin: 12px 0; font-size: clamp(26px, 5vw, 39px); }
+    #store-analytics { margin-top: 24px; font-size: .875rem; }
+    #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
     .cost-header p { color: var(--muted); }
     .cost-guide { padding-block: 24px 48px; }
     .cost-guide section { padding-block: 24px; border-bottom: 1px solid var(--line); }
@@ -260,6 +263,12 @@
       <p class="katteni-offer-terms"><a class="trial-entry-details" href="#trial-start">紹介コードの確認と解約手順を見る</a> · <a href="#sns-line-support">公式LINEで相談する</a></p>
     </aside>
     <p><a href="recruit-cost.html">飲食店の求人費の比べ方を見る</a></p>
+    <section id="store-analytics" hidden aria-label="アクセス計測の設定">
+      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリックを集計します。フォームの入力値はブラウザ内で処理します。</p>
+      <button type="button" data-analytics-choice="yes">計測を許可</button>
+      <button type="button" data-analytics-choice="no">計測を停止</button>
+      <p id="store-analytics-status" role="status"></p>
+    </section>
   </main>
 </body>
 </html>
