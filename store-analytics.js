@@ -11,6 +11,8 @@
     ['カッテニの相談（SNS投稿+動画）', 'katteni_booking_open'],
   ]);
   const choiceKey = 'uptenpo-store-analytics-v1';
+  const socialVisitKey = 'uptenpo-store-social-visit-v1';
+  const socialVisitDuration = 30 * 60 * 1000;
   const disableKey = 'ga-disable-' + measurementId;
   const status = document.getElementById('store-analytics-status');
   const page = new URL(location.pathname, location.origin);
@@ -26,6 +28,8 @@
   ]);
   const knownLink = knownSocialLinks.get(campaign.get('from'));
   const socialSource = campaign.get('utm_source') ?? knownLink?.[0];
+  const isSocialSource = source => source === 'x' || source === 'threads';
+  const isStorePage = url => url.origin === page.origin && /^\/(?:reloop-lp|restaurant-diagnosis)\//.test(url.pathname);
   const socialReferrers = new Map([
     ['t.co', 'x'], ['x.com', 'x'], ['www.x.com', 'x'], ['twitter.com', 'x'],
     ['threads.com', 'threads'], ['www.threads.com', 'threads'], ['l.threads.com', 'threads'],
@@ -37,9 +41,11 @@
   ]);
   let referrer = '';
   let referringPlatform;
+  let fromStorePage = false;
   if (document.referrer) {
     try {
       const source = new URL(document.referrer);
+      fromStorePage = isStorePage(source);
       if (referrerHosts.has(source.hostname) || source.origin === page.origin) referrer = source.origin + '/';
       if (source.protocol === 'https:') referringPlatform = socialReferrers.get(source.hostname);
     } catch {
@@ -48,16 +54,13 @@
   }
   const medium = campaign.get('utm_medium') ?? '';
   const hasAdMarker = ['gclid', 'dclid', 'gbraid', 'wbraid'].some(name => campaign.has(name));
-  if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && (socialSource === 'x' || socialSource === 'threads')) {
-    page.searchParams.set('utm_source', socialSource);
-    page.searchParams.set('utm_medium', 'organic_social');
-    page.searchParams.set('utm_campaign', 'store_tools');
-    if (knownLink?.[0] === socialSource) page.searchParams.set('utm_content', knownLink[1]);
+  let entry;
+  if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(socialSource)) {
+    entry = { source: socialSource, medium: 'organic_social', content: knownLink?.[0] === socialSource ? knownLink[1] : undefined };
   } else if (!hasAdMarker && !medium && !socialSource && referringPlatform) {
-    page.searchParams.set('utm_source', referringPlatform);
-    page.searchParams.set('utm_medium', 'referral');
+    entry = { source: referringPlatform, medium: 'referral' };
   }
-  const pageData = { page_location: page.href, page_referrer: referrer, page_title: document.title };
+  let pageData;
   const denied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
   let allowed = false;
   let configured = false;
@@ -68,14 +71,51 @@
     (window.dataLayer ??= []).push(arguments);
   }
 
+  function socialAttribution() {
+    try {
+      if (entry && isStorePage(page)) {
+        sessionStorage.setItem(socialVisitKey, JSON.stringify({ ...entry, expires: Date.now() + socialVisitDuration }));
+      } else if (fromStorePage && isStorePage(page) && !hasAdMarker && !medium && !socialSource) {
+        const saved = JSON.parse(sessionStorage.getItem(socialVisitKey));
+        if (saved && saved.expires > Date.now() && isSocialSource(saved.source) &&
+            (saved.medium === 'organic_social' || saved.medium === 'referral')) return saved;
+      } else {
+        sessionStorage.removeItem(socialVisitKey);
+      }
+    } catch {
+      // Use the source available on the current page when session storage is unavailable.
+    }
+    return entry;
+  }
+
+  function collectPageData() {
+    const locationForAnalytics = new URL(page);
+    const source = socialAttribution();
+    if (source) {
+      locationForAnalytics.searchParams.set('utm_source', source.source);
+      locationForAnalytics.searchParams.set('utm_medium', source.medium);
+      if (source.medium === 'organic_social') {
+        locationForAnalytics.searchParams.set('utm_campaign', 'store_tools');
+        if ([...knownSocialLinks.values()].some(([platform, content]) => platform === source.source && content === source.content)) {
+          locationForAnalytics.searchParams.set('utm_content', source.content);
+        }
+      }
+    }
+    return { page_location: locationForAnalytics.href, page_referrer: referrer, page_title: document.title };
+  }
+
   function applyChoice(value) {
     allowed = value === 'yes';
     window[disableKey] = !allowed;
     status.textContent = allowed ? '計測を許可しています。' : '計測は停止中です。';
     if (!allowed) {
+      try { sessionStorage.removeItem(socialVisitKey); } catch {
+        // No saved attribution can be used when storage is unavailable.
+      }
       if (configured) tag('consent', 'update', denied);
       return;
     }
+    pageData = collectPageData();
     if (!configured) {
       tag('consent', 'default', denied);
       tag('consent', 'update', { ...denied, analytics_storage: 'granted' });
