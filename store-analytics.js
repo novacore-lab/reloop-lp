@@ -9,6 +9,10 @@
     'retention-trial-before', 'retention-trial-after',
   ]);
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
+  const snsLineEvents = new Map([
+    ['sns-trial-line-consultation', 'katteni_consult_line_open'],
+    ['sns-line-consultation', 'store_sns_line_open'],
+  ]);
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
   const bookingEvents = new Map([
     ['RE:LOOPの相談（公式LINE）', 'reloop_booking_open'],
@@ -163,9 +167,11 @@
       recordAction('katteni_trial_click', trialPlacements.has(link.id) ? { link_id: link.id } : {});
     });
   }
-  for (const link of document.querySelectorAll(`a[data-store-cost-line][href^="${costLineUrl}?"]`)) {
+  for (const link of document.querySelectorAll(`a[href^="${costLineUrl}?"]`)) {
+    const eventName = snsLineEvents.get(link.id) ?? (link.hasAttribute('data-store-cost-line') ? 'store_cost_line_open' : undefined);
+    if (!eventName) continue;
     link.addEventListener('click', () => {
-      if (allowed) recordAction('store_cost_line_open');
+      if (allowed) recordAction(eventName);
     });
   }
   if (settings.hasAttribute('data-track-booking')) {
