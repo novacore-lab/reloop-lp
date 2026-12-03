@@ -189,6 +189,11 @@
       if (allowed) recordAction(eventName);
     });
   }
+  for (const link of document.querySelectorAll('a[data-motion-reservation-guide]')) {
+    link.addEventListener('click', () => {
+      if (allowed) recordAction('reservation_site_guide_open');
+    });
+  }
   if (settings.hasAttribute('data-track-booking')) {
     for (const link of document.querySelectorAll(`a[href^="${bookingUrl}?"]`)) {
       link.addEventListener('click', () => {
