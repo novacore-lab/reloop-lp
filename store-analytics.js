@@ -40,7 +40,7 @@
   let allowed = false;
   let configured = false;
   let viewed = false;
-  let recordedTrialCopy = false;
+  const recordedActions = new Set();
 
   function tag() {
     (window.dataLayer ??= []).push(arguments);
@@ -96,11 +96,15 @@
       if (allowed) recordTrialAction('katteni_trial_click');
     });
   }
-  if (settings.hasAttribute('data-track-trial-copy')) {
-    document.addEventListener('katteni-trial-link-copied', () => {
-      if (!allowed || recordedTrialCopy) return;
-      recordTrialAction('katteni_trial_link_copy');
-      recordedTrialCopy = true;
+  for (const [attribute, signal, eventName] of [
+    ['data-track-trial-copy', 'katteni-trial-link-copied', 'katteni_trial_link_copy'],
+    ['data-track-post-draft', 'katteni-post-draft-ready', 'katteni_post_draft_ready'],
+  ]) {
+    if (!settings.hasAttribute(attribute)) continue;
+    document.addEventListener(signal, () => {
+      if (!allowed || recordedActions.has(eventName)) return;
+      recordTrialAction(eventName);
+      recordedActions.add(eventName);
     });
   }
   window.addEventListener('storage', event => {

@@ -198,16 +198,53 @@
     const postDraft = document.querySelector('#post-example-draft');
     const postStatus = document.querySelector('#post-example-status');
     const copyPost = document.querySelector('#copy-post-example');
-    const drafts = new Map([
+    const templates = new Map([
       ['menu', postDraft.defaultValue],
       ['hours', '［店名］の［日付］の営業案内を作る。\n実際のお店の写真を使い、変更する日と［営業時間・店休日］を見やすく表示する。\n前後の日と間違えないよう、通常営業に戻る［日付］も添える。'],
       ['seats', '［店名］の［日付］に予約できる時間を案内する。\n［案内する時間帯］と［人数の目安］、［予約方法］を入れる。\n公開直前に状況を確認し、空きが変わっていたら日時や文面を更新する。'],
     ]);
+    const drafts = new Map(templates);
     let currentTheme = postTheme.value;
+    const builder = document.querySelector('#post-example-builder');
+    const inputList = document.querySelector('#post-example-inputs');
+    const fieldsByTheme = new Map();
+    const placeholder = /［([^］]+)］/g;
+
+    function showPostFields() {
+      if (!fieldsByTheme.has(currentTheme)) {
+        const labels = [...new Set(Array.from(templates.get(currentTheme).matchAll(placeholder), match => match[1]))];
+        const fields = new Map(labels.map(name => {
+          const label = document.createElement('label');
+          label.textContent = name;
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = 100;
+          label.append(input);
+          return [name, { label, input }];
+        }));
+        fieldsByTheme.set(currentTheme, fields);
+      }
+      inputList.replaceChildren(...Array.from(fieldsByTheme.get(currentTheme).values(), field => field.label));
+    }
+    document.querySelector('#apply-post-example').addEventListener('click', () => {
+      const fields = fieldsByTheme.get(currentTheme);
+      const hasInput = Array.from(fields.values()).some(({ input }) => input.value.trim());
+      if (!hasInput) {
+        postStatus.textContent = 'お店の情報を1項目以上入力してください。';
+        return;
+      }
+      postDraft.value = templates.get(currentTheme).replace(placeholder, (token, name) => fields.get(name).input.value.trim() || token);
+      postStatus.textContent = '制作メモを更新しました。店名・料金・日時を確認してからコピーしてください。';
+      postDraft.focus();
+      document.dispatchEvent(new Event('katteni-post-draft-ready'));
+    });
+    showPostFields();
+    builder.hidden = false;
     postTheme.disabled = false;
     postTheme.addEventListener('change', () => {
       drafts.set(currentTheme, postDraft.value);
       currentTheme = postTheme.value;
+      showPostFields();
       postDraft.value = drafts.get(currentTheme);
       postStatus.textContent = '';
     });
