@@ -11,6 +11,7 @@
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
   const snsLineEvents = new Map([
     ['sns-trial-line-consultation', 'katteni_consult_line_open'],
+    ['sns-trial-payment-line', 'katteni_first_payment_line_open'],
     ['sns-line-consultation', 'store_sns_line_open'],
   ]);
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';

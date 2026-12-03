@@ -284,7 +284,7 @@
     bookingUrl.searchParams.set('source', consultationSource.booking);
     consultation.href = bookingUrl.href;
 
-    for (const selector of ['#sns-line-consultation', '#sns-trial-line-consultation']) {
+    for (const selector of ['#sns-line-consultation', '#sns-trial-line-consultation', '#sns-trial-payment-line']) {
       const lineConsultation = document.querySelector(selector);
       const lineUrl = new URL(lineConsultation.href);
       const message = decodeURIComponent(lineUrl.search.slice(1));
