@@ -108,15 +108,15 @@
         <p role="status"></p>
       </details>
     </aside>
-    <section id="store-analytics" hidden aria-label="アクセス計測の設定">
-      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリックを集計します。フォームの入力値はブラウザ内で処理します。</p>
+    <section id="store-analytics" data-track-trial-copy hidden aria-label="アクセス計測の設定">
+      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリック・コピーを集計します。フォームの入力値はブラウザ内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>
       <button type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>
     </section>
   </main>
-  <script src="store-analytics.js" defer></script>
-  <script src="katteni-browser-entry.js" defer></script>
+  <script src="store-analytics.js?v=20261203-trial-copy" defer></script>
+  <script src="katteni-browser-entry.js?v=20261203-trial-copy" defer></script>
   <script type="module">
     const form = document.getElementById('holiday-maker');
     const draft = document.getElementById('holiday-draft');

@@ -40,6 +40,7 @@
   let allowed = false;
   let configured = false;
   let viewed = false;
+  let recordedTrialCopy = false;
 
   function tag() {
     (window.dataLayer ??= []).push(arguments);
@@ -87,9 +88,19 @@
   for (const button of settings.querySelectorAll('[data-analytics-choice]')) {
     button.addEventListener('click', () => saveChoice(button.dataset.analyticsChoice));
   }
+  function recordTrialAction(name) {
+    tag('event', name, { ...pageData, send_to: measurementId });
+  }
   for (const link of document.querySelectorAll(`a[rel~="sponsored"][href="${trialUrl}"]`)) {
     link.addEventListener('click', () => {
-      if (allowed) tag('event', 'katteni_trial_click', { ...pageData, send_to: measurementId });
+      if (allowed) recordTrialAction('katteni_trial_click');
+    });
+  }
+  if (settings.hasAttribute('data-track-trial-copy')) {
+    document.addEventListener('katteni-trial-link-copied', () => {
+      if (!allowed || recordedTrialCopy) return;
+      recordTrialAction('katteni_trial_link_copy');
+      recordedTrialCopy = true;
     });
   }
   window.addEventListener('storage', event => {

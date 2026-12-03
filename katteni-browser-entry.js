@@ -11,6 +11,7 @@
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(source.href);
+      document.dispatchEvent(new Event('katteni-trial-link-copied'));
       manual.hidden = true;
       status.textContent = '紹介リンクをコピーしました。SafariやChromeのアドレス欄に貼り付けてください。';
     } catch {
