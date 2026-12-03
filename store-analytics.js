@@ -6,7 +6,16 @@
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
   const trialPlacements = new Set([
     'trial-referral', 'trial-quick-start', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
-    'retention-trial-before', 'retention-trial-after',
+    'retention-trial-before', 'retention-trial-after', 'reloop-video-trial', 'diagnosis-result-trial',
+  ]);
+  const internalRoutes = new Map([
+    ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit']])],
+    ['/reloop-lp/katteni-trial.html', new Map([
+      ['reloop-video', 'reloop-video'],
+      ...['restaurant-diagnosis', 'diagnosis-uptenpo-x', 'diagnosis-uptenpo-threads',
+        'diagnosis-note-reservation', 'diagnosis-note-staffing', 'diagnosis-note-opening']
+        .map(source => [source, 'restaurant-diagnosis']),
+    ])],
   ]);
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
   const snsLineEvents = new Map([
@@ -101,9 +110,8 @@
   function collectPageData() {
     const locationForAnalytics = new URL(page);
     const from = campaign.getAll('from');
-    if (page.pathname === '/reloop-lp/sns-cost.html' && from.length === 1 && from[0] === 'repeat-visit') {
-      locationForAnalytics.searchParams.set('from', 'repeat-visit');
-    }
+    const route = from.length === 1 && internalRoutes.get(page.pathname)?.get(from[0]);
+    if (route) locationForAnalytics.searchParams.set('from', route);
     const source = socialAttribution();
     if (source) {
       locationForAnalytics.searchParams.set('utm_source', source.source);
