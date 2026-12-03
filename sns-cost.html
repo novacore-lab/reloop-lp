@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261203-diagnosis-source"></script>
+  <script defer src="sns-cost.js?v=20261203-post-limit"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
@@ -96,12 +96,14 @@
         <div class="cost-fields">
           <label>月に作る動画（本）<input id="videos-per-month" type="number" min="1" step="1" value="4" required></label>
           <label>月に作る画像・作り直し（回）<input id="extra-creations" type="number" min="0" step="1" value="0" required></label>
+          <label>月に使う投稿枠（任意・回）<input id="posts-per-month" type="number" min="0" step="1" aria-describedby="post-limit-help"></label>
           <label>現在の作業時間（1本・分）<input id="minutes-before" type="number" min="0" step="1" value="90" required></label>
           <label>ツール利用時に残る作業時間（1本・分）<input id="minutes-after" type="number" min="0" step="1" value="30" required></label>
           <label>作業費（1時間・円）<input id="hourly-cost" type="number" min="0" step="1" value="2000" required></label>
           <label>見直しでなくなる外注費・アプリ代（月額・円）<input id="replaced-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
           <label>比較するツールの月額と追加費用（税込・円）<input id="tool-fee" type="number" min="0" step="1" value="10978" required></label>
         </div>
+        <p id="post-limit-help">投稿枠は制作本数と別です。複数SNSに予約する場合は、体験中の利用状況を見て、ひと月に使う投稿枠の目安を入れてください。分からない場合は空欄で試算できます。</p>
         <button class="button outline" type="submit" disabled>月の費用差を計算する</button>
         <div class="cost-estimate" role="status" aria-atomic="true">
           <p class="cost-result" id="cost-result"></p>
@@ -140,9 +142,9 @@
         <caption>カッテニの月払い料金と、制作・投稿の上限</caption>
         <thead><tr><th scope="col">プラン</th><th scope="col">制作本数</th><th scope="col">投稿</th><th scope="col">月額（税込）</th></tr></thead>
         <tbody>
-          <tr><th scope="row">週1</th><td>月4本</td><td>月30回</td><td>10,978円<br><button class="plan-use" type="button" data-plan-name="週1" data-plan-fee="10978" data-plan-capacity="4" data-default-plan="true" aria-label="週1プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
-          <tr><th scope="row">週3</th><td>月13本</td><td>月60回</td><td>32,978円<br><button class="plan-use" type="button" data-plan-name="週3" data-plan-fee="32978" data-plan-capacity="13" aria-label="週3プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
-          <tr><th scope="row">毎日</th><td>月35本</td><td>月120回</td><td>87,780円<br><button class="plan-use" type="button" data-plan-name="毎日" data-plan-fee="87780" data-plan-capacity="35" aria-label="毎日プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
+          <tr><th scope="row">週1</th><td>月4本</td><td>月30回</td><td>10,978円<br><button class="plan-use" type="button" data-plan-name="週1" data-plan-fee="10978" data-plan-capacity="4" data-plan-post-limit="30" data-default-plan="true" aria-label="週1プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
+          <tr><th scope="row">週3</th><td>月13本</td><td>月60回</td><td>32,978円<br><button class="plan-use" type="button" data-plan-name="週3" data-plan-fee="32978" data-plan-capacity="13" data-plan-post-limit="60" aria-label="週3プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
+          <tr><th scope="row">毎日</th><td>月35本</td><td>月120回</td><td>87,780円<br><button class="plan-use" type="button" data-plan-name="毎日" data-plan-fee="87780" data-plan-capacity="35" data-plan-post-limit="120" aria-label="毎日プランの料金を試算に入れる" hidden>試算に入れる</button></td></tr>
         </tbody>
       </table>
       <p>月に動画4本と画像1本を作る場合は、週1プランに追加チケット1本（税込2,750円）を足して、計13,728円です。作り直した分も含め、体験中に実際に使った本数を参考にしてください。</p>

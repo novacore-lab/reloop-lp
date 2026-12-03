@@ -4,6 +4,7 @@
   const target = form.querySelector('#cost-break-even');
   const monthlyVideos = form.querySelector('#videos-per-month');
   const extraCreations = form.querySelector('#extra-creations');
+  const monthlyPosts = form.querySelector('#posts-per-month');
   const minutesBefore = form.querySelector('#minutes-before');
   const minutesAfter = form.querySelector('#minutes-after');
   const hourlyCost = form.querySelector('#hourly-cost');
@@ -18,11 +19,23 @@
   const format = new Intl.NumberFormat('ja-JP');
   const formatMinutes = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
 
+  function postLimitNotice() {
+    if (!selectedPlan || !(monthlyPosts.valueAsNumber > Number(selectedPlan.planPostLimit))) return '';
+    const { planName, planPostLimit } = selectedPlan;
+    return `入力した投稿回数は${planName}プランの月${format.format(Number(planPostLimit))}回を超えています。投稿回数かプランを見直してください。`;
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     target.textContent = '';
     if (!form.checkValidity()) {
       output.textContent = '入力した数字を確認してください。';
+      return;
+    }
+
+    const limitNotice = postLimitNotice();
+    if (limitNotice) {
+      output.textContent = limitNotice;
       return;
     }
 
@@ -96,11 +109,12 @@
     const charge = tickets > 0
       ? `追加チケット${format.format(tickets)}本を含めて月${format.format(fee)}円`
       : `月額${format.format(fee)}円`;
-    planStatus.textContent = `${planName}プランの${charge}を入れました。`;
+    planStatus.textContent = postLimitNotice() || `${planName}プランの${charge}を入れました。`;
   }
 
   monthlyVideos.addEventListener('input', updatePlanFee);
   extraCreations.addEventListener('input', updatePlanFee);
+  monthlyPosts.addEventListener('input', updatePlanFee);
   planButtons.forEach(button => {
     button.addEventListener('click', () => {
       selectedPlan = button.dataset;
