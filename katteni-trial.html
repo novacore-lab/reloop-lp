@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="trial-document">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,41 +14,76 @@
   <script defer src="store-analytics.js?v=20261204-web-plan-guide"></script>
   <script defer src="katteni-browser-entry.js?v=20261204-trial-copy-panels"></script>
   <style>
-    .trial-wrap { width: min(44rem, calc(100% - 2rem)); margin-inline: auto; }
-    .trial-header { background: #edf9f0; padding-block: 2rem 1.4rem; }
-    .trial-header h1 { margin-block: .7rem; font-size: clamp(1.55rem, 5vw, 2.4rem); line-height: 1.35; }
+    .trial-document { scroll-padding-top: 14px; }
+    .trial-page { background: #f8f7f0; line-height: 1.7; }
+    .trial-wrap { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
+    .trial-header { background: #173c31; color: #fffdf5; padding-block: 8px clamp(16px, 3vw, 28px); }
+    .trial-header a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 700; }
+    .trial-header h1 { margin-block: 0; font-size: clamp(1.55rem, 5vw, 2.5rem); line-height: 1.35; }
     .trial-wrap p { margin-block: .65rem; }
-    .trial-wrap main { padding-block: .35rem 2rem; }
-    .trial-wrap main section + section { margin-top: 1.6rem; }
+    .trial-wrap main { display: grid; gap: 14px; padding-block: clamp(12px, 3vw, 24px) 42px; }
+    .trial-wrap main > section { min-width: 0; margin: 0; padding: clamp(15px, 3vw, 26px); border: 1px solid #d9e2d8; border-radius: 14px; background: #fff; }
+    .trial-wrap main > section > h2 { font-size: clamp(19px, 3vw, 24px); }
     .trial-wrap a:not(.button) { text-decoration: underline; text-underline-offset: .19em; }
     .trial-wrap details { margin-top: .85rem; }
     .trial-wrap ol { padding-left: 1.45em; }
     .trial-wrap li + li { margin-top: .5rem; }
-    .trial-wrap summary { cursor: pointer; font-weight: 700; }
+    .trial-wrap summary { min-height: 44px; padding-block: 9px; cursor: pointer; font-weight: 700; }
     .trial-wrap button { margin: .25rem .35rem .25rem 0; padding: .45rem .65rem; font: inherit; }
     .trial-wrap input { width: 100%; font: inherit; }
     .trial-wrap [hidden] { display: none; }
+    .trial-start { box-shadow: 0 10px 30px #163c3010; }
+    .trial-start .katteni-offer-label { margin: 0 0 3px; }
+    .trial-start #trial-apply { font-size: clamp(20px, 3vw, 26px); line-height: 1.4; }
+    .trial-start p.trial-conditions { margin: 8px 0 10px; color: #324e41; }
+    .trial-start .trial-price-heading { font-size: 13px; font-weight: 700; color: #324e41; }
+    .trial-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 5px 0 7px; border: 1px solid #dce7d9; border-radius: 9px; background: #f3f7ef; }
+    .trial-prices > div { min-width: 0; padding: 7px 10px; }
+    .trial-prices > div + div { border-left: 1px solid #dce7d9; }
+    .trial-prices dt { font-size: 12px; color: #324e41; }
+    .trial-prices dd { margin: 0; color: #193c31; font-size: clamp(17px, 3vw, 22px); font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .trial-start p.trial-check { margin: 0; color: #405a4e; font-size: 13px; }
+    .trial-start .katteni-offer-actions { align-items: center; gap: 5px 14px; margin: 12px 0 4px; }
+    #trial-quick-start { min-height: 48px; background: #165b43; border-color: #165b43; box-shadow: none; }
+    #trial-quick-start:hover { background: #124633; }
+    .trial-start .katteni-offer-actions > a:not(.button), .trial-help a { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
+    .trial-help { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid #dce7d9; list-style: none; }
+    .trial-help li + li { margin-top: 0; }
+    .trial-start details { margin-top: 2px; padding-inline: 10px; border: 1px solid #dce7d9; border-radius: 8px; background: #f6f8f4; }
+    @media (max-width: 520px) {
+      .trial-help { display: grid; }
+      .trial-start .katteni-offer-actions { gap: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .trial-document { scroll-behavior: auto; } }
   </style>
 </head>
-<body>
+<body class="trial-page">
   <header class="trial-header">
     <div class="trial-wrap">
       <a href="sns-cost.html">UP TENPOのSNS運用費ガイド</a>
-      <h1>カッテニの14日間無料体験をブラウザで始める</h1>
+      <h1>カッテニの14日間無料体験</h1>
     </div>
   </header>
   <div class="trial-wrap">
     <main>
-      <section class="katteni-offer" aria-labelledby="trial-apply">
+      <section class="katteni-offer trial-start" aria-labelledby="trial-apply">
         <p class="katteni-offer-label">【PR】カッテニ</p>
-        <h2 id="trial-apply">申込画面で「14日間無料」と料金を確認</h2>
-        <p>初めての方は、この紹介リンクからブラウザで申し込むと14日間無料です。カード登録が必要です。体験期間内に解約すれば請求はありません。続ける場合、選んだプランの料金が自動で請求されます。</p>
-        <p class="katteni-offer-terms">週1プランの体験後の支払例は、月払いが10,978円、年払いが一括120,758円（いずれも税込）です。申込画面で初回の支払額、支払い周期と体験終了日をご確認ください。</p>
+        <h2 id="trial-apply">初めての方はWebで申し込む</h2>
+        <p class="trial-conditions" id="trial-conditions">この紹介リンクからの申込みで14日間無料。カード登録が必要です。期間内の解約で請求はありません。継続すると選んだプランの料金が自動で請求されます。</p>
+        <div class="trial-price-heading" id="trial-price-heading">体験後の支払例（週1プラン・税込）</div>
+        <dl class="trial-prices" aria-labelledby="trial-price-heading">
+          <div><dt>月払い</dt><dd>10,978円</dd></div>
+          <div><dt>年払い（一括）</dt><dd>120,758円</dd></div>
+        </dl>
+        <p class="trial-check" id="trial-check">申込画面で「14日間無料」、体験終了日、初回の支払額を確認してください。</p>
         <div class="katteni-offer-actions">
-          <a class="button" id="trial-quick-start" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial>14日間の無料体験へ</a>
+          <a class="button" id="trial-quick-start" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial aria-describedby="trial-conditions trial-check">14日間の無料体験へ</a>
           <a href="sns-cost.html#plans">体験後の各プランを比べる</a>
         </div>
-        <p><a href="#trial-steps">申込画面に7日間と表示されたとき</a> · <a href="#trial-billing">体験中の方は、終了日と料金を確認する</a></p>
+        <ul class="trial-help">
+          <li><a href="#trial-steps">申込画面に「7日間」と出る方</a></li>
+          <li><a href="#trial-billing">すでに体験中の方</a></li>
+        </ul>
         <details data-katteni-browser-entry>
           <summary>X・Threadsの中で申込画面が開かないとき</summary>
           <p>アプリのメニューから「ブラウザで開く」を選ぶか、紹介リンクをSafariまたはChromeに貼り付けます。</p>
