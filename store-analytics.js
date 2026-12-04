@@ -20,11 +20,12 @@
     ])],
   ]);
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
-  const snsLineEvents = new Map([
+  const lineEvents = new Map([
     ['sns-trial-line-consultation', 'katteni_consult_line_open'],
     ['sns-calculator-line-consultation', 'katteni_calculator_line_open'],
     ['sns-trial-payment-line', 'katteni_first_payment_line_open'],
     ['sns-line-consultation', 'store_sns_line_open'],
+    ['recruit-line-consult', 'store_recruit_line_open'],
   ]);
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
   const bookingEvents = new Map([
@@ -198,7 +199,7 @@
     });
   }
   for (const link of document.querySelectorAll(`a[href^="${costLineUrl}?"]`)) {
-    const eventName = snsLineEvents.get(link.id) ?? (link.hasAttribute('data-store-cost-line') ? 'store_cost_line_open' : undefined);
+    const eventName = lineEvents.get(link.id) ?? (link.hasAttribute('data-store-cost-line') ? 'store_cost_line_open' : undefined);
     if (!eventName) continue;
     link.addEventListener('click', () => {
       if (allowed) recordAction(eventName);
@@ -237,6 +238,7 @@
     ['data-track-trial-copy', 'katteni-trial-link-copied', 'katteni_trial_link_copy'],
     ['data-track-post-draft', 'katteni-post-draft-ready', 'katteni_post_draft_ready'],
     ['data-track-promotion-estimate', 'promotion-estimate-ready', 'promotion_estimate_complete'],
+    ['data-track-recruit-estimate', 'recruit-estimate-ready', 'store_recruit_estimate_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;
     document.addEventListener(signal, () => {

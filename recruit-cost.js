@@ -29,6 +29,7 @@
     }
     if (interviewed > 0) lines.push(`面接1人あたり${yen(total / interviewed)}。`);
     output.textContent = lines.join(' ');
+    document.dispatchEvent(new Event('recruit-estimate-ready'));
   });
 
   form.addEventListener('input', () => { output.textContent = ''; });
