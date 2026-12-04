@@ -46,7 +46,13 @@
     .trial-start .katteni-offer-actions { align-items: center; gap: 5px 14px; margin: 12px 0 4px; }
     #trial-quick-start { min-height: 48px; background: #165b43; border-color: #165b43; box-shadow: none; }
     #trial-quick-start:hover { background: #124633; }
-    .trial-start .katteni-offer-actions > a:not(.button), .trial-help a { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
+    .trial-plans a, .trial-help a { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
+    .trial-wrap p.trial-plans { margin: 0; }
+    .trial-support { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: 10px 0; padding: 10px 12px; border: 1px solid #d9e6dc; border-radius: 9px; background: #f6f8f4; }
+    .trial-support > div { flex: 1 1 15rem; min-width: 0; }
+    .trial-support h3 { margin: 0; font-size: 1rem; }
+    .trial-wrap .trial-support p { margin: 2px 0 0; color: #405a4e; font-size: .875rem; line-height: 1.5; }
+    .trial-support .button { min-height: 44px; padding: 8px 12px; box-shadow: none; white-space: normal; }
     .trial-help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid #dce7d9; list-style: none; }
     .trial-help li + li { margin-top: 0; }
     .trial-help a { padding-block: 3px; font-size: .9rem; font-weight: 650; }
@@ -58,6 +64,7 @@
       .trial-help { column-gap: 10px; }
       .trial-practice-actions { display: grid; }
       .trial-start .katteni-offer-actions { gap: 0; }
+      .trial-support { gap: 5px; margin-top: 6px; padding-block: 7px; }
     }
     @media (prefers-reduced-motion: reduce) { .trial-document { scroll-behavior: auto; } }
   </style>
@@ -83,8 +90,15 @@
         <p class="trial-check" id="trial-check">申込画面で「14日間無料」、体験終了日、初回の支払額を確認してください。</p>
         <div class="katteni-offer-actions">
           <a class="button" id="trial-quick-start" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial aria-describedby="trial-conditions trial-check">14日間の無料体験へ</a>
-          <a href="sns-cost.html#plans">体験後の各プランを比べる</a>
         </div>
+        <div class="trial-support">
+          <div>
+            <h3>プラン・初回投稿を相談する</h3>
+            <p id="trial-support-detail">SNSと投稿本数に合うプランをご案内します。</p>
+          </div>
+          <a class="button outline" id="trial-assisted-booking" href="https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4?pa1qouoklqink=%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%9B%B8%E8%AB%87%EF%BC%88SNS%E6%8A%95%E7%A8%BF%2B%E5%8B%95%E7%94%BB%EF%BC%89&amp;source=reloop_katteni_trial_assisted&amp;7ownr51lvm69x=%E7%B4%B9%E4%BB%8B%E8%80%85%E3%81%AA%E3%81%97%EF%BC%88UP%20TENPO%E3%81%AE%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E4%BD%93%E9%A8%93%E6%A1%88%E5%86%85%E3%81%8B%E3%82%89%EF%BC%89" aria-describedby="trial-support-detail">無料相談の日程を選ぶ</a>
+        </div>
+        <p class="trial-plans"><a href="sns-cost.html#plans">体験後の各プランを比べる</a></p>
         <ul class="trial-help">
           <li><a href="#trial-steps">「7日間」と出たとき</a></li>
           <li><a href="#trial-existing">アプリで登録済み</a></li>
@@ -168,8 +182,8 @@
           <p role="status"></p>
         </details>
       </section>
-      <section id="store-analytics" data-track-trial-copy hidden aria-label="アクセス計測の設定">
-        <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページ、無料体験リンクのクリック・コピー、Web版ログインリンクのクリックを集計します。</p>
+      <section id="store-analytics" data-track-trial-copy data-track-booking hidden aria-label="アクセス計測の設定">
+        <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページ、無料体験リンクのクリック・コピー、面談日程リンクとWeb版ログインリンクのクリックを集計します。</p>
         <button type="button" data-analytics-choice="yes">計測を許可</button>
         <button type="button" data-analytics-choice="no">計測を停止</button>
         <p id="store-analytics-status" role="status"></p>
