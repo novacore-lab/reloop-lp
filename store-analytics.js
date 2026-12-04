@@ -258,6 +258,7 @@
     ['data-track-recruit-estimate', 'recruit-estimate-ready', 'store_recruit_estimate_complete'],
     ['data-track-payment-settlement', 'payment-settlement-ready', 'store_payment_settlement_complete'],
     ['data-track-order-estimate', 'store-order-estimate-ready', 'store_order_estimate_complete'],
+    ['data-track-sns-estimate', 'store-sns-estimate-ready', 'store_sns_estimate_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;
     document.addEventListener(signal, () => {

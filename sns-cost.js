@@ -15,6 +15,7 @@
   const planStatus = form.querySelector('#plan-selection-status');
   const alternative = form.querySelector('#plan-alternative');
   const applyAlternative = form.querySelector('#apply-plan-alternative');
+  const calculatorTrial = form.querySelector('#calculator-trial');
   const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
   const trialLine = document.querySelector('#sns-trial-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
@@ -119,6 +120,10 @@
       const change = monthlyDifference > 0 ? '増える' : '下がる';
       output.textContent = combined + `今より月に約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
     }
+    if (calculatorTrial) {
+      calculatorTrial.hidden = false;
+      document.dispatchEvent(new Event('store-sns-estimate-ready'));
+    }
 
     if (addedFees <= 0) {
       if (removedFees > 0) target.textContent = 'なくなる外注費・アプリ代でツールの月額をまかなえる試算です。作業時間も含めた差は上の結果をご確認ください。';
@@ -151,6 +156,7 @@
       if (line) line.textContent = '';
     }
     applyAlternative.hidden = true;
+    if (calculatorTrial) calculatorTrial.hidden = true;
     alternativePlan = undefined;
     updateCalculatorConsultation();
   }
