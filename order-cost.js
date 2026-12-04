@@ -32,6 +32,7 @@
     const monthlyChange = addedMonthly + Math.sign(timeCostChange) * Math.round(Math.abs(timeCostChange));
     const firstYearChange = monthlyChange * 12 + setupCost;
     output.textContent = `受付時間は月${duration(before)}から月${duration(after)}。作業時間を含めた費用は${costEffect(monthlyChange, '月')}。導入費を含む初年度の費用は${costEffect(firstYearChange, '')}。`;
+    document.dispatchEvent(new Event('store-order-estimate-ready'));
   });
   form.addEventListener('input', () => { output.textContent = ''; });
   submit.disabled = false;

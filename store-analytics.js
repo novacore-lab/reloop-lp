@@ -32,6 +32,7 @@
     ['sns-line-consultation', 'store_sns_line_open'],
     ['recruit-line-consult', 'store_recruit_line_open'],
     ['line-settlement-consult', 'store_settlement_line_open'],
+    ['line-order-consult', 'store_order_line_open'],
   ]);
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
   const bookingEvents = new Map([
@@ -51,6 +52,7 @@
     ['diagnosis-uptenpo-x', ['x', 'restaurant_diagnosis']],
     ['diagnosis-uptenpo-threads', ['threads', 'restaurant_diagnosis']],
     ['threads-pickup', ['threads', 'pickup_cost']],
+    ['x-pickup', ['x', 'pickup_cost']],
     ['threads-reservation', ['threads', 'reservation_migration']],
     ['x-reservation', ['x', 'reservation_migration']],
     ['note-reservation', ['note', 'note_reservation']],
@@ -61,7 +63,10 @@
     ['diagnosis-note-opening', ['note', 'note_opening']],
   ]);
   const selectedRoutes = campaign.getAll('from');
-  const knownLink = selectedRoutes.length === 1 ? knownSourceLinks.get(selectedRoutes[0]) : undefined;
+  const orderPost = selectedRoutes.length === 0 && page.pathname === '/reloop-lp/store-cost.html' &&
+    campaign.get('utm_source') === 'x' && campaign.get('utm_campaign') === 'uptenpo_order_time_20261205';
+  const knownLink = orderPost ? knownSourceLinks.get('x-pickup')
+    : selectedRoutes.length === 1 ? knownSourceLinks.get(selectedRoutes[0]) : undefined;
   const entrySource = campaign.get('utm_source') ?? knownLink?.[0];
   const isSocialSource = source => source === 'x' || source === 'threads';
   const isStorePage = url => url.origin === page.origin && /^\/(?:reloop-lp|restaurant-diagnosis)\//.test(url.pathname);
@@ -247,6 +252,7 @@
     ['data-track-promotion-estimate', 'promotion-estimate-ready', 'promotion_estimate_complete'],
     ['data-track-recruit-estimate', 'recruit-estimate-ready', 'store_recruit_estimate_complete'],
     ['data-track-payment-settlement', 'payment-settlement-ready', 'store_payment_settlement_complete'],
+    ['data-track-order-estimate', 'store-order-estimate-ready', 'store_order_estimate_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;
     document.addEventListener(signal, () => {

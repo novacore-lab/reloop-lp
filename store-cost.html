@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/store-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="payment-cost.js?v=20261204-settlement"></script>
-  <script defer src="order-cost.js?v=20261204-consultation-source"></script>
-  <script defer src="store-analytics.js?v=20261204-payment-settlement"></script>
+  <script defer src="order-cost.js?v=20261204-order-measurement"></script>
+  <script defer src="store-analytics.js?v=20261204-order-measurement"></script>
   <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
   <style>
     .store-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -196,8 +196,8 @@
       <a class="button" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E8%B2%BB%E7%94%A8%EF%BC%9A">公式LINEでコスト削減を相談する</a>
       <p><a href="https://page.line.me/701coecn">LINEトークが開かない場合は、公式プロフィールへ</a></p>
     </section>
-    <section id="store-analytics" data-track-trial-copy data-track-payment-settlement hidden aria-label="アクセス計測の設定">
-      <p>許可すると、Google アナリティクスでページの閲覧、入金日の試算完了、LINEへの相談リンクと予約案内ガイドのクリック、カッテニの無料体験リンクのクリック・コピーを集計します。アクセス計測には相談文や試算の入力値を送りません。</p>
+    <section id="store-analytics" data-track-trial-copy data-track-payment-settlement data-track-order-estimate hidden aria-label="アクセス計測の設定">
+      <p>許可すると、Google アナリティクスでページ閲覧、入金日・注文受付の試算完了、LINE相談や予約案内のクリック、カッテニの無料体験リンクのクリック・コピーを集計します。相談文や試算に入力した値は送りません。</p>
       <button class="button outline small" type="button" data-analytics-choice="yes">計測を許可</button>
       <button class="button outline small" type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>
