@@ -78,3 +78,11 @@ body{padding-bottom:104px}.menu-toggle{display:none}.mobile-cta.floating-menu{di
     width: 100%;
   }
 }
+
+.hero-booking-note {
+  max-width: 34rem;
+  margin: 10px 0 2px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.6;
+}

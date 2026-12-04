@@ -369,6 +369,7 @@
     const consultation = document.querySelector('#sns-cost-consultation');
     const bookingUrl = new URL(consultation.href);
     bookingUrl.searchParams.set('source', consultationSource.booking);
+    bookingUrl.searchParams.set('7ownr51lvm69x', `紹介者なし（${consultationSource.line.replace(/。$/, '')}）`);
     consultation.href = bookingUrl.href;
 
     for (const selector of ['#sns-line-consultation', '#sns-trial-line-consultation', '#sns-trial-payment-line']) {
