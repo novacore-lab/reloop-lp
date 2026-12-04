@@ -1,6 +1,11 @@
 (() => {
   const form = document.querySelector('#order-cost-form');
-  const output = form.querySelector('#order-result');
+  const summary = form.querySelector('#order-summary');
+  const validationMessage = form.querySelector('#order-error');
+  const monthlyPayment = form.querySelector('#order-monthly-payment');
+  const workTime = form.querySelector('#order-work-time');
+  const monthlyTotal = form.querySelector('#order-monthly-total');
+  const annualTotal = form.querySelector('#order-annual-total');
   const submit = form.querySelector('button[type="submit"]');
   const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
     .map(field => form.querySelector('#order-' + field));
@@ -13,16 +18,16 @@
     return `${number.format(hours)}時間${remaining ? `${remaining}分` : ''}`;
   }
 
-  function costEffect(amount, period) {
-    if (amount === 0) return '今と同額です';
-    const direction = amount < 0 ? '下がる' : '上がる';
-    return `${period}${number.format(Math.abs(amount))}円${direction}試算です`;
+  function costDifference(amount) {
+    if (amount === 0) return '差額なし';
+    return `${number.format(Math.abs(amount))}円${amount < 0 ? '減' : '増'}`;
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.checkValidity()) {
-      output.textContent = '入力した件数、時間と費用を確認してください。';
+      summary.hidden = true;
+      validationMessage.textContent = '入力した件数、時間と費用を確認してください。';
       return;
     }
     const [count, minutesBefore, minutesAfter, hourlyCost, addedMonthly, setupCost] = fields.map(field => field.valueAsNumber);
@@ -31,10 +36,18 @@
     const timeCostChange = (after - before) * hourlyCost / 60;
     const monthlyChange = addedMonthly + Math.sign(timeCostChange) * Math.round(Math.abs(timeCostChange));
     const firstYearChange = monthlyChange * 12 + setupCost;
-    output.textContent = `受付時間は月${duration(before)}から月${duration(after)}。作業時間を含めた費用は${costEffect(monthlyChange, '月')}。導入費を含む初年度の費用は${costEffect(firstYearChange, '')}。`;
+    validationMessage.textContent = '';
+    monthlyPayment.textContent = costDifference(addedMonthly);
+    workTime.textContent = `${duration(before)} → ${duration(after)}`;
+    monthlyTotal.textContent = costDifference(monthlyChange);
+    annualTotal.textContent = costDifference(firstYearChange);
+    summary.hidden = false;
     document.dispatchEvent(new Event('store-order-estimate-ready'));
   });
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', () => {
+    summary.hidden = true;
+    validationMessage.textContent = '';
+  });
   submit.disabled = false;
 
   const sourceEntries = new URLSearchParams(window.location.search).getAll('from');
