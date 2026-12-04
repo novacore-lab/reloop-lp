@@ -25,7 +25,7 @@
     .holiday-example { margin: 0; padding: 14px; background: var(--mint); border-radius: 8px; }
     .holiday-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; margin-block: 16px; }
     .holiday-fields label, .holiday-draft label { display: grid; gap: 4px; min-width: 0; }
-    .holiday-fields input, .holiday-draft textarea { width: 100%; min-height: 44px; border: 1px solid #80938b; border-radius: 6px; padding: 8px 10px; font: inherit; }
+    .holiday-fields input, .holiday-fields select, .holiday-draft textarea { width: 100%; min-height: 44px; border: 1px solid #80938b; border-radius: 6px; padding: 8px 10px; font: inherit; }
     .holiday-draft { margin-top: 14px; }
     .holiday-draft textarea { resize: vertical; }
     .holiday-draft .button { margin-top: 8px; }
@@ -45,12 +45,14 @@
   <main class="holiday-guide holiday-wrap">
     <section aria-labelledby="holiday-maker-title">
       <h2 id="holiday-maker-title">お店の予定から告知文を作る</h2>
-      <p>最終営業日と再開日の間を、休業日として文面に入れます。閉店が翌日になる日や、ランチとディナーで時間が分かれる日は、作った文面に時刻を追記してください。</p>
+      <p>深夜営業で日付が変わる場合は、閉店やラストオーダーの日に「翌日」を選べます。ランチとディナーで時間が分かれる場合は、できた文面にそれぞれの時刻を追記してください。</p>
       <form id="holiday-maker">
         <div class="holiday-fields">
           <label>店名<input id="holiday-shop" type="text" maxlength="80" required></label>
           <label>年内の最終営業日<input id="holiday-last-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
-          <label>最終営業日の閉店時刻<input id="holiday-close-time" type="time" required></label>
+          <label>閉店する日<select id="holiday-close-day"><option value="same">最終営業日</option><option value="next">最終営業日の翌日</option></select></label>
+          <label>閉店時刻<input id="holiday-close-time" type="time" required></label>
+          <label>ラストオーダーの日<select id="holiday-order-day"><option value="same">最終営業日</option><option value="next">最終営業日の翌日</option></select></label>
           <label>ラストオーダー（任意）<input id="holiday-last-order" type="time"></label>
           <label>営業再開日<input id="holiday-reopen-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
           <label>再開日の開店時刻<input id="holiday-reopen-time" type="time" required></label>
@@ -128,10 +130,11 @@
     const value = name => document.getElementById('holiday-' + name).value.trim();
     const date = name => Date.parse(value(name) + 'T00:00:00Z');
 
-    function closureText(lastDay, reopenDay) {
+    function closureText(lastDay, reopenDay, overnight) {
       const firstClosed = lastDay + day;
       const lastClosed = reopenDay - day;
       if (firstClosed > lastClosed) return '';
+      if (overnight) return `閉店後は${dateFormat.format(lastClosed)}までお休みをいただきます。`;
       const start = dateFormat.format(firstClosed);
       const end = firstClosed === lastClosed ? '' : '〜' + dateFormat.format(lastClosed);
       return `${start}${end}はお休みをいただきます。`;
@@ -143,22 +146,34 @@
       const reopenDay = date('reopen-day');
       const closeTime = value('close-time');
       const lastOrder = value('last-order');
+      const reopenTime = value('reopen-time');
+      const overnight = value('close-day') === 'next';
+      const orderNextDay = value('order-day') === 'next';
+      const closingDay = lastDay + (overnight ? day : 0);
       const shop = value('shop');
       const contact = value('contact');
       if (!shop || !(reopenDay > lastDay)) {
         status.textContent = '店名を入力し、最終営業日より後の日を営業再開日に選んでください。';
         return;
       }
-      if (lastOrder > closeTime) {
-        status.textContent = '同じ日に閉店する場合は、ラストオーダーを閉店時刻までの時間にしてください。';
+      if (reopenDay === closingDay && reopenTime <= closeTime) {
+        status.textContent = '閉店と営業再開が同じ日の場合は、閉店より後の時刻を選んでください。';
         return;
       }
-      const orderNote = lastOrder ? `（ラストオーダー ${lastOrder}）` : '';
+      if (lastOrder && ((!overnight && orderNextDay) || (overnight === orderNextDay && lastOrder > closeTime))) {
+        status.textContent = 'ラストオーダーを閉店時刻までに設定し、日付も確認してください。';
+        return;
+      }
+      const orderDate = orderNextDay ? lastDay + day : lastDay;
+      const orderNote = lastOrder ? `（ラストオーダー ${overnight ? dateFormat.format(orderDate) + ' ' : ''}${lastOrder}）` : '';
+      const closingNotice = overnight
+        ? `年内の最終営業日は${dateFormat.format(lastDay)}です。閉店は翌日${dateFormat.format(closingDay)}の${closeTime}です${orderNote}。`
+        : `年内は${dateFormat.format(lastDay)}の${closeTime}まで営業します${orderNote}。`;
       message.value = [
         `いつも${shop}をご利用いただき、ありがとうございます。`,
-        `年内は${dateFormat.format(lastDay)}の${closeTime}まで営業します${orderNote}。`,
-        closureText(lastDay, reopenDay),
-        `${dateFormat.format(reopenDay)}の${value('reopen-time')}から営業を再開します。`,
+        closingNotice,
+        closureText(lastDay, reopenDay, overnight),
+        `${dateFormat.format(reopenDay)}の${reopenTime}から営業を再開します。`,
         contact && `ご予約・お問い合わせは${contact}へ。`,
         '皆さまのご来店をお待ちしております。',
       ].filter(Boolean).join('\n');
