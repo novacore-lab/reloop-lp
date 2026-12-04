@@ -62,13 +62,17 @@
     ['diagnosis-note-staffing', ['note', 'note_staffing']],
     ['diagnosis-note-opening', ['note', 'note_opening']],
   ]);
+  const plannedCampaigns = new Map([
+    ['uptenpo_order_time_20261205', { path: '/reloop-lp/store-cost.html', source: 'x', content: 'pickup_cost' }],
+    ['uptenpo_repeat_value_20261213', { path: '/restaurant-diagnosis/fan-simulator.html', source: 'threads', content: 'retention_customer_value' }],
+  ]);
   const selectedRoutes = campaign.getAll('from');
-  const orderPostCampaign = 'uptenpo_order_time_20261205';
-  const orderPost = selectedRoutes.length === 0 && page.pathname === '/reloop-lp/store-cost.html' &&
+  const candidateCampaign = campaign.get('utm_campaign');
+  const plannedPost = plannedCampaigns.get(candidateCampaign);
+  const trackedPost = plannedPost && selectedRoutes.length === 0 && page.pathname === plannedPost.path &&
     ['utm_source', 'utm_medium', 'utm_campaign'].every(key => campaign.getAll(key).length === 1) &&
-    campaign.get('utm_source') === 'x' && campaign.get('utm_medium') === 'organic_social' &&
-    campaign.get('utm_campaign') === orderPostCampaign;
-  const knownLink = orderPost ? knownSourceLinks.get('x-pickup')
+    campaign.get('utm_source') === plannedPost.source && campaign.get('utm_medium') === 'organic_social';
+  const knownLink = trackedPost ? [plannedPost.source, plannedPost.content]
     : selectedRoutes.length === 1 ? knownSourceLinks.get(selectedRoutes[0]) : undefined;
   const entrySource = campaign.get('utm_source') ?? knownLink?.[0];
   const isSocialSource = source => source === 'x' || source === 'threads';
@@ -102,7 +106,7 @@
   const knownContent = knownLink && knownLink[0] === entrySource ? knownLink[1] : undefined;
   if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(entrySource)) {
     entry = { source: entrySource, medium: 'organic_social', content: knownContent };
-    if (orderPost) entry.campaign = orderPostCampaign;
+    if (trackedPost) entry.campaign = candidateCampaign;
   } else if (!hasAdMarker && (!medium || medium === 'referral') && entrySource === 'note') {
     entry = { source: entrySource, medium: 'referral', content: knownContent };
   } else if (!hasAdMarker && !medium && !entrySource && referringPlatform) {
@@ -145,11 +149,12 @@
     if (source) {
       locationForAnalytics.searchParams.set('utm_source', source.source);
       locationForAnalytics.searchParams.set('utm_medium', source.medium);
+      const planned = plannedCampaigns.get(source.campaign);
+      const campaignMatches = planned?.source === source.source && planned?.content === source.content;
       if (source.medium === 'organic_social') {
-        const knownCampaign = source.source === 'x' && source.content === 'pickup_cost' && source.campaign === orderPostCampaign;
-        locationForAnalytics.searchParams.set('utm_campaign', knownCampaign ? orderPostCampaign : 'store_tools');
+        locationForAnalytics.searchParams.set('utm_campaign', campaignMatches ? source.campaign : 'store_tools');
       }
-      if ([...knownSourceLinks.values()].some(([platform, content]) => platform === source.source && content === source.content)) {
+      if (campaignMatches || [...knownSourceLinks.values()].some(([platform, content]) => platform === source.source && content === source.content)) {
         locationForAnalytics.searchParams.set('utm_content', source.content);
       }
     }
