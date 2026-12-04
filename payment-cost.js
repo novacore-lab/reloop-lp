@@ -30,6 +30,9 @@
   const output = form.querySelector('#payment-settlement-result');
   const fields = form.elements;
   const number = new Intl.NumberFormat('ja-JP');
+  const calendar = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short',
+  });
   const shortage = amount => amount > 0 ? number.format(amount) + '円不足します' : '入力した条件では不足しません';
 
   form.addEventListener('submit', event => {
@@ -42,14 +45,20 @@
     const after = Math.max(0, before - fields.depositAmount.valueAsNumber);
     const due = fields.due.value;
     const deposit = fields.depositDate.value;
-    if (deposit < due) {
-      output.textContent = '支払日の前に予定どおり振り込まれれば、' + shortage(after) + '。';
+    const dates = `支払日 ${calendar.format(new Date(due))}、振込予定日 ${calendar.format(new Date(deposit))}。`;
+    let result;
+    if (before === 0) {
+      result = '入力した条件では、入金前に使える額で支払えます。';
+    } else if (deposit < due) {
+      result = `予定どおり振り込まれれば、${shortage(after)}。\n支払いまでに振込が反映されなければ、${shortage(before)}。`;
     } else if (deposit > due) {
-      output.textContent = '振込予定日は支払日のあとです。入金前に使える額で支払うと、' + shortage(before) + '。';
+      result = `振込予定日は支払日のあとです。支払日に${shortage(before)}。`;
+    } else if (after === before) {
+      result = `振込と支払いは同じ日で、支払日に${shortage(before)}。`;
     } else {
-      output.textContent = '振込と支払いが同じ日です。支払いが先なら' + shortage(before) +
-        '。振込が先なら' + shortage(after) + '。反映時刻と支払期限を確認してください。';
+      result = `支払いが先なら、${shortage(before)}。\n振込が先なら、${shortage(after)}。\n振込の反映時刻と支払期限を確認してください。`;
     }
+    output.textContent = `${dates}\n${result}`;
     document.dispatchEvent(new Event('payment-settlement-ready'));
   });
   form.addEventListener('input', () => { output.textContent = ''; });
