@@ -7,7 +7,8 @@
   const trialPlacements = new Set([
     'trial-referral', 'trial-quick-start', 'trial-handover-start', 'trial-channels-start', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
     'holiday-result-trial', 'holiday-guide-trial',
-    'retention-target-trial', 'retention-trial-before', 'retention-trial-after', 'reloop-video-trial', 'diagnosis-result-trial',
+    'retention-target-trial', 'retention-customer-value-trial', 'retention-trial-before', 'retention-trial-after',
+    'reloop-video-trial', 'diagnosis-result-trial',
   ]);
   const internalRoutes = new Map([
     ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit']])],
