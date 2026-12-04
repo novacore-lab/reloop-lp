@@ -204,10 +204,15 @@
       if (allowed) recordAction(eventName);
     });
   }
-  for (const link of document.querySelectorAll('a[data-motion-reservation-guide]')) {
-    link.addEventListener('click', () => {
-      if (allowed) recordAction('reservation_site_guide_open');
-    });
+  for (const [attribute, eventName] of [
+    ['data-motion-reservation-guide', 'reservation_site_guide_open'],
+    ['data-motion-wordpress-guide', 'reservation_wordpress_guide_open'],
+  ]) {
+    for (const link of document.querySelectorAll(`a[${attribute}]`)) {
+      link.addEventListener('click', () => {
+        if (allowed) recordAction(eventName);
+      });
+    }
   }
   for (const link of document.querySelectorAll('a[data-store-customer-value]')) {
     link.addEventListener('click', () => {
