@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261204-store-effort"></script>
+  <script defer src="sns-cost.js?v=20261204-profile-cost"></script>
   <script defer src="store-analytics.js?v=20261204-calculator-consult"></script>
   <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
   <style>
@@ -68,6 +68,14 @@
     .store-effort label + label { margin-top: 8px; }
     .store-effort input { font-size: 16px; }
     .store-effort p:empty { display: none; }
+    .profile-cost { margin-block: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #f4f8f5; }
+    .profile-cost h3 { margin-top: 0; }
+    .profile-cost .cost-fields { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+    .profile-cost input { font-size: 16px; }
+    .profile-cost dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin: 12px 0; }
+    .profile-cost dl[hidden] { display: none; }
+    .profile-cost dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; overflow-wrap: anywhere; }
+    #profile-cost-status:empty { display: none; }
     .cost-result { margin-block: 12px; font-weight: 700; }
     .cost-estimate p:empty { display: none; }
     .cost-estimate p + p { margin-top: 4px; }
@@ -323,6 +331,24 @@
       <h2 id="multiple-locations">2店舗以上で使うなら、店舗ごとに必要な本数を確認する</h2>
       <p>カッテニでは、同じ店のInstagramやThreadsなどを一つのプロフィールにまとめられます。店舗ごとに運用を分ける場合は、同じアカウントで別のプロフィールを作れます。有料プランの契約はプロフィールごとです。</p>
       <p class="cost-example">月払いの試算例。1店舗目に週1プラン、2店舗目に週3プランを月払いで使う場合、10,978円＋32,978円で合計43,956円（税込）です。両店で必要な制作本数と投稿回数をそれぞれ確認してください。</p>
+      <form class="profile-cost" id="profile-cost" data-prepaid-months="11" aria-labelledby="profile-cost-title" hidden>
+        <h3 id="profile-cost-title">複数プロフィールの料金を試算する</h3>
+        <p>プランごとに契約するプロフィール数を入れてください。金額は税込です。追加チケットや割引は含めていません。</p>
+        <div class="cost-fields">
+          <label>週1プラン（件）<input type="number" min="0" step="1" inputmode="numeric" data-profile-plan="週1"></label>
+          <label>週3プラン（件）<input type="number" min="0" step="1" inputmode="numeric" data-profile-plan="週3"></label>
+          <label>毎日プラン（件）<input type="number" min="0" step="1" inputmode="numeric" data-profile-plan="毎日"></label>
+        </div>
+        <button type="submit" class="button outline">月払いと年払いを比べる</button>
+        <div id="profile-cost-result" role="status" aria-atomic="true">
+          <p id="profile-cost-status"></p>
+          <dl hidden>
+            <dt>月払いの合計（1か月）</dt><dd data-profile-total="month"></dd>
+            <dt>月払いを12回続けた場合</dt><dd data-profile-total="twelvePayments"></dd>
+            <dt>年払いの初回支払い（一括）</dt><dd data-profile-total="year"></dd>
+          </dl>
+        </div>
+      </form>
       <p>まずは1店舗分の素材で1本作り、撮影と確認にかかる時間を計ってから他の店舗への導入を考えましょう。 <a href="#consult">1店舗分から無料で試す（PR）</a> · <a href="https://katteni-app.com/faq">プロフィールと契約単位の公式FAQ</a></p>
     </section>
     <aside class="katteni-offer" id="consult" aria-labelledby="consult-title">

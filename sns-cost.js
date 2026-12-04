@@ -206,6 +206,36 @@
   updatePlanFee();
   form.querySelector('button[type="submit"]').disabled = false;
 
+  const profileCost = document.querySelector('#profile-cost');
+  if (profileCost) {
+    const prices = new Map(planButtons.map(({ dataset }) => [dataset.planName, Number(dataset.planFee)]));
+    const fields = [...profileCost.querySelectorAll('[data-profile-plan]')];
+    const prepaidMonths = Number(profileCost.dataset.prepaidMonths);
+    const costs = profileCost.querySelector('dl');
+    const notice = profileCost.querySelector('#profile-cost-status');
+    profileCost.addEventListener('submit', event => {
+      event.preventDefault();
+      const month = fields.reduce((sum, field) =>
+        sum + Number(field.value) * prices.get(field.dataset.profilePlan), 0);
+      if (month <= 0 || !Number.isSafeInteger(month * 12)) {
+        costs.hidden = true;
+        notice.textContent = month === 0 ? 'いずれかのプランに契約する数を入力してください。' : '入力した数を確認してください。';
+        return;
+      }
+      const totals = { month, twelvePayments: month * 12, year: month * prepaidMonths };
+      for (const cell of costs.querySelectorAll('[data-profile-total]')) {
+        cell.textContent = `${format.format(totals[cell.dataset.profileTotal])}円`;
+      }
+      notice.textContent = '';
+      costs.hidden = false;
+    });
+    profileCost.addEventListener('input', () => {
+      notice.textContent = '';
+      costs.hidden = true;
+    });
+    profileCost.hidden = false;
+  }
+
   const effort = document.querySelector('#store-effort');
   if (effort) {
     const effortStatus = effort.querySelector('#store-effort-status');
