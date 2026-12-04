@@ -4,6 +4,7 @@
   const validationMessage = form.querySelector('#order-error');
   const monthlyPayment = form.querySelector('#order-monthly-payment');
   const workTime = form.querySelector('#order-work-time');
+  const workTimeDifference = form.querySelector('#order-work-time-difference');
   const monthlyTotal = form.querySelector('#order-monthly-total');
   const annualTotal = form.querySelector('#order-annual-total');
   const submit = form.querySelector('button[type="submit"]');
@@ -33,11 +34,13 @@
     const [count, minutesBefore, minutesAfter, hourlyCost, addedMonthly, setupCost] = fields.map(field => field.valueAsNumber);
     const before = count * minutesBefore;
     const after = count * minutesAfter;
-    const timeCostChange = (after - before) * hourlyCost / 60;
+    const timeChange = after - before;
+    const timeCostChange = timeChange * hourlyCost / 60;
     const monthlyChange = addedMonthly + Math.sign(timeCostChange) * Math.round(Math.abs(timeCostChange));
     const firstYearChange = monthlyChange * 12 + setupCost;
     validationMessage.textContent = '';
     monthlyPayment.textContent = costDifference(addedMonthly);
+    workTimeDifference.textContent = timeChange === 0 ? '変化なし' : `${duration(Math.abs(timeChange))}${timeChange < 0 ? '減' : '増'}`;
     workTime.textContent = `${duration(before)} → ${duration(after)}`;
     monthlyTotal.textContent = costDifference(monthlyChange);
     annualTotal.textContent = costDifference(firstYearChange);

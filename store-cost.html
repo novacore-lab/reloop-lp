@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/store-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="payment-cost.js?v=20261204-settlement"></script>
-  <script defer src="order-cost.js?v=20261205-payment-and-time"></script>
+  <script defer src="order-cost.js?v=20261205-time-delta"></script>
   <script defer src="store-analytics.js?v=20261205-order-line"></script>
   <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
   <style>
@@ -51,7 +51,7 @@
     .order-summary > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: .35rem .6rem; padding-block: .55rem; line-height: 1.5; }
     .order-summary > div + div { border-top: 1px solid var(--line); }
     .order-summary dt { margin: 0; font-size: .9rem; }
-    .order-summary dt small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
+    .order-summary small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
     .order-summary dd { text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .reservation-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: .8rem 1rem; }
     .reservation-option { min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
@@ -237,12 +237,12 @@
           <p class="cost-result" id="order-error"></p>
           <dl class="order-summary" id="order-summary" hidden>
             <div><dt>月の支払額の差</dt><dd id="order-monthly-payment"></dd></div>
-            <div><dt>月の受付時間</dt><dd id="order-work-time"></dd></div>
+            <div><dt>月の受付時間の差</dt><dd><span id="order-work-time-difference"></span><small id="order-work-time"></small></dd></div>
             <div><dt>月の費用差<small>作業時間込み</small></dt><dd id="order-monthly-total"></dd></div>
             <div><dt>初年度の費用差<small>作業時間・導入費込み</small></dt><dd id="order-annual-total"></dd></div>
           </dl>
         </div>
-        <noscript><p>初期値の例では、月の支払額が10,000円増え、月の受付時間が10時間30分から3時間に減ります。1時間2,000円で換算すると、作業時間を含めた費用は月5,000円減ります。</p></noscript>
+        <noscript><p>初期値の例では、月の支払額が10,000円増え、月の受付時間は7時間30分減ります（10時間30分から3時間）。1時間2,000円で換算すると、作業時間を含めた費用は月5,000円減ります。</p></noscript>
       </form>
       <p>月の支払額の差には月額料・手数料を含みます。作業時間も含めた費用差は、受付時間を入力した1時間あたりの費用で換算した目安です。初年度は同じ条件が12か月続く想定で、導入費も含めています。</p>
       <p>忙しい時間帯に試すなら、売り切れの表示、受け取れる時刻、厨房へ注文が届くかを優先して確認します。集客も担う予約・配達サービスを使っている場合は、そこから入る新規注文の価値も合わせて考えてください。</p>
