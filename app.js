@@ -1,7 +1,5 @@
 (() => {
 'use strict';
-const lineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
-
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileNavigation = document.getElementById('mobile-navigation');
 const mobileLayout = window.matchMedia('(max-width:800px)');
@@ -28,8 +26,6 @@ mobileNavigation.addEventListener('click',event=>{
   if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) closeNavigation();
 });
 mobileLayout.addEventListener('change',event=>{if(!event.matches) closeNavigation();});
-
-document.querySelectorAll('.line-return').forEach(a => a.href=lineUrl);
 
 const videoUrl='https://videos.pexels.com/video-files/31387241/13393574_1920_1080_30fps.mp4';
 const scenes={
