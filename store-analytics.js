@@ -62,10 +62,11 @@
     ['diagnosis-note-staffing', ['note', 'note_staffing']],
     ['diagnosis-note-opening', ['note', 'note_opening']],
   ]);
+  const orderTimeCampaign = 'uptenpo_order_time_20261205';
   const repeatValueCampaign = 'uptenpo_repeat_value_20261213';
   const repeatValuePage = '/restaurant-diagnosis/fan-simulator.html';
   const plannedCampaigns = new Map([
-    ['uptenpo_order_time_20261205', { path: '/reloop-lp/store-cost.html', source: 'x', content: 'pickup_cost' }],
+    [orderTimeCampaign, { path: '/reloop-lp/store-cost.html', source: 'x', content: 'pickup_cost' }],
     [repeatValueCampaign, { path: repeatValuePage, source: 'threads', content: 'retention_customer_value' }],
   ]);
   const selectedRoutes = campaign.getAll('from');
@@ -127,6 +128,9 @@
     ? document.getElementById('sns-cost-consultation')
     : null;
   const originalRepeatBooking = repeatValueBooking?.href;
+  const orderLine = entry?.campaign === orderTimeCampaign ? document.getElementById('line-order-consult') : null;
+  const orderLineNotice = orderLine && document.getElementById('order-line-source-note');
+  const originalOrderLine = orderLine?.href;
 
   function tag() {
     (window.dataLayer ??= []).push(arguments);
@@ -189,6 +193,12 @@
     allowed = value === 'yes';
     window[disableKey] = !allowed;
     status.textContent = allowed ? '計測を許可しています。' : '計測は停止中です。';
+    if (originalOrderLine?.startsWith(costLineUrl + '?') && orderLineNotice) {
+      const destination = new URL(originalOrderLine);
+      destination.search = encodeURIComponent('Xの投稿からテイクアウトの注文受付の試算を見ました。\n今の受付方法を見直したいです。\n今の受付方法：\n月の注文件数（任意）：');
+      orderLine.href = allowed ? destination.href : originalOrderLine;
+      orderLineNotice.hidden = !allowed;
+    }
     if (!allowed) {
       updateRepeatValueBooking();
       try { sessionStorage.removeItem(socialVisitKey); } catch {
