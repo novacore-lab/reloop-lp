@@ -29,6 +29,9 @@
     .holiday-draft { margin-top: 14px; }
     .holiday-draft textarea { resize: vertical; }
     .holiday-draft .button { margin-top: 8px; }
+    .holiday-draft details { margin-top: 10px; }
+    .holiday-draft summary { cursor: pointer; }
+    .holiday-draft input[readonly] { width: 100%; padding: 8px; font: inherit; }
     .holiday-offer { margin-top: 24px; }
     #store-analytics { margin-top: 24px; font-size: .875rem; }
     #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
@@ -62,8 +65,15 @@
         <div class="holiday-draft" id="holiday-draft" hidden>
           <label>告知文<textarea id="holiday-message" rows="6"></textarea></label>
           <button class="button outline" id="holiday-copy" type="button">告知文をコピー</button>
-          <p>【PR】カッテニなら写真を添えて告知を予約できます。初回のブラウザ申込みは14日間無料です。カード登録が必要で、体験期間内に解約しない場合は料金が自動で請求されます。</p>
-          <p><a class="button" id="holiday-result-trial" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a> <a href="#holiday-trial">予約投稿と登録の手順</a></p>
+          <p>【PR】カッテニなら写真を添えて告知を予約できます。初めての方は紹介リンクからブラウザで申し込むと14日間無料です。カード登録が必要で、体験期間内に解約しない場合は料金が自動で請求されます。</p>
+          <p><a class="button" id="holiday-result-trial" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">Webで14日間の無料体験を始める</a> <a href="#holiday-trial">予約投稿と登録の手順</a></p>
+          <details data-katteni-browser-entry>
+            <summary>XやThreadsの画面からSafari・Chromeで開くには</summary>
+            <p>下のボタンで紹介リンクをコピーし、SafariやChromeのアドレス欄に貼り付けます。カード登録前に「14日間無料」を確認してください。申込みを終えたら、カッテニのアプリでも同じアカウントで使えます。</p>
+            <button class="button outline" type="button" hidden>ブラウザ用の紹介リンクをコピー</button>
+            <label hidden>手動でコピーする紹介リンク <input type="text" readonly></label>
+            <p role="status"></p>
+          </details>
         </div>
         <p id="holiday-status" role="status"></p>
       </form>
