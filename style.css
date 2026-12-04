@@ -86,3 +86,8 @@ body{padding-bottom:104px}.menu-toggle{display:none}.mobile-cta.floating-menu{di
   font-size: .875rem;
   line-height: 1.6;
 }
+
+#demo-chat:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -3px;
+}

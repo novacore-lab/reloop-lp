@@ -70,7 +70,7 @@ function sceneFor(key,stage=selectedStage){
  return {...base,title:last?base.couponTitle+'：期限まであと'+remaining+'日。':base.couponTitle+'：配信から'+(day-1)+'日が経ちました。',description:'前のクーポン利用から'+day+'日後の午前10時に配信。特典が届いた日（利用翌日）から数えると'+(day-1)+'日後です。有効期限は特典配信から30日後の21:30。この通知時点の残り時間は'+remaining+'日11時間30分です。'+(last?'期限内の利用が次の特典につながることを案内します。':'未利用のお客様に、特典とお店を思い出してもらいます。'),date:'特典配信から'+(day-1)+'日後・10:00',message:notice+(last?config.lastMessage:config.firstMessage),video:!last};
 }
 function appendMessage(parent,message){const row=node('div','chat-row');const avatar=node('img','chat-avatar');avatar.src='assets/icons/shop.svg';avatar.alt='';row.append(avatar,node('p','chat-bubble',message));parent.append(row);parent.append(node('small','chat-delivery-time','10:00'));}
-function appendBanner(parent,scene){const button=node('button','coupon-banner-button');button.type='button';button.setAttribute('aria-label',scene.couponTitle+'のクーポン画面の見本を見る');const img=node('img','');img.width=1620;img.height=1620;img.src=scene.image;img.alt='おーぶの'+scene.couponTitle+'の特典画像';button.append(img);parent.append(button);button.addEventListener('click',()=>{stop();openCoupon(scene);});}
+function appendBanner(parent,scene){const button=node('button','coupon-banner-button');button.type='button';button.setAttribute('aria-label',scene.couponTitle+'のクーポン画面の見本を見る');const img=node('img','');img.width=1620;img.height=1620;img.src=scene.image;img.alt='おーぶの'+scene.couponTitle+'の特典画像';button.append(img);parent.append(button);button.addEventListener('click',()=>{stop();openCoupon(scene,button);});}
 function updateTiming(key){const config=reminderData[selectedStage];timing.replaceChildren();[['特典が届く','利用翌日 10:00','delivery'],['経過日のお知らせ','配信から'+(config.firstDay-1)+'日後 10:00','remind'],['期限前の案内','配信から'+(config.lastDay-1)+'日後 10:00','last']].forEach(([label,date,id])=>{const li=node('li',key===id?'active':'');li.append(node('strong','',label),node('span','',date));timing.append(li);});}
 function render(key){
  current=key;
@@ -93,7 +93,9 @@ function render(key){
  if(scene.video){const media=node('div','chat-video');media.append(node('p','','お店の魅力を伝える動画も。'));const v=node('video','food-video');v.controls=true;v.playsInline=true;v.muted=true;v.preload='none';v.src=videoUrl;v.setAttribute('aria-label','料理のイメージ動画');const fallback=node('a','','料理のイメージ動画を開く');fallback.href=videoUrl;fallback.target='_blank';fallback.rel='noopener';v.append(fallback);media.append(v,node('small','','ストック映像／おーぶの実料理ではありません'));chat.append(media);v.addEventListener('play',stop);}
  if(scene.coupon){appendBanner(chat,scene);chat.append(node('p','coupon-tap-hint','画像をタップしてクーポン画面の見本へ'));}
  if(scene.banner){
-  const nextKey=usedFrom==='a'?'b':usedFrom==='b'?'c':'loop';const banner=node('img','chat-banner');banner.src=scenes[nextKey].image;banner.alt='おーぶの次回特典バナー（予告イメージ）';chat.append(node('p','chat-date','次回特典の予告イメージ'),banner);banner.tabIndex=0;banner.setAttribute('role','button');banner.setAttribute('aria-label','翌日10時の次回配信例を見る');const showNext=()=>{stop();render(nextKey);};banner.addEventListener('click',showNext);banner.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showNext();}});const next=node('button','next-delivery','翌日10時の配信を見る');next.type='button';next.addEventListener('click',showNext);chat.append(next);
+  const nextKey=usedFrom==='a'?'b':usedFrom==='b'?'c':'loop';const banner=node('img','chat-banner');banner.src=scenes[nextKey].image;banner.alt='おーぶの次回特典バナー（予告イメージ）';chat.append(node('p','chat-date','次回特典の予告イメージ'),banner);banner.tabIndex=0;banner.setAttribute('role','button');banner.setAttribute('aria-label','翌日10時の次回配信例を見る');
+  const showNext=()=>{stop();render(nextKey);chat.focus({preventScroll:true});};
+  banner.addEventListener('click',showNext);banner.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showNext();}});const next=node('button','next-delivery','翌日10時の配信を見る');next.type='button';next.addEventListener('click',showNext);chat.append(next);
  }
  chat.append(node('p','chat-sample-note','実設定をもとに本文を整理した説明用デモです。'));
  chat.scrollTop=0;if(arrival)chat.scrollTop=arrival.getBoundingClientRect().top-chat.getBoundingClientRect().top-12;
@@ -112,13 +114,29 @@ function keepDemoVisible(){
  if(top<header+8||controls.bottom>bottom){window.scrollTo({top:window.scrollY+top-header-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}
 }
 stageSelect.addEventListener('change',()=>{stop();selectedStage=stageSelect.value;render(current==='remind'||current==='last'?current:selectedStage);keepDemoVisible();});
-function openCoupon(scene){
+function openCoupon(scene,trigger){
+ const bannerIndex=[...chat.querySelectorAll('.coupon-banner-button')].indexOf(trigger);
  chat.replaceChildren();
- const back=node('button','coupon-back','トークに戻る');back.type='button';back.addEventListener('click',()=>render(current));chat.append(back);
- const view=node('div','coupon-detail');view.append(node('p','detail-eyebrow','操作デモ / STEP '+scene.coupon),node('h4','',scene.couponTitle));
+ const back=node('button','coupon-back','トークに戻る');back.type='button';
+ back.addEventListener('click',()=>{
+  render(current);
+  chat.querySelectorAll('.coupon-banner-button')[bannerIndex].focus();
+ });
+ chat.append(back);
+ const view=node('div','coupon-detail');
+ const title=node('h4','',scene.couponTitle);
+ title.tabIndex=-1;
+ view.append(node('p','detail-eyebrow','操作デモ / STEP '+scene.coupon),title);
  const picture=node('img','');picture.src=scene.image;picture.alt=scene.couponTitle+'の特典画像';view.append(picture);
  view.append(node('p','detail-expiry',scene.expiry),node('p','detail-note','店内飲食・他券併用不可。期限内の利用で次の特典へ。表示は説明用サンプルです。'));
- const use=node('button','coupon-use','スタッフが利用済みにする（デモ）');use.type='button';use.addEventListener('click',()=>{usedFrom=scene.coupon==='B'?'b':scene.coupon==='C'?'c':scene.coupon==='無限'?'loop':'a';render('used');});view.append(use,node('small','','この画面では実際のクーポンを利用できません。'));chat.append(view);chat.scrollTop=0;
+ const use=node('button','coupon-use','スタッフが利用済みにする（デモ）');use.type='button';
+ use.addEventListener('click',()=>{
+  usedFrom=scene.coupon==='B'?'b':scene.coupon==='C'?'c':scene.coupon==='無限'?'loop':'a';
+  render('used');
+  chat.focus({preventScroll:true});
+ });
+ view.append(use,node('small','','この画面では実際のクーポンを利用できません。'));chat.append(view);chat.scrollTop=0;
+ title.focus({preventScroll:true});
 }
 choices.forEach(b=>b.addEventListener('click',()=>{stop();let key=b.dataset.scene;if(key==='b')key=selectedStage;if(key==='used'&&current!=='used')usedFrom=current==='a'?'a':selectedStage;render(key);keepDemoVisible();}));
 play.setAttribute('aria-pressed','false');
