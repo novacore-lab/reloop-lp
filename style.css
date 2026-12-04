@@ -73,6 +73,21 @@ body{padding-bottom:104px}.menu-toggle{display:none}.mobile-cta.floating-menu{di
 .katteni-offer-terms {
   font-size: 13px;
 }
+[data-katteni-browser-entry] button[hidden] {
+  display: none;
+}
+[data-katteni-browser-entry] label:not([hidden]) {
+  display: grid;
+  gap: .35rem;
+  margin-block: .6rem;
+}
+[data-katteni-browser-entry] input[readonly] {
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem;
+  font: inherit;
+  font-size: 16px;
+}
 @media (max-width: 520px) {
   .katteni-offer-actions .button {
     width: 100%;

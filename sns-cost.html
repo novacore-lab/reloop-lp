@@ -10,10 +10,10 @@
   <meta property="og:title" content="飲食店のSNS運用費を見直す。内製・外注・動画ツールの比較">
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
-  <link rel="stylesheet" href="style.css?v=20261202-sns-video">
+  <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="sns-cost.js?v=20261205-trial-plan"></script>
   <script defer src="store-analytics.js?v=20261205-trial-first-post"></script>
-  <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
+  <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
     .cost-header { background: #edf9f0; padding-block: clamp(20px, 4vw, 42px); }
@@ -87,8 +87,6 @@
     .trial-steps summary { font-weight: 700; cursor: pointer; }
     #copy-trial-url { margin-top: 8px; font-family: inherit; cursor: pointer; }
     #copy-trial-url[hidden], #apply-plan-alternative[hidden] { display: none; }
-    .trial-url-manual:not([hidden]) { display: grid; gap: .35rem; margin-top: .6rem; }
-    .trial-url-manual input { width: 100%; min-height: 44px; padding: .5rem; font: inherit; }
     #copy-post-example[hidden] { display: none; }
     .post-example { margin-block: 1rem; padding: .85rem; border: 1px solid var(--line); border-radius: .5rem; }
     .post-example label { display: block; margin-block: .65rem .2rem; font-weight: 700; }
@@ -133,7 +131,7 @@
         <p>SNSアプリのメニューに「ブラウザで開く」があれば、SafariやChromeで開きます。見つからない場合は、上の体験リンクをコピーしてブラウザのアドレス欄に貼り付けてください。紹介ガイドで「このリンクから始める」を押します。</p>
         <p>ブラウザで体験の申込みを終えたら、同じメールアドレスまたはGoogleアカウントでカッテニのアプリにログインします。</p>
         <button type="button" class="button outline" id="copy-trial-url" hidden>紹介リンクをコピー</button>
-        <label class="trial-url-manual" hidden>手動でコピーする紹介リンク <input type="text" readonly spellcheck="false"></label>
+        <label hidden>手動でコピーする紹介リンク <input type="text" readonly spellcheck="false"></label>
         <p id="trial-url-status" role="status"></p>
       </details>
       <p class="katteni-offer-terms">申込画面に「7日間」と出た場合は、カードを登録する前に、プラン選択画面で紹介コード <code>QNTEJW7R33</code> を確認してください。</p>
