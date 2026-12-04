@@ -38,7 +38,7 @@
   const status = document.getElementById('store-analytics-status');
   const page = new URL(location.pathname, location.origin);
   const campaign = new URLSearchParams(location.search);
-  const knownSocialLinks = new Map([
+  const knownSourceLinks = new Map([
     ['uptenpo-x', ['x', 'restaurant_diagnosis']],
     ['uptenpo-threads', ['threads', 'restaurant_diagnosis']],
     ['diagnosis-uptenpo-x', ['x', 'restaurant_diagnosis']],
@@ -46,19 +46,27 @@
     ['threads-pickup', ['threads', 'pickup_cost']],
     ['threads-reservation', ['threads', 'reservation_migration']],
     ['x-reservation', ['x', 'reservation_migration']],
+    ['note-reservation', ['note', 'note_reservation']],
+    ['note-staffing', ['note', 'note_staffing']],
+    ['note-opening', ['note', 'note_opening']],
+    ['diagnosis-note-reservation', ['note', 'note_reservation']],
+    ['diagnosis-note-staffing', ['note', 'note_staffing']],
+    ['diagnosis-note-opening', ['note', 'note_opening']],
   ]);
-  const knownLink = knownSocialLinks.get(campaign.get('from'));
-  const socialSource = campaign.get('utm_source') ?? knownLink?.[0];
+  const selectedRoutes = campaign.getAll('from');
+  const knownLink = selectedRoutes.length === 1 ? knownSourceLinks.get(selectedRoutes[0]) : undefined;
+  const entrySource = campaign.get('utm_source') ?? knownLink?.[0];
   const isSocialSource = source => source === 'x' || source === 'threads';
   const isStorePage = url => url.origin === page.origin && /^\/(?:reloop-lp|restaurant-diagnosis)\//.test(url.pathname);
-  const socialReferrers = new Map([
+  const entryReferrers = new Map([
     ['t.co', 'x'], ['x.com', 'x'], ['www.x.com', 'x'], ['twitter.com', 'x'],
     ['threads.com', 'threads'], ['www.threads.com', 'threads'], ['l.threads.com', 'threads'],
     ['threads.net', 'threads'], ['www.threads.net', 'threads'], ['l.threads.net', 'threads'],
+    ['note.com', 'note'], ['www.note.com', 'note'],
   ]);
   const referrerHosts = new Set([
-    ...socialReferrers.keys(),
-    'note.com', 'www.google.com', 'www.google.co.jp', 'www.bing.com'
+    ...entryReferrers.keys(),
+    'www.google.com', 'www.google.co.jp', 'www.bing.com'
   ]);
   let referrer = '';
   let referringPlatform;
@@ -68,7 +76,7 @@
       const source = new URL(document.referrer);
       fromStorePage = isStorePage(source);
       if (referrerHosts.has(source.hostname) || source.origin === page.origin) referrer = source.origin + '/';
-      if (source.protocol === 'https:') referringPlatform = socialReferrers.get(source.hostname);
+      if (source.protocol === 'https:') referringPlatform = entryReferrers.get(source.hostname);
     } catch {
       // Referrer data can be absent or unavailable in an in-app browser.
     }
@@ -76,9 +84,12 @@
   const medium = campaign.get('utm_medium') ?? '';
   const hasAdMarker = ['gclid', 'dclid', 'gbraid', 'wbraid'].some(name => campaign.has(name));
   let entry;
-  if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(socialSource)) {
-    entry = { source: socialSource, medium: 'organic_social', content: knownLink?.[0] === socialSource ? knownLink[1] : undefined };
-  } else if (!hasAdMarker && !medium && !socialSource && referringPlatform) {
+  const knownContent = knownLink && knownLink[0] === entrySource ? knownLink[1] : undefined;
+  if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(entrySource)) {
+    entry = { source: entrySource, medium: 'organic_social', content: knownContent };
+  } else if (!hasAdMarker && (!medium || medium === 'referral') && entrySource === 'note') {
+    entry = { source: entrySource, medium: 'referral', content: knownContent };
+  } else if (!hasAdMarker && !medium && !entrySource && referringPlatform) {
     entry = { source: referringPlatform, medium: 'referral' };
   }
   let pageData;
@@ -92,14 +103,15 @@
     (window.dataLayer ??= []).push(arguments);
   }
 
-  function socialAttribution() {
+  function entryAttribution() {
     try {
       if (entry && isStorePage(page)) {
         sessionStorage.setItem(socialVisitKey, JSON.stringify({ ...entry, expires: Date.now() + socialVisitDuration }));
-      } else if (fromStorePage && isStorePage(page) && !hasAdMarker && !medium && !socialSource) {
+      } else if (fromStorePage && isStorePage(page) && !hasAdMarker && !medium && !entrySource) {
         const saved = JSON.parse(sessionStorage.getItem(socialVisitKey));
-        if (saved && saved.expires > Date.now() && isSocialSource(saved.source) &&
-            (saved.medium === 'organic_social' || saved.medium === 'referral')) return saved;
+        if (saved && saved.expires > Date.now() &&
+            (isSocialSource(saved.source) && (saved.medium === 'organic_social' || saved.medium === 'referral') ||
+             saved.source === 'note' && saved.medium === 'referral')) return saved;
       } else {
         sessionStorage.removeItem(socialVisitKey);
       }
@@ -111,18 +123,17 @@
 
   function collectPageData() {
     const locationForAnalytics = new URL(page);
-    const from = campaign.getAll('from');
-    const route = from.length === 1 && internalRoutes.get(page.pathname)?.get(from[0]);
+    const route = selectedRoutes.length === 1 && internalRoutes.get(page.pathname)?.get(selectedRoutes[0]);
     if (route) locationForAnalytics.searchParams.set('from', route);
-    const source = socialAttribution();
+    const source = entryAttribution();
     if (source) {
       locationForAnalytics.searchParams.set('utm_source', source.source);
       locationForAnalytics.searchParams.set('utm_medium', source.medium);
       if (source.medium === 'organic_social') {
         locationForAnalytics.searchParams.set('utm_campaign', 'store_tools');
-        if ([...knownSocialLinks.values()].some(([platform, content]) => platform === source.source && content === source.content)) {
-          locationForAnalytics.searchParams.set('utm_content', source.content);
-        }
+      }
+      if ([...knownSourceLinks.values()].some(([platform, content]) => platform === source.source && content === source.content)) {
+        locationForAnalytics.searchParams.set('utm_content', source.content);
       }
     }
     return { page_location: locationForAnalytics.href, page_referrer: referrer, page_title: document.title };
