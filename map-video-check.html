@@ -11,61 +11,73 @@
   <meta property="og:description" content="飲食店向け。動画ファイルを選ぶと、30秒・75MB・720pの3項目を端末内で確認できます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/map-video-check.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script src="map-video-check.js" defer></script>
+  <script src="map-video-check.js?v=20261204-result" defer></script>
   <script src="store-analytics.js?v=20261203-social-visit" defer></script>
   <script src="katteni-browser-entry.js?v=20261203-trial-copy" defer></script>
   <style>
-    .video-wrap { width: min(44rem, calc(100% - 2rem)); margin-inline: auto; }
-    .video-header { padding-block: clamp(2rem, 6vw, 4rem); background: var(--mint); }
-    .video-header h1 { margin-block: .6rem; font-size: clamp(1.6rem, 5vw, 2.5rem); }
-    .video-guide { padding-block: 1.25rem 3rem; }
-    .video-guide section, .video-guide aside { margin-block-start: 1.75rem; }
-    .video-guide h2, .video-guide li, .video-guide p { margin-block-start: .55rem; }
+    body { padding-bottom: 0; font-size: 1rem; line-height: 1.65; }
+    .video-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
+    .video-header { padding-block: clamp(1.65rem, 5vw, 3.5rem); background: var(--navy); color: #fff; }
+    .video-header a { color: #c7f4d4; font-size: .9rem; }
+    .video-header h1 { margin-block: .45rem; font-size: clamp(1.6rem, 4.1vw, 2.5rem); line-height: 1.35; text-wrap: balance; }
+    .video-header p { max-width: 38rem; color: #e5eef7; }
+    .video-guide { padding-block: 1.25rem 2.5rem; }
+    .video-guide > * + * { margin-block-start: 1.5rem; }
+    .video-guide h2 { font-size: clamp(1.15rem, 3.2vw, 1.5rem); }
+    .video-guide li, .video-guide p { margin-block-start: .5rem; }
     .video-guide ol { padding-inline-start: 1.5rem; }
     .video-guide a:not(.button), .video-header a { text-decoration: underline; text-underline-offset: .2em; }
-    #video-file { display: block; width: 100%; margin-block: .6rem; padding: .65rem; border: 1px solid var(--line); border-radius: .5rem; font: inherit; }
-    #video-check-results { margin: .65rem 0 0; padding-inline-start: 1.3rem; }
+    .video-check-card { padding: clamp(.95rem, 3vw, 1.5rem); border: 1px solid #c5dbc9; border-radius: 1rem; background: #f7fbf8; }
+    .video-check-card label { display: block; margin-block-start: .75rem; font-weight: 700; }
+    #video-file { display: block; width: 100%; margin-block: .35rem; padding: .4rem; border: 1px solid #8fae9a; border-radius: .6rem; color: var(--ink); background: #fff; font: inherit; font-size: .875rem; }
+    #video-file::file-selector-button { margin-inline-end: .55rem; min-height: 44px; border: 0; border-radius: .4rem; padding-inline: .65rem; color: #fff; background: #14603b; font: inherit; font-weight: 700; cursor: pointer; }
+    #video-file:focus-visible { outline: 3px solid #946024; outline-offset: 3px; }
+    #video-check-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+    #video-check-results[hidden], #video-result-steps[hidden] { display: none; }
+    #video-check-results li { min-width: 0; margin: 0; border: 1px solid #bfdbca; border-radius: .6rem; padding: .55rem .7rem; background: #fff; font-size: .875rem; }
+    #video-check-results li[data-result="adjust"] { border-color: #dabb88; background: #fffbf2; }
+    #video-check-results :is(strong,span) { display: block; overflow-wrap: anywhere; }
     #video-check-status { font-weight: 700; }
+    #video-check-status:empty { margin: 0; }
+    .video-check-card a { display: inline-flex; align-items: center; min-height: 44px; }
+    .video-guide .katteni-offer-actions .button { min-height: 48px; text-align: center; }
     #store-analytics { font-size: .875rem; }
     #store-analytics button, [data-katteni-browser-entry] button { padding: .35rem .6rem; margin: .35rem .4rem 0 0; }
+    @media (max-width: 38rem) {
+      #video-check-results:has([data-result="adjust"]) { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 24rem) { #video-check-results { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <header class="video-header">
     <div class="video-wrap">
       <a href="./">UP TENPOの店舗支援</a>
-      <h1>Googleマップに載せるお店の動画を確認する</h1>
-      <p>看板・店内・料理の動画を選ぶと、Googleビジネスプロフィールの長さ・容量・解像度の目安を確認できます。</p>
+      <h1>Googleマップ用のお店の動画をチェック</h1>
+      <p>撮った動画を選ぶと、長さ・容量・解像度を確認できます。</p>
     </div>
   </header>
   <main class="video-wrap video-guide">
-    <section aria-labelledby="video-check">
+    <section class="video-check-card" aria-labelledby="video-check">
       <h2 id="video-check">投稿前のファイルチェック</h2>
-      <p id="video-help">30秒以内、75MB以下、720p以上が目安です。このページのチェックは端末内で行います。</p>
+      <p id="video-help">目安は30秒以内、75 MB以下、720p以上です。動画は端末内で読み取ります。</p>
       <label for="video-file">お店の動画を選ぶ</label>
       <input id="video-file" type="file" accept="video/*" aria-describedby="video-help" disabled>
       <p id="video-check-status" role="status"></p>
-      <ul id="video-check-results" hidden></ul>
+      <ul id="video-check-results" role="list" hidden></ul>
+      <p id="video-result-steps" hidden><a href="#video-publish">Googleマップへの掲載手順を見る</a></p>
       <noscript><p>動画の詳細画面で、長さ、ファイルサイズ、解像度の3つを確認してください。</p></noscript>
       <p><a href="https://support.google.com/business/answer/6103862?hl=ja">Google公式の動画要件と追加方法</a></p>
     </section>
-    <section aria-labelledby="video-publish">
-      <h2 id="video-publish">お客さまに見せたい場面で、掲載先を決める</h2>
-      <ol>
-        <li><strong>場所を伝えるなら、外観や入口。</strong> Google検索かGoogleマップで管理している店舗を開き、写真の追加画面から動画を選びます。オーナー確認を済ませた店舗で公開を確認してください。</li>
-        <li><strong>期間のある案内は、最新情報に。</strong> 季節のメニューや営業日の案内は、ビジネスプロフィールの投稿画面で説明と動画を追加します。予約を案内する場合はボタンの先で実際の日程や店舗名を確かめます。</li>
-        <li><strong>投稿後はお客さまの画面で見る。</strong> 表示される動画と一緒に、営業時間・店名・予約先を確認します。</li>
-      </ol>
-      <p><a href="https://support.google.com/business/answer/7342169?hl=ja">Google公式の「最新情報」の投稿手順</a> · <a href="holiday-hours.html#holiday-maker-title">年末年始の営業案内文を作る</a></p>
-    </section>
     <aside class="katteni-offer" aria-labelledby="video-trial">
       <p class="katteni-offer-label">【PR】カッテニ</p>
-      <h2 id="video-trial">同じ撮影素材からSNS向けの動画も作る</h2>
-      <p>InstagramやThreadsでも料理やお店の雰囲気を伝えたいときは、撮った素材からSNS向けの動画を1本作って、日々の運用にかかる時間を比べてみてください。</p>
+      <h2 id="video-trial">撮った素材でSNS向けの縦型動画も試す</h2>
+      <p>カッテニの無料体験では、撮った素材で縦型動画を3本まで試作できます。台本の作成時に1本分を使います。まずは外観や料理の短い動画で、仕上がりと編集時間を確かめられます。</p>
       <p class="katteni-offer-terms">下の紹介リンクから初めてブラウザで登録すると14日間無料です。カード登録が必要で、期間内に解約しない場合は選んだプランの料金がかかります。登録前に「14日間無料」の表示と体験後の料金を確認してください。</p>
       <div class="katteni-offer-actions">
-        <a class="button" data-katteni-trial href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">カッテニの無料体験へ</a>
-        <a href="sns-cost.html#cost-calculator">SNS制作費を先に試算する</a>
+        <a class="button" id="map-video-trial-start" data-katteni-trial href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
+        <a href="https://katteni-app.com/faq">カッテニ公式の動画本数と利用条件</a>
       </div>
       <details data-katteni-browser-entry>
         <summary>SNSアプリ内で登録画面が開かないとき</summary>
@@ -75,6 +87,15 @@
         <p role="status"></p>
       </details>
     </aside>
+    <section aria-labelledby="video-publish">
+      <h2 id="video-publish">Googleマップへの掲載手順</h2>
+      <ol>
+        <li><strong>場所を伝えるなら、外観や入口。</strong> Google検索かGoogleマップで管理している店舗を開き、写真の追加画面から動画を選びます。オーナー確認を済ませた店舗で公開を確認してください。</li>
+        <li><strong>期間のある案内は、最新情報に。</strong> 季節のメニューや営業日の案内は、ビジネスプロフィールの投稿画面で説明と動画を追加します。予約を案内する場合はボタンの先で実際の日程や店舗名を確かめます。</li>
+        <li><strong>投稿後はお客さまの画面で見る。</strong> 表示される動画と一緒に、営業時間・店名・予約先を確認します。</li>
+      </ol>
+      <p><a href="https://support.google.com/business/answer/7342169?hl=ja">Google公式の「最新情報」の投稿手順</a> · <a href="holiday-hours.html#holiday-maker-title">年末年始の営業案内文を作る</a></p>
+    </section>
     <section id="store-analytics" data-track-trial-copy hidden aria-label="アクセス計測の設定">
       <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリック・コピーを集計します。動画ファイルは端末内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>
