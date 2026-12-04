@@ -108,8 +108,8 @@
         <p role="status"></p>
       </details>
     </aside>
-    <section id="store-analytics" data-track-trial-copy hidden aria-label="アクセス計測の設定">
-      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリック・コピーを集計します。フォームの入力値はブラウザ内で処理します。</p>
+    <section id="store-analytics" data-track-trial-copy data-track-post-draft hidden aria-label="アクセス計測の設定">
+      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページ、告知文の作成操作、無料体験リンクのクリック・コピーを集計します。フォームの入力値と作成した文章はブラウザ内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>
       <button type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>
@@ -165,6 +165,7 @@
       draft.hidden = false;
       copy.disabled = false;
       status.textContent = '告知文を作りました。日付と時刻を確認して、必要に応じて直してください。';
+      document.dispatchEvent(new Event('katteni-post-draft-ready'));
     });
 
     form.addEventListener('input', event => {
