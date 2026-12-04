@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="holiday-document">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,74 +12,134 @@
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/holiday-hours.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <style>
-    .holiday-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
-    .holiday-header { padding-block: clamp(28px, 5vw, 52px); background: var(--mint); }
-    .holiday-header h1 { margin: 12px 0; font-size: clamp(26px, 5vw, 39px); }
-    .holiday-guide { padding-block: 14px 48px; }
-    .holiday-guide section { padding-block: 20px; border-bottom: 1px solid var(--line); }
-    .holiday-guide h2 { margin-bottom: 10px; font-size: clamp(19px, 3vw, 24px); }
+    .holiday-document { scroll-padding-top: 12px; }
+    .holiday-page { --holiday-accent: #176343; background: #f3f7f4; padding-bottom: 0; line-height: 1.7; }
+    .holiday-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
+    .holiday-header { padding-block: clamp(20px, 4vw, 44px); background: #e5f0e8; border-bottom: 1px solid #cadfcf; }
+    .holiday-header h1 { margin: 8px 0; font-size: clamp(25px, 5vw, 41px); line-height: 1.36; }
+    .holiday-header p, .holiday-intro, .holiday-hint { color: #425d50; }
+    .holiday-brand { color: #254e3c; font-size: 13px; font-weight: 800; }
+    .holiday-guide { display: grid; gap: 20px; padding-block: 16px 48px; }
+    .holiday-card { min-width: 0; padding: clamp(16px, 4vw, 28px); background: #fff; border: 1px solid #d1e1d7; border-radius: 16px; }
+    .holiday-maker-card { box-shadow: 0 8px 28px #16432d0c; }
+    .holiday-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+    .holiday-guide h2 { margin-bottom: 6px; font-size: clamp(19px, 3vw, 25px); line-height: 1.4; }
     .holiday-guide h3 { margin: 16px 0 6px; }
     .holiday-guide ol { margin: 12px 0; padding-left: 1.4em; }
     .holiday-guide li + li { margin-top: 6px; }
     .holiday-guide a:not(.button), .holiday-header a { text-decoration: underline; text-underline-offset: .2em; }
-    .holiday-example { margin: 0; padding: 14px; background: var(--mint); border-radius: 8px; }
-    .holiday-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; margin-block: 16px; }
-    .holiday-fields label, .holiday-draft label { display: grid; gap: 4px; min-width: 0; }
-    .holiday-fields input, .holiday-fields select, .holiday-draft textarea { width: 100%; min-height: 44px; border: 1px solid #80938b; border-radius: 6px; padding: 8px 10px; font: inherit; }
-    .holiday-draft { margin-top: 14px; }
-    .holiday-draft textarea { resize: vertical; }
-    .holiday-draft .button { margin-top: 8px; }
-    .holiday-draft details { margin-top: 10px; }
-    .holiday-draft summary { cursor: pointer; }
-    .holiday-draft input[readonly] { width: 100%; padding: 8px; font: inherit; }
-    .holiday-offer { margin-top: 24px; }
-    #store-analytics { margin-top: 24px; font-size: .875rem; }
+    .holiday-guide a:not(.button) { color: var(--holiday-accent); }
+    .holiday-example { margin: 0 0 10px; padding: 14px; background: #eef6ef; border-left: 3px solid #85ad93; border-radius: 8px; }
+    .holiday-fields { display: grid; gap: 12px; margin-block: 14px; }
+    .holiday-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 8px; }
+    .holiday-group { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+    .holiday-group legend { padding: 0 0 3px; font-weight: 800; }
+    .holiday-fields label, .holiday-draft label { display: grid; gap: 4px; min-width: 0; font-size: 13px; font-weight: 700; }
+    .holiday-fields input, .holiday-fields select, .holiday-draft textarea, .holiday-guide input[readonly] { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #879d8f; border-radius: 8px; padding: 7px 9px; color: var(--ink); background: #fff; font: inherit; font-size: 16px; font-weight: 500; }
+    .holiday-guide :is(input, select, textarea):focus-visible { outline: 2px solid var(--holiday-accent); outline-offset: 2px; }
+    .holiday-optional, .holiday-guide [data-katteni-browser-entry] { padding: 7px 12px; background: #f4f8f5; border: 1px solid #d8e6dc; border-radius: 9px; }
+    .holiday-guide summary { display: grid; grid-template-columns: minmax(0, 1fr) 9px; align-items: center; gap: 9px; min-height: 40px; cursor: pointer; font-size: 13px; font-weight: 700; color: #254e3c; }
+    .holiday-guide summary::-webkit-details-marker { display: none; }
+    .holiday-guide summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    .holiday-guide details[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+    .holiday-guide [data-katteni-browser-entry] p { font-size: 14px; }
+    .holiday-guide .button { min-height: 46px; padding: 9px 14px; line-height: 1.4; gap: 8px; box-shadow: none; }
+    .holiday-guide .button:not(.outline) { background: var(--holiday-accent); border-color: var(--holiday-accent); }
+    .holiday-guide .button.outline { color: var(--holiday-accent); border-color: #89ad99; }
+    .holiday-guide .button:disabled { opacity: .54; cursor: default; transform: none; }
+    #holiday-create { width: 100%; margin-top: 12px; }
+    .holiday-status { color: #425d50; font-size: 14px; }
+    .holiday-status:not(:empty) { margin-top: 8px; }
+    .holiday-draft { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-block-start: 12px; }
+    .holiday-draft h3 { margin: 0 0 4px; font-size: 21px; }
+    .holiday-draft h3:focus-visible { outline: 2px solid #769d85; outline-offset: 4px; border-radius: 2px; }
+    .holiday-draft textarea { margin-top: 5px; min-height: 12rem; resize: vertical; background: #fcfdfc; line-height: 1.65; }
+    .holiday-hint { margin: 4px 0 8px; font-size: 13px; }
+    .holiday-result-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; }
+    .holiday-result-offer { display: grid; gap: 8px; margin-top: 16px; padding: 14px; border: 1px solid #d9e6dc; border-radius: 12px; background: #f4f9f5; }
+    .holiday-result-offer h4 { font-size: 16px; }
+    .holiday-result-offer p { font-size: 14px; color: #425d50; }
+    .holiday-result-offer .holiday-result-actions { margin: 2px 0; }
+    .holiday-offer { margin: 0; }
+    .holiday-offer p:not(.katteni-offer-label) { margin-block: 5px 8px; }
+    #store-analytics { font-size: .875rem; }
     #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
+    @media (max-width: 440px) { .holiday-draft .holiday-result-actions .button { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .holiday-guide .button { transition: none; } }
   </style>
 </head>
-<body>
+<body class="holiday-page">
   <header class="holiday-header">
     <div class="holiday-wrap">
-      <a href="./">UP TENPOの店舗支援</a>
+      <a class="holiday-brand" href="./">UP TENPOの店舗支援</a>
       <h1>飲食店の年末年始の営業案内</h1>
-      <p>「何日まで営業していますか？」「何時まで注文できますか？」。お店の予定を入れて、SNSに載せる営業案内を作れます。</p>
+      <p>お店の営業予定をSNSの告知文に。</p>
     </div>
   </header>
   <main class="holiday-guide holiday-wrap">
-    <section aria-labelledby="holiday-maker-title">
-      <h2 id="holiday-maker-title">お店の予定から告知文を作る</h2>
-      <p>深夜営業で日付が変わる場合は、閉店やラストオーダーの日に「翌日」を選べます。ランチとディナーで時間が分かれる場合は、できた文面にそれぞれの時刻を追記してください。</p>
+    <section class="holiday-card holiday-maker-card" aria-labelledby="holiday-maker-title">
+      <div class="holiday-section-heading">
+        <h2 id="holiday-maker-title">お店の予定から告知文を作る</h2>
+        <a href="#holiday-examples">文例を見る</a>
+      </div>
+      <p class="holiday-intro">店名と営業日時を入れてください。作った文は編集してコピーできます。</p>
       <form id="holiday-maker">
         <div class="holiday-fields">
           <label>店名<input id="holiday-shop" type="text" maxlength="80" required></label>
-          <label>年内の最終営業日<input id="holiday-last-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
-          <label>閉店する日<select id="holiday-close-day"><option value="same">最終営業日</option><option value="next">最終営業日の翌日</option></select></label>
-          <label>閉店時刻<input id="holiday-close-time" type="time" required></label>
-          <label>ラストオーダーの日<select id="holiday-order-day"><option value="same">最終営業日</option><option value="next">最終営業日の翌日</option></select></label>
-          <label>ラストオーダー（任意）<input id="holiday-last-order" type="time"></label>
-          <label>営業再開日<input id="holiday-reopen-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
-          <label>再開日の開店時刻<input id="holiday-reopen-time" type="time" required></label>
-          <label>予約・問い合わせ先（任意）<input id="holiday-contact" type="text" maxlength="200" placeholder="例　プロフィールの予約リンク"></label>
+          <fieldset class="holiday-group">
+            <legend>年内の最終営業</legend>
+            <div class="holiday-pair">
+              <label>最終営業日<input id="holiday-last-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
+              <label>閉店時刻<input id="holiday-close-time" type="time" required></label>
+            </div>
+          </fieldset>
+          <fieldset class="holiday-group">
+            <legend>年始の営業再開</legend>
+            <div class="holiday-pair">
+              <label>営業再開日<input id="holiday-reopen-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
+              <label>開店時刻<input id="holiday-reopen-time" type="time" required></label>
+            </div>
+          </fieldset>
         </div>
-        <button class="button outline" id="holiday-create" type="submit" disabled>告知文を作る</button>
+        <details class="holiday-optional">
+          <summary>翌日閉店・ラストオーダー・予約先（任意）</summary>
+          <p class="holiday-hint">深夜営業で日付が変わる場合は「翌日」を選んでください。</p>
+          <div class="holiday-fields">
+            <label>閉店する日<select id="holiday-close-day"><option value="same">最終営業日</option><option value="next">最終営業日の翌日</option></select></label>
+            <div class="holiday-pair">
+              <label>ラストオーダーの日<select id="holiday-order-day"><option value="same">最終営業日</option><option value="next">翌日</option></select></label>
+              <label>時刻<input id="holiday-last-order" type="time"></label>
+            </div>
+            <label>予約・問い合わせ先<input id="holiday-contact" type="text" maxlength="200" placeholder="例　プロフィールの予約リンク"></label>
+          </div>
+        </details>
+        <button class="button" id="holiday-create" type="submit" disabled>告知文を作る</button>
+        <p class="holiday-status" id="holiday-status" role="status"></p>
         <div class="holiday-draft" id="holiday-draft" hidden>
-          <label>告知文<textarea id="holiday-message" rows="6"></textarea></label>
-          <button class="button outline" id="holiday-copy" type="button">告知文をコピー</button>
-          <p>【PR】カッテニなら写真を添えて告知を予約できます。初めての方は紹介リンクからブラウザで申し込むと14日間無料です。カード登録が必要で、体験期間内に解約しない場合は料金が自動で請求されます。</p>
-          <p><a class="button" id="holiday-result-trial" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">Webで14日間の無料体験を始める</a> <a href="#holiday-trial">予約投稿と登録の手順</a></p>
-          <details data-katteni-browser-entry>
-            <summary>XやThreadsの画面からSafari・Chromeで開くには</summary>
-            <p>下のボタンで紹介リンクをコピーし、SafariやChromeのアドレス欄に貼り付けます。カード登録前に「14日間無料」を確認してください。申込みを終えたら、カッテニのアプリでも同じアカウントで使えます。</p>
-            <button class="button outline" type="button" hidden>ブラウザ用の紹介リンクをコピー</button>
-            <label hidden>手動でコピーする紹介リンク <input type="text" readonly></label>
-            <p role="status"></p>
-          </details>
+          <h3 id="holiday-draft-title" tabindex="-1">できあがった告知文</h3>
+          <p class="holiday-hint" id="holiday-draft-hint">日付と時刻を確認してください。ランチとディナーで営業時間が違う場合は、ここで追記できます。</p>
+          <textarea id="holiday-message" rows="8" aria-labelledby="holiday-draft-title" aria-describedby="holiday-draft-hint"></textarea>
+          <div class="holiday-result-actions">
+            <button class="button" id="holiday-copy" type="button">告知文をコピー</button>
+            <p class="holiday-status" id="holiday-copy-status" role="status"></p>
+          </div>
+          <aside class="holiday-result-offer" aria-labelledby="holiday-result-offer-title">
+            <h4 id="holiday-result-offer-title">【PR】カッテニで告知を予約する</h4>
+            <p>初めての方は紹介リンクからのWeb申込みで14日間無料です。カード登録が必要で、体験期間内に解約しない場合は料金が自動で請求されます。</p>
+            <div class="holiday-result-actions"><a class="button outline" id="holiday-result-trial" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">Webで14日間の無料体験を始める</a><a href="#holiday-trial">登録・相談の案内を見る</a></div>
+            <details data-katteni-browser-entry>
+              <summary>XやThreadsの画面からSafari・Chromeで開くには</summary>
+              <p>紹介リンクをコピーしてSafariやChromeのアドレス欄に貼り付けます。カード登録前に「14日間無料」を確認してください。申込み後はアプリでも同じアカウントを使えます。</p>
+              <button class="button outline" type="button" hidden>ブラウザ用の紹介リンクをコピー</button>
+              <label hidden>手動でコピーする紹介リンク <input type="text" readonly></label>
+              <p role="status"></p>
+            </details>
+          </aside>
         </div>
-        <p id="holiday-status" role="status"></p>
       </form>
       <noscript><p>入力フォームを使えない場合は、下の文例を使えます。</p></noscript>
     </section>
-    <section aria-labelledby="holiday-examples">
+    <section class="holiday-card" aria-labelledby="holiday-examples">
       <h2 id="holiday-examples">お店の予定に合わせて使える文例</h2>
       <p>［　］を差し替えて使います。ランチとディナーが分かれる日は、それぞれの営業時間とラストオーダーを書きます。</p>
       <h3>休業日と年始の営業をまとめて知らせる</h3>
@@ -92,7 +152,7 @@
         当日のご予約は［受付方法・締切時刻］をご確認ください。ご来店前の空席確認は［案内先］へどうぞ。</blockquote>
       <p>案内先には、その日に店舗が対応できる予約ページや電話番号を入れます。受付を休む期間がある場合は、いつから返信できるかも添えてください。</p>
     </section>
-    <section aria-labelledby="holiday-check">
+    <section class="holiday-card" aria-labelledby="holiday-check">
       <h2 id="holiday-check">予約投稿を入れる前に確認すること</h2>
       <ol>
         <li><strong>営業と予約の時間を確認。</strong> 日付、営業時間、ラストオーダー、予約受付の終了時刻を店舗内でそろえます。テイクアウトが別の時刻なら一行加えます。</li>
@@ -123,7 +183,7 @@
       <p>どのSNSから始めるか迷う方は、普段使っているSNSと、載せたい写真を1枚用意してご相談ください。</p>
       <p><a class="button outline" id="holiday-katteni-consult" href="https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4?pa1qouoklqink=%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%9B%B8%E8%AB%87%EF%BC%88SNS%E6%8A%95%E7%A8%BF%2B%E5%8B%95%E7%94%BB%EF%BC%89&amp;source=reloop_holiday_hours">無料相談の日程を選ぶ</a></p>
     </aside>
-    <section id="store-analytics" data-track-trial-copy data-track-post-draft data-track-booking hidden aria-label="アクセス計測の設定">
+    <section class="holiday-card" id="store-analytics" data-track-trial-copy data-track-post-draft data-track-booking hidden aria-label="アクセス計測の設定">
       <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページ、告知文の作成操作、無料体験リンクのクリック・コピー、無料相談の日程リンクのクリックを集計します。フォームの入力値と作成した文章はブラウザ内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>
       <button type="button" data-analytics-choice="no">計測を停止</button>
@@ -138,6 +198,8 @@
     const message = document.getElementById('holiday-message');
     const copy = document.getElementById('holiday-copy');
     const status = document.getElementById('holiday-status');
+    const copyStatus = document.getElementById('holiday-copy-status');
+    const draftTitle = document.getElementById('holiday-draft-title');
     const dateFormat = new Intl.DateTimeFormat('ja-JP', { month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC' });
     const day = 24 * 60 * 60 * 1000;
     const value = name => document.getElementById('holiday-' + name).value.trim();
@@ -192,24 +254,27 @@
       ].filter(Boolean).join('\n');
       draft.hidden = false;
       copy.disabled = false;
-      status.textContent = '告知文を作りました。日付と時刻を確認して、必要に応じて直してください。';
+      status.textContent = '';
+      copyStatus.textContent = '';
+      draftTitle.focus();
       document.dispatchEvent(new Event('katteni-post-draft-ready'));
     });
 
     form.addEventListener('input', event => {
       if (event.target === message || draft.hidden) return;
       copy.disabled = true;
+      copyStatus.textContent = '';
       status.textContent = '予定を変更しました。「告知文を作る」を押すと文面が更新されます。';
     });
 
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(message.value);
-        status.textContent = '告知文をコピーしました。';
+        copyStatus.textContent = '告知文をコピーしました。';
       } catch {
         message.focus();
         message.select();
-        status.textContent = '告知文を選択しました。端末の操作でコピーできます。';
+        copyStatus.textContent = '告知文を選択しました。端末の操作でコピーできます。';
       }
     });
     document.getElementById('holiday-create').disabled = false;
