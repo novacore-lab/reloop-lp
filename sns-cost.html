@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="sns-cost.js?v=20261204-calculator-consult"></script>
+  <script defer src="sns-cost.js?v=20261204-store-effort"></script>
   <script defer src="store-analytics.js?v=20261204-calculator-consult"></script>
   <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
   <style>
@@ -61,6 +61,13 @@
     .cost-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 14px; }
     .cost-fields label { display: grid; gap: 4px; font-weight: 600; }
     .cost-fields input { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: inherit; border: 1px solid var(--muted); border-radius: 6px; background: #fff; }
+    .store-effort { margin-block: 14px; padding: 0 12px 8px; border: 1px solid var(--line); border-radius: 8px; background: #f4f8f5; }
+    .store-effort summary { min-height: 44px; padding-block: 8px; cursor: pointer; font-weight: 700; }
+    .store-effort fieldset { min-width: 0; padding: 7px 10px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .store-effort legend { padding-inline: 4px; font-weight: 800; }
+    .store-effort label + label { margin-top: 8px; }
+    .store-effort input { font-size: 16px; }
+    .store-effort p:empty { display: none; }
     .cost-result { margin-block: 12px; font-weight: 700; }
     .cost-estimate p:empty { display: none; }
     .cost-estimate p + p { margin-top: 4px; }
@@ -158,6 +165,26 @@
         </tbody>
       </table>
       <p class="cost-example">試算例。お店で1時間を2,000円と見積もるなら、月額10,978円のツール料金を作業時間だけで回収するには、月に約5時間半の削減が目安です。撮影や確認に残る時間を含めて、自店の数字で比べてください。</p>
+      <details class="store-effort" id="store-effort" hidden>
+        <summary>店側に残る作業を1件分ずつ足す</summary>
+        <p id="store-effort-help">スタッフが使う時間を分で入れます。「今」と「見直し後」にそれぞれ1つ以上入力してください。作業がない場合は0を入れます。</p>
+        <div class="cost-fields" aria-describedby="store-effort-help">
+          <fieldset data-effort-period="before">
+            <legend>今の作業</legend>
+            <label>写真・動画の準備<input type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>原稿・編集・手直し<input type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>確認・投稿<input type="number" min="0" step="1" inputmode="numeric"></label>
+          </fieldset>
+          <fieldset data-effort-period="after">
+            <legend>見直し後も店側で行う作業</legend>
+            <label>写真・動画の準備<input type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>原稿・編集・手直し<input type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>確認・投稿<input type="number" min="0" step="1" inputmode="numeric"></label>
+          </fieldset>
+        </div>
+        <button class="button outline" type="button" id="apply-store-effort">合計を月額試算に入れる</button>
+        <p id="store-effort-status" role="status"></p>
+      </details>
       <form class="cost-calculator" id="cost-calculator" data-ticket-price="2750">
         <h3 tabindex="-1">店内に残る作業を入れて試算する</h3>
         <p>画像だけの運用でも試算できます。撮影・確認・手直しにかかる時間も含め、動画・画像を両方作る場合は1件あたりの平均時間を入れてください。見直し後も払い続ける外注費やアプリ代の入力は不要です。</p>

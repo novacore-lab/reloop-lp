@@ -206,6 +206,42 @@
   updatePlanFee();
   form.querySelector('button[type="submit"]').disabled = false;
 
+  const effort = document.querySelector('#store-effort');
+  if (effort) {
+    const effortStatus = effort.querySelector('#store-effort-status');
+    effort.querySelector('#apply-store-effort').addEventListener('click', () => {
+      const inputs = [...effort.querySelectorAll('input')];
+      const invalid = inputs.find(input => !input.validity.valid ||
+        (input.value !== '' && !Number.isSafeInteger(input.valueAsNumber)));
+      if (invalid) {
+        effortStatus.textContent = '作業時間は0以上の整数で入力してください。';
+        invalid.focus();
+        return;
+      }
+      const groups = [...effort.querySelectorAll('[data-effort-period]')];
+      const totals = groups.map(group => {
+        const fields = [...group.querySelectorAll('input')];
+        if (fields.every(field => field.value === '')) return null;
+        return fields.reduce((sum, field) => sum + Number(field.value), 0);
+      });
+      if (!totals.every(Number.isSafeInteger)) {
+        effortStatus.textContent = '今と見直し後の両方に入力してください。作業がなければ0を入れます。';
+        return;
+      }
+      [minutesBefore.valueAsNumber, minutesAfter.valueAsNumber] = totals;
+      clearEstimate();
+      effortStatus.textContent = `今は${format.format(totals[0])}分、見直し後は${format.format(totals[1])}分を試算欄に入れました。`;
+      minutesBefore.focus();
+    });
+    effort.addEventListener('input', () => { effortStatus.textContent = ''; });
+    const openEffort = () => {
+      if (window.location.hash === '#store-effort') effort.open = true;
+    };
+    window.addEventListener('hashchange', openEffort);
+    effort.hidden = false;
+    openEffort();
+  }
+
   const clipboard = window.navigator?.clipboard;
   const postTheme = document.querySelector('#post-example-theme');
   if (postTheme) {
