@@ -11,7 +11,7 @@
   <meta property="og:description" content="飲食店向け。動画ファイルを選ぶと、30秒・75MB・720pの3項目を端末内で確認できます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/map-video-check.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script src="map-video-check.js?v=20261204-result" defer></script>
+  <script src="map-video-check.js?v=20261205-limits" defer></script>
   <script src="store-analytics.js?v=20261203-social-visit" defer></script>
   <script src="katteni-browser-entry.js?v=20261203-trial-copy" defer></script>
   <style>
@@ -61,7 +61,7 @@
   <main class="video-wrap video-guide">
     <section class="video-check-card" aria-labelledby="video-check">
       <h2 id="video-check">投稿前のファイルチェック</h2>
-      <p id="video-help">目安は30秒以内、75 MB以下、720p以上です。動画は端末内で読み取ります。</p>
+      <p id="video-help">目安は30秒以内、75 MB以下、720p以上です。解像度は横長なら高さ、縦長なら幅が720ピクセル以上かを確認します。動画は端末内で読み取ります。</p>
       <label for="video-file">お店の動画を選ぶ</label>
       <input id="video-file" type="file" accept="video/*" aria-describedby="video-help" disabled>
       <p id="video-check-status" role="status"></p>

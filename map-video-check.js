@@ -3,8 +3,16 @@
   const status = document.getElementById('video-check-status');
   const results = document.getElementById('video-check-results');
   const steps = document.getElementById('video-result-steps');
-  const sizeLimit = 75000000;
+  const durationLimit = 30;
+  const sizeLimit = 75;
+  const numberFormat = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 2 });
   let cancelPending;
+
+  function formatMeasurement(value, unit, limit = Infinity) {
+    const rounded = numberFormat.format(value);
+    const hiddenOverage = value > limit && rounded === numberFormat.format(limit);
+    return rounded + ' ' + unit + (hiddenOverage ? '超' : '');
+  }
 
   function showChecks(checks) {
     results.replaceChildren(...checks.map(([label, value, condition, adjustment]) => {
@@ -30,11 +38,12 @@
       return;
     }
 
-    const sizeText = file.size < 1000000
-      ? (file.size / 1000).toLocaleString('ja-JP', { maximumFractionDigits: 2 }) + ' KB'
-      : (file.size / 1000000).toLocaleString('ja-JP', { maximumFractionDigits: 2 }) + ' MB';
+    const sizeInMegabytes = file.size / 1000000;
+    const sizeText = sizeInMegabytes < 1
+      ? formatMeasurement(file.size / 1000, 'KB')
+      : formatMeasurement(sizeInMegabytes, 'MB', sizeLimit);
     const size = ['容量', sizeText,
-      file.size > 0 && file.size <= sizeLimit, file.size > 0 ? '75 MB以下に圧縮してください' : '動画ファイルを選び直してください'];
+      file.size > 0 && sizeInMegabytes <= sizeLimit, file.size > 0 ? '75 MB以下に圧縮してください' : '動画ファイルを選び直してください'];
     const video = document.createElement('video');
     const source = URL.createObjectURL(file);
     const release = () => {
@@ -59,16 +68,18 @@
       }
       release();
       const checks = [
-        ['長さ', duration.toLocaleString('ja-JP', { maximumFractionDigits: 2 }) + ' 秒',
-          duration <= 30, '30秒以内に切り詰めてください'],
+        ['長さ', formatMeasurement(duration, '秒', durationLimit),
+          duration <= durationLimit, '30秒以内に切り詰めてください'],
         size,
         ['解像度', videoWidth + ' × ' + videoHeight,
           Math.min(videoWidth, videoHeight) >= 720, '短辺が720ピクセル以上の動画を選んでください'],
       ];
-      const pass = checks.every(([, , meetsLimit]) => meetsLimit);
+      const adjustmentCount = checks.filter(([, , meetsLimit]) => !meetsLimit).length;
       showChecks(checks);
-      steps.hidden = !pass;
-      status.textContent = pass ? '3項目が目安を満たしました。' : '下に表示された項目を調整してください。';
+      steps.hidden = adjustmentCount > 0;
+      status.textContent = adjustmentCount > 0
+        ? `3項目のうち、${adjustmentCount}項目を見直してください。`
+        : '3項目が目安を満たしました。';
     };
     video.onerror = unavailable;
     status.textContent = '動画の情報を読み取っています。';
