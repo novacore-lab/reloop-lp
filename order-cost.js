@@ -6,6 +6,7 @@
   const workTime = form.querySelector('#order-work-time');
   const workTimeDifference = form.querySelector('#order-work-time-difference');
   const monthlyTotal = form.querySelector('#order-monthly-total');
+  const annualPayment = form.querySelector('#order-annual-payment');
   const annualTotal = form.querySelector('#order-annual-total');
   const submit = form.querySelector('button[type="submit"]');
   const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
@@ -21,7 +22,9 @@
 
   function costDifference(amount) {
     if (amount === 0) return '差額なし';
-    return `${number.format(Math.abs(amount))}円${amount < 0 ? '減' : '増'}`;
+    const rounded = Math.round(Math.abs(amount));
+    const change = amount < 0 ? '減' : '増';
+    return rounded ? `${number.format(rounded)}円${change}` : `1円未満の${change}`;
   }
 
   form.addEventListener('submit', event => {
@@ -36,13 +39,15 @@
     const after = count * minutesAfter;
     const timeChange = after - before;
     const timeCostChange = timeChange * hourlyCost / 60;
-    const monthlyChange = addedMonthly + Math.sign(timeCostChange) * Math.round(Math.abs(timeCostChange));
-    const firstYearChange = monthlyChange * 12 + setupCost;
+    const monthlyChange = addedMonthly + timeCostChange;
+    const firstYearPayment = addedMonthly * 12 + setupCost;
+    const firstYearChange = firstYearPayment + timeCostChange * 12;
     validationMessage.textContent = '';
     monthlyPayment.textContent = costDifference(addedMonthly);
     workTimeDifference.textContent = timeChange === 0 ? '変化なし' : `${duration(Math.abs(timeChange))}${timeChange < 0 ? '減' : '増'}`;
     workTime.textContent = `${duration(before)} → ${duration(after)}`;
     monthlyTotal.textContent = costDifference(monthlyChange);
+    annualPayment.textContent = costDifference(firstYearPayment);
     annualTotal.textContent = costDifference(firstYearChange);
     summary.hidden = false;
     document.dispatchEvent(new Event('store-order-estimate-ready'));
