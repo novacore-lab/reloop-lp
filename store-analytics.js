@@ -26,6 +26,7 @@
     ['sns-trial-payment-line', 'katteni_first_payment_line_open'],
     ['sns-line-consultation', 'store_sns_line_open'],
     ['recruit-line-consult', 'store_recruit_line_open'],
+    ['line-settlement-consult', 'store_settlement_line_open'],
   ]);
   const bookingUrl = 'https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4';
   const bookingEvents = new Map([
@@ -240,6 +241,7 @@
     ['data-track-post-draft', 'katteni-post-draft-ready', 'katteni_post_draft_ready'],
     ['data-track-promotion-estimate', 'promotion-estimate-ready', 'promotion_estimate_complete'],
     ['data-track-recruit-estimate', 'recruit-estimate-ready', 'store_recruit_estimate_complete'],
+    ['data-track-payment-settlement', 'payment-settlement-ready', 'store_payment_settlement_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;
     document.addEventListener(signal, () => {

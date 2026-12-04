@@ -11,9 +11,9 @@
   <meta property="og:description" content="毎月の支払額、契約の見直し時期、切替費用をひとつずつ確かめる方法。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/store-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="payment-cost.js"></script>
+  <script defer src="payment-cost.js?v=20261204-settlement"></script>
   <script defer src="order-cost.js?v=20261204-consultation-source"></script>
-  <script defer src="store-analytics.js?v=20261204-reservation-wordpress"></script>
+  <script defer src="store-analytics.js?v=20261204-payment-settlement"></script>
   <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
   <style>
     .store-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -55,7 +55,7 @@
         <dt>食材費・人件費・家賃</dt><dd>同じ月の売上と各費用を入れて、売上に占める割合を確認できます。 <a href="https://novacore-lab.github.io/restaurant-diagnosis/?from=store-cost">店舗の無料経営診断を使う</a></dd>
         <dt>電気・ガス</dt><dd>基本料金、使用量、単価を確認します。営業時間や季節が近い月を比べます。</dd>
         <dt>電話・インターネット</dt><dd>回線ごとの月額、端末の残債、使っているオプションを分けます。</dd>
-        <dt>予約・注文・決済</dt><dd>月額と1件ごとの手数料に、電話対応やレジ締めの時間を加えて考えます。 <a href="#reservation-migration">予約窓口の切替を確認する</a> · <a href="#payment-cost">店舗の決済費を試算する</a> · <a href="#order-cost">注文受付にかかる費用を比べる</a></dd>
+        <dt>予約・注文・決済</dt><dd>月額と1件ごとの手数料に、電話対応やレジ締めの時間を加えて考えます。 <a href="#reservation-migration">予約窓口の切替を確認する</a> · <a href="#payment-cost">店舗の決済費を試算する</a> · <a href="#payment-settlement">入金が仕入れの支払いに間に合うか確認</a> · <a href="#order-cost">注文受付にかかる費用を比べる</a></dd>
         <dt>求人・採用</dt><dd>掲載料に加え、応募対応や面接の時間を確認します。 <a href="recruit-cost.html">求人費の比べ方</a></dd>
         <dt>外国語メニュー</dt><dd>制作を頼む費用と、料理や価格を入れ替える費用を分けます。 <a href="#menu-language-cost">外国語メニューの年間費用を比べる</a></dd>
         <dt id="sns-promotions">SNS・販促</dt>
@@ -130,6 +130,26 @@
       <a class="button" id="line-payment-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%BA%E6%B8%88%E8%B2%BB%E3%81%AE%E8%A9%A6%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%B2%BB%E7%94%A8%E3%81%AE%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで決済費を相談する</a>
       <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
     </section>
+    <section aria-labelledby="payment-settlement">
+      <h2 id="payment-settlement">カード売上の入金は、仕入れの支払いに間に合う？</h2>
+      <p>たとえば、金曜の売上を月曜の仕入れに充てる場合です。決済会社の管理画面で振込予定日と手数料を引いた入金予定額を調べ、次の支払いと比べます。</p>
+      <form id="payment-settlement-form">
+        <div class="cost-fields">
+          <label>次に支払う日<input name="due" type="date" min="2000-01-01" max="2099-12-31" required></label>
+          <label>次に支払う金額（円）<input name="dueAmount" type="number" inputmode="numeric" min="1" max="1000000000" step="1" placeholder="例 50000" required></label>
+          <label>入金前にこの支払いに使える額（円）<input name="available" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="例 20000" required></label>
+          <label>決済会社の振込予定日<input name="depositDate" type="date" min="2000-01-01" max="2099-12-31" required></label>
+          <label>決済会社からの入金予定額（円）<input name="depositAmount" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="例 40000" required></label>
+        </div>
+        <button class="button outline" type="submit" disabled>支払日に不足する金額を確認する</button>
+        <p class="cost-result" id="payment-settlement-result" role="status"></p>
+        <noscript><p>振込が支払いより後なら、支払額から入金前に使える額を引いた金額が、不足する額の目安です。</p></noscript>
+      </form>
+      <p>振込と支払いが同じ日なら、振込の反映時刻と支払期限の時刻まで確認します。休日を挟む週は、各社のカレンダーや振込一覧に出ている日付を使ってください。 <a href="https://squareup.com/help/jp/ja/article/3807-deposit-options-with-square">Squareの振込日</a> · <a href="https://faq.airpayment.jp/hc/ja/articles/219379377">Airペイの振込日</a></p>
+      <p>LINEで相談する場合は、表示された文を確認して送信してください。試算に入力した金額は自動で入りません。</p>
+      <a class="button" id="line-settlement-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%BA%E6%B8%88%E3%81%AE%E6%8C%AF%E8%BE%BC%E6%97%A5%E3%81%A8%E6%94%AF%E6%89%95%E6%97%A5%E3%81%AE%E8%A9%A6%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E6%B1%BA%E6%B8%88%E8%B2%BB%E3%81%A8%E5%85%A5%E9%87%91%E3%81%AE%E3%82%BF%E3%82%A4%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで決済費と入金日を相談する</a>
+      <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
+    </section>
     <section aria-labelledby="order-cost">
       <h2 id="order-cost">テイクアウトの注文を受ける費用を比べる</h2>
       <p>電話やメッセージで注文を受けているお店は、まず1週間、注文の確認・転記・日時変更にかかった時間を記録します。注文を受け損ねた件数も、分かる範囲で別に数えておきます。</p>
@@ -162,8 +182,8 @@
       <a class="button" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E8%B2%BB%E7%94%A8%EF%BC%9A">公式LINEでコスト削減を相談する</a>
       <p><a href="https://page.line.me/701coecn">LINEトークが開かない場合は、公式プロフィールへ</a></p>
     </section>
-    <section id="store-analytics" data-track-trial-copy hidden aria-label="アクセス計測の設定">
-      <p>許可すると、Google アナリティクスでページの閲覧、LINEへの相談リンクと予約案内ガイドのクリック、カッテニの無料体験リンクのクリック・コピーを集計します。アクセス計測には相談文や試算の入力値を送りません。</p>
+    <section id="store-analytics" data-track-trial-copy data-track-payment-settlement hidden aria-label="アクセス計測の設定">
+      <p>許可すると、Google アナリティクスでページの閲覧、入金日の試算完了、LINEへの相談リンクと予約案内ガイドのクリック、カッテニの無料体験リンクのクリック・コピーを集計します。アクセス計測には相談文や試算の入力値を送りません。</p>
       <button class="button outline small" type="button" data-analytics-choice="yes">計測を許可</button>
       <button class="button outline small" type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>
