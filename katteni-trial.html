@@ -20,7 +20,7 @@
   <meta name="twitter:image:alt" content="PR。店舗のSNS運用向け、カッテニの14日間無料体験。紹介リンクからの初回Web申込みが対象。カード登録が必要で、期間内に解約しない場合は有料。">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="store-analytics.js?v=20261204-web-plan-guide"></script>
-  <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
+  <script defer src="katteni-browser-entry.js?v=20261205-referral-code-copy"></script>
   <style>
     .trial-document { scroll-padding-top: 14px; }
     .trial-page { background: #f8f7f0; line-height: 1.7; }
@@ -79,6 +79,13 @@
     .trial-practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; margin-block: 12px; }
     .trial-practice-actions a { display: inline-flex; align-items: center; min-height: 44px; }
     .trial-practice-actions .button { background: #165b43; border-color: #165b43; box-shadow: none; }
+    .trial-referral-code { max-width: 30rem; margin-top: 8px; padding: 10px 12px; border: 1px solid #d9e6dc; border-radius: 9px; background: #f6f8f4; }
+    .trial-referral-code label { display: block; margin-bottom: 4px; color: #193c31; font-size: .9rem; font-weight: 750; }
+    .trial-referral-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px 8px; }
+    .trial-referral-actions input { flex: 1 1 9rem; min-width: 0; width: auto; padding: 8px 10px; border: 1px solid #7d9385; border-radius: 7px; color: #193c31; background: #fff; font-family: ui-monospace, monospace; font-size: 1rem; }
+    .trial-referral-actions .button { margin: 0; min-height: 44px; color: #165b43; border-color: #165b43; box-shadow: none; }
+    .trial-referral-code [role="status"] { margin: 4px 0 0; color: #324e41; font-size: .875rem; }
+    .trial-referral-code [role="status"]:empty { margin: 0; }
     .trial-start details { margin-top: 2px; padding-inline: 10px; border: 1px solid #dce7d9; border-radius: 8px; background: #f6f8f4; }
     .trial-start summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .trial-start summary::-webkit-details-marker { display: none; }
@@ -160,10 +167,19 @@
         </ul>
       </section>
       <section aria-labelledby="trial-steps">
-        <h2 id="trial-steps">7日間と表示されたときの確認手順</h2>
+        <h2 id="trial-steps" tabindex="-1">7日間と表示されたときの確認手順</h2>
         <ol>
-          <li>紹介ガイドの「このリンクから始める」をブラウザで開きます。</li>
-          <li>プラン選択画面で「紹介コード・代理店コードをお持ちの方」を開き、<code>QNTEJW7R33</code> を確認します。入っていなければ、体験開始前に入力します。</li>
+          <li>アプリの申込画面を開いていた場合は、<a href="#trial-apply">14日間の体験案内</a>に戻り、SafariやChromeで紹介ガイドを開きます。</li>
+          <li>Webのプラン選択画面で「紹介コード・代理店コードをお持ちの方」を開きます。コードが入っていなければ、体験開始前に次のコードを入力します。
+            <div class="trial-referral-code" data-katteni-referral-code>
+              <label for="trial-referral-code">紹介コード</label>
+              <div class="trial-referral-actions">
+                <input id="trial-referral-code" type="text" value="QNTEJW7R33" readonly spellcheck="false">
+                <button class="button outline" type="button" hidden>紹介コードをコピー</button>
+              </div>
+              <p role="status"></p>
+            </div>
+          </li>
           <li>「14日間無料」と表示され、体験後の料金と支払い周期を確認できたら、カード登録へ進みます。7日間のままなら、申し込みを確定する前に<a href="https://katteni-app.com/faq">カッテニ公式の紹介コード案内</a>を確認してください。</li>
         </ol>
         <h3 id="trial-existing">アプリでアカウントだけ作った場合</h3>
