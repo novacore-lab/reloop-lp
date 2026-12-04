@@ -48,6 +48,8 @@
     .trial-entry .katteni-offer-actions { display: flex; align-items: center; gap: 6px 16px; margin-top: 10px; }
     .trial-entry .katteni-offer-actions .button { min-height: 48px; }
     .trial-entry .trial-entry-details { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
+    .trial-billing-next { border-top: 1px solid var(--line); margin-top: 14px; padding-block: 12px 6px; }
+    .trial-billing-next h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.5; }
     .trial-entry .trial-steps summary { display: list-item; list-style: revert; min-height: 44px; padding: 10px 0; }
     .trial-entry .trial-steps summary::-webkit-details-marker { display: revert; }
     @media (max-width: 520px) {
@@ -146,9 +148,16 @@
         <p id="trial-existing-account"><strong>先にアプリでアカウントを作った方へ。</strong> 無料体験や有料プランをまだ始めていなければ、上の紹介リンクをSafariやChromeで開き、登録に使ったGoogleアカウントかメールアドレスでログインします。Web版のプラン選択画面で紹介コードと「14日間無料」の表示を確認してから申し込んでください。すでに体験中・契約中の方は紹介コードを追加できません。今のプランの確認は<a href="https://katteni-app.com/faq">公式FAQ</a>をご覧ください。</p>
         <p>アプリで「Appleでサインイン」を使い、同じアカウントでWeb版に入れない場合は、申込みの前にアプリの「設定」→「情報・その他」にある公式のお問い合わせをご利用ください。</p>
         <p>登録後は、使う端末に合わせて初回セットアップを進めます。<a href="https://katteni-app.com/howto">アプリ版・パソコン版の公式操作動画を見る</a></p>
-        <p>体験を続けるかは、申込画面で確認した終了日と、選んだプランの初回請求額を見て判断できます。カッテニからは終了の2日前に案内があります。<a id="sns-trial-payment-line" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%82%92%E4%BD%93%E9%A8%93%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E5%88%9D%E5%9B%9E%E3%81%AE%E6%94%AF%E6%89%95%E3%81%84%E5%89%8D%E3%81%AB%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A8%E6%96%99%E9%87%91%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%93%E9%A8%93%E7%B5%82%E4%BA%86%E6%97%A5%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0A%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A">体験中の方は、初回支払いの前にLINEで確認する</a>。カード情報は記入せず、下書きを確認して送信してください。</p>
-        <p>Web版から申し込んだプランは、ブラウザ版の「設定」→「プラン管理」で確認・変更・解約できます。無料体験中に解約したあとも、体験の終了日までは使えます。同じ画面で解約が受け付けられたことと、利用できる最終日を確認してください。 <a href="katteni-trial.html#trial-billing">Web版のログイン先と確認手順を見る</a> · <a href="https://katteni-app.com/faq">公式FAQ</a></p>
       </details>
+      <div class="trial-billing-next" role="region" aria-labelledby="trial-first-payment">
+        <h3 id="trial-first-payment">体験中の方へ｜終了日と初回の支払いを確認する</h3>
+        <p>体験終了日、月払いか年払いか、初回の支払額を確かめてから、継続するか決めます。Webで申し込んだ方は、ブラウザ版の「設定」から「プラン管理」を開きます。カッテニからは終了の2日前に案内があります。</p>
+        <div class="katteni-offer-actions">
+          <a class="button outline" href="katteni-trial.html#trial-billing">Web版の確認・解約手順を見る</a>
+          <a class="trial-entry-details" id="sns-trial-payment-line" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%82%92%E4%BD%93%E9%A8%93%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E5%88%9D%E5%9B%9E%E3%81%AE%E6%94%AF%E6%89%95%E3%81%84%E5%89%8D%E3%81%AB%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A8%E6%96%99%E9%87%91%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%93%E9%A8%93%E7%B5%82%E4%BA%86%E6%97%A5%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0A%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A">初回の支払いをLINEで相談する</a>
+        </div>
+        <p class="trial-disclosure">LINEで相談するときは、カード情報を記入せず、下書きを確認して送信してください。</p>
+      </div>
       <p><a href="katteni-trial.html#trial-apply">カッテニの14日間無料体験の申込み手順を見る</a></p>
     </aside>
     <section aria-labelledby="sns-line-support">
@@ -370,7 +379,7 @@
         <a class="button outline" id="sns-cost-consultation" href="https://timerex.net/s/consultant.shuu.0907_97f8/c441f2d4?pa1qouoklqink=%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%9B%B8%E8%AB%87%EF%BC%88SNS%E6%8A%95%E7%A8%BF%2B%E5%8B%95%E7%94%BB%EF%BC%89&amp;source=reloop_sns_cost&amp;7ownr51lvm69x=%E7%B4%B9%E4%BB%8B%E8%80%85%E3%81%AA%E3%81%97%EF%BC%88UP%20TENPO%E3%81%AESNS%E9%81%8B%E7%94%A8%E8%B2%BB%E3%81%AE%E6%A1%88%E5%86%85%E3%81%8B%E3%82%89%EF%BC%89" aria-describedby="sns-booking-note">日程を選んで無料相談する</a>
       </div>
       <p class="katteni-offer-terms" id="sns-booking-note">紹介者がいない方は、予約画面の「紹介者なし」で進めます。紹介者がいる方はお名前に書き換えてください。</p>
-      <p class="katteni-offer-terms"><a class="trial-entry-details" href="#trial-start">紹介コードの確認と解約手順を見る</a> · <a href="#sns-line-support">公式LINEで相談する</a></p>
+      <p class="katteni-offer-terms"><a class="trial-entry-details" href="#trial-start">紹介コードと申込み手順を見る</a> · <a href="#trial-first-payment">終了日・初回の支払いを確認する</a> · <a href="#sns-line-support">公式LINEで相談する</a></p>
     </aside>
     <p><a href="recruit-cost.html">飲食店の求人費の比べ方を見る</a></p>
     <section id="store-analytics" data-track-trial-copy data-track-post-draft data-track-booking data-track-sns-estimate hidden aria-label="アクセス計測の設定">
