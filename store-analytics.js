@@ -11,7 +11,7 @@
     'reloop-video-trial', 'diagnosis-result-trial', 'store-cost-trial',
   ]);
   const internalRoutes = new Map([
-    ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit']])],
+    ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit'], ['trial-first-post', 'trial-first-post']])],
     ['/reloop-lp/holiday-hours.html', new Map(
       ['holiday-reloop', 'holiday-store-cost', 'holiday-sns-cost'].map(source => [source, source]),
     )],
@@ -153,7 +153,8 @@
   function collectPageData() {
     const locationForAnalytics = new URL(page);
     const route = selectedRoutes.length === 1 && internalRoutes.get(page.pathname)?.get(selectedRoutes[0]);
-    if (route) locationForAnalytics.searchParams.set('from', route);
+    const firstPostSource = referringStorePath === '/reloop-lp/katteni-trial.html';
+    if (route && (route !== 'trial-first-post' || firstPostSource)) locationForAnalytics.searchParams.set('from', route);
     const source = entryAttribution();
     if (source) {
       locationForAnalytics.searchParams.set('utm_source', source.source);

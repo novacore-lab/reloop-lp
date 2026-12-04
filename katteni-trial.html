@@ -47,11 +47,16 @@
     #trial-quick-start { min-height: 48px; background: #165b43; border-color: #165b43; box-shadow: none; }
     #trial-quick-start:hover { background: #124633; }
     .trial-start .katteni-offer-actions > a:not(.button), .trial-help a { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
-    .trial-help { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid #dce7d9; list-style: none; }
+    .trial-help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid #dce7d9; list-style: none; }
     .trial-help li + li { margin-top: 0; }
+    .trial-help a { padding-block: 3px; font-size: .9rem; font-weight: 650; }
+    .trial-practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; margin-block: 12px; }
+    .trial-practice-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+    .trial-practice-actions .button { background: #165b43; border-color: #165b43; box-shadow: none; }
     .trial-start details { margin-top: 2px; padding-inline: 10px; border: 1px solid #dce7d9; border-radius: 8px; background: #f6f8f4; }
     @media (max-width: 520px) {
-      .trial-help { display: grid; }
+      .trial-help { column-gap: 10px; }
+      .trial-practice-actions { display: grid; }
       .trial-start .katteni-offer-actions { gap: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .trial-document { scroll-behavior: auto; } }
@@ -81,8 +86,10 @@
           <a href="sns-cost.html#plans">体験後の各プランを比べる</a>
         </div>
         <ul class="trial-help">
-          <li><a href="#trial-steps">申込画面に「7日間」と出る方</a></li>
-          <li><a href="#trial-billing">すでに体験中の方</a></li>
+          <li><a href="#trial-steps">「7日間」と出たとき</a></li>
+          <li><a href="#trial-existing">アプリで登録済み</a></li>
+          <li><a href="#trial-practice">体験中の初回投稿</a></li>
+          <li><a href="#trial-billing">終了日・支払額の確認</a></li>
         </ul>
         <details data-katteni-browser-entry>
           <summary>X・Threadsの中で申込画面が開かないとき</summary>
@@ -99,7 +106,9 @@
           <li>プラン選択画面で「紹介コード・代理店コードをお持ちの方」を開き、<code>QNTEJW7R33</code> を確認します。入っていなければ、体験開始前に入力します。</li>
           <li>「14日間無料」と表示され、体験後の料金と支払い周期を確認できたら、カード登録へ進みます。7日間のままなら、申し込みを確定する前に<a href="https://katteni-app.com/faq">カッテニ公式の紹介コード案内</a>を確認してください。</li>
         </ol>
-        <p>アプリでアカウントだけ作った方は、同じアカウントでブラウザ版にログインします。すでに無料体験や有料プランを始めている場合、紹介コードは追加できません。</p>
+        <h3 id="trial-existing">アプリでアカウントだけ作った場合</h3>
+        <p>まだ体験や有料プランを始めていなければ、<a href="#trial-apply">上の紹介ガイド</a>をSafariやChromeで開き、アプリで登録したメールアドレスまたはGoogleアカウントでログインします。プランを選ぶ画面でコードと「14日間無料」を確認します。</p>
+        <p>すでに体験・課金が始まっている場合は紹介コードを追加できません。お申し込みに使ったWeb版・App Store・Google Playでご契約を確認してください。 <a href="https://katteni-app.com/faq">公式の紹介コードと契約確認の案内</a></p>
       </section>
       <section aria-labelledby="trial-channels">
         <h2 id="trial-channels">お店が使うSNSで、まず1回試す</h2>
@@ -129,6 +138,10 @@
           <li><strong>お店のプロフィールで公開を確かめ、体験終了前に続けるか決める。</strong> 公開できたか、かかった時間、毎月作りたい本数を見て、選んだプランの料金と照合します。カッテニの分析は投稿の翌日から確認できます。 <a href="sns-cost.html#sns-trial-payment-line">初回支払い前のプラン確認へ進む</a></li>
         </ol>
         <p>無料体験の動画・画像生成は合計3本までです。動画は台本ができた時点で1本として数え、作り直しも1本に含まれます。日時や料金は、生成する前に揃えておくと試しやすくなります。</p>
+        <nav class="trial-practice-actions" aria-label="初回の投稿を準備する">
+          <a class="button" href="sns-cost.html?from=trial-first-post#post-example-title">お店の写真で作る投稿のメモを用意する</a>
+          <a href="https://katteni-app.com/howto">公式の初回投稿の動画を見る</a>
+        </nav>
         <h3 id="trial-billing">Webで始めた体験の終了日と支払額を確認する</h3>
         <p>スマホアプリで投稿を作っている方も、Webで申し込んだときと同じアカウントで公式のブラウザ版に入ります。「設定」から「プラン管理」を開き、申込時に確認した終了日・支払い周期・初回の支払額と、利用中のプランを照合してください。</p>
         <p><a class="button" href="https://web.katteni-app.com/auth/SignIn" data-katteni-web-plan>Web版にログインしてプランを確認する</a></p>
