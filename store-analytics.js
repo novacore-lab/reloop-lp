@@ -31,6 +31,8 @@
     ['sns-trial-payment-line', 'katteni_first_payment_line_open'],
     ['sns-line-consultation', 'store_sns_line_open'],
     ['recruit-line-consult', 'store_recruit_line_open'],
+    ['line-menu-language-consult', 'store_menu_language_line_open'],
+    ['line-reservation-consult', 'store_reservation_line_open'],
     ['line-payment-consult', 'store_payment_cost_line_open'],
     ['line-settlement-consult', 'store_settlement_line_open'],
     ['line-order-consult', 'store_order_line_open'],
