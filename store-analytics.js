@@ -6,7 +6,7 @@
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
   const trialPlacements = new Set([
     'trial-referral', 'trial-quick-start', 'trial-handover-start', 'trial-channels-start', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
-    'retention-trial-before', 'retention-trial-after', 'reloop-video-trial', 'diagnosis-result-trial',
+    'retention-target-trial', 'retention-trial-before', 'retention-trial-after', 'reloop-video-trial', 'diagnosis-result-trial',
   ]);
   const internalRoutes = new Map([
     ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit']])],
@@ -181,6 +181,9 @@
     link.addEventListener('click', () => {
       if (!allowed) return;
       recordAction('katteni_trial_click', trialPlacements.has(link.id) ? { link_id: link.id } : {});
+      if (page.pathname === '/restaurant-diagnosis/fan-simulator.html' && link.id === 'retention-target-trial') {
+        recordAction('katteni_repeat_target_trial_click');
+      }
     });
   }
   for (const link of document.querySelectorAll(`a[href^="${costLineUrl}?"]`)) {
