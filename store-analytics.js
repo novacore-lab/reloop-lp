@@ -12,6 +12,9 @@
   ]);
   const internalRoutes = new Map([
     ['/reloop-lp/sns-cost.html', new Map([['repeat-visit', 'repeat-visit']])],
+    ['/reloop-lp/holiday-hours.html', new Map(
+      ['holiday-reloop', 'holiday-store-cost', 'holiday-sns-cost'].map(source => [source, source]),
+    )],
     ['/reloop-lp/katteni-trial.html', new Map([
       ['reloop-video', 'reloop-video'],
       ['trial-handover', 'trial-handover'],
