@@ -34,8 +34,12 @@
     .trial-wrap [hidden] { display: none; }
     .trial-start { box-shadow: 0 10px 30px #163c3010; }
     .trial-start .katteni-offer-label { margin: 0 0 3px; }
-    .trial-start #trial-apply { font-size: clamp(20px, 3vw, 26px); line-height: 1.4; }
-    .trial-start p.trial-conditions { margin: 8px 0 10px; color: #324e41; }
+    .trial-start #trial-apply-title { font-size: clamp(20px, 3vw, 26px); line-height: 1.4; }
+    .trial-start:focus-visible { outline: 2px solid #466c5c; outline-offset: -1px; }
+    .trial-conditions { display: grid; gap: 6px; margin: 10px 0 14px; color: #324e41; font-size: .9rem; line-height: 1.55; }
+    .trial-conditions > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; }
+    .trial-conditions dt { color: #193c31; font-weight: 750; }
+    .trial-conditions dd { margin: 0; }
     .trial-start .trial-price-heading { font-size: 13px; font-weight: 700; color: #324e41; }
     .trial-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 5px 0 7px; border: 1px solid #dce7d9; border-radius: 9px; background: #f3f7ef; }
     .trial-prices > div { min-width: 0; padding: 7px 10px; }
@@ -60,6 +64,17 @@
     .trial-practice-actions a { display: inline-flex; align-items: center; min-height: 44px; }
     .trial-practice-actions .button { background: #165b43; border-color: #165b43; box-shadow: none; }
     .trial-start details { margin-top: 2px; padding-inline: 10px; border: 1px solid #dce7d9; border-radius: 8px; background: #f6f8f4; }
+    .trial-start summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .trial-start summary::-webkit-details-marker { display: none; }
+    .trial-start summary::after {
+      content: "";
+      flex: 0 0 8px;
+      height: 8px;
+      border-right: 2px solid #466c5c;
+      border-bottom: 2px solid #466c5c;
+      transform: rotate(45deg);
+    }
+    .trial-start details[open] > summary::after { transform: rotate(225deg); }
     @media (max-width: 520px) {
       .trial-help { column-gap: 10px; }
       .trial-practice-actions { display: grid; }
@@ -78,10 +93,14 @@
   </header>
   <div class="trial-wrap">
     <main>
-      <section class="katteni-offer trial-start" aria-labelledby="trial-apply">
+      <section class="katteni-offer trial-start" id="trial-apply" aria-labelledby="trial-apply-title" tabindex="-1">
         <p class="katteni-offer-label">【PR】カッテニ</p>
-        <h2 id="trial-apply">初めての方はWebで申し込む</h2>
-        <p class="trial-conditions" id="trial-conditions">この紹介リンクからの申込みで14日間無料。カード登録が必要です。期間内の解約で請求はありません。継続すると選んだプランの料金が自動で請求されます。</p>
+        <h2 id="trial-apply-title">Webで14日間試す</h2>
+        <dl class="trial-conditions" id="trial-conditions">
+          <div><dt>申込み</dt><dd>初めての方が対象。紹介リンクからWebで申し込み、カードを登録します。</dd></div>
+          <div><dt>解約</dt><dd>体験期間内なら請求はありません。</dd></div>
+          <div><dt>体験終了後</dt><dd>期間内に解約しないと、選んだプランの料金が自動で請求されます。</dd></div>
+        </dl>
         <div class="trial-price-heading" id="trial-price-heading">体験後の支払例（週1プラン・税込）</div>
         <dl class="trial-prices" aria-labelledby="trial-price-heading">
           <div><dt>月払い</dt><dd>10,978円</dd></div>
@@ -91,6 +110,13 @@
         <div class="katteni-offer-actions">
           <a class="button" id="trial-quick-start" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial aria-describedby="trial-conditions trial-check">14日間の無料体験へ</a>
         </div>
+        <details data-katteni-browser-entry>
+          <summary>X・Threadsで開けないとき</summary>
+          <p>アプリのメニューから「ブラウザで開く」を選ぶか、紹介リンクをSafariまたはChromeに貼り付けます。</p>
+          <button type="button" hidden>紹介リンクをコピー</button>
+          <label hidden>手動でコピーする紹介リンク <input type="text" readonly></label>
+          <p role="status"></p>
+        </details>
         <div class="trial-support">
           <div>
             <h3>プラン・初回投稿を相談する</h3>
@@ -105,13 +131,6 @@
           <li><a href="#trial-practice">体験中の初回投稿</a></li>
           <li><a href="#trial-billing">終了日・支払額の確認</a></li>
         </ul>
-        <details data-katteni-browser-entry>
-          <summary>X・Threadsの中で申込画面が開かないとき</summary>
-          <p>アプリのメニューから「ブラウザで開く」を選ぶか、紹介リンクをSafariまたはChromeに貼り付けます。</p>
-          <button type="button" hidden>紹介リンクをコピー</button>
-          <label hidden>手動でコピーする紹介リンク <input type="text" readonly></label>
-          <p role="status"></p>
-        </details>
       </section>
       <section aria-labelledby="trial-steps">
         <h2 id="trial-steps">7日間と表示されたときの確認手順</h2>
