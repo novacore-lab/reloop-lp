@@ -19,6 +19,7 @@
     const firstYearDifference = (proposed - current) * 12 + switching;
     const effect = firstYearDifference === 0 ? '同額になる' : yen(Math.abs(firstYearDifference)) + (firstYearDifference < 0 ? '下がる' : '上がる');
     output.textContent = `現在は月${yen(current)}、変更後は月${yen(proposed)}です。初年度は切替費用を含めて${effect}試算です。`;
+    document.dispatchEvent(new Event('payment-cost-estimate-ready'));
   });
   form.addEventListener('input', () => { output.textContent = ''; });
   form.querySelector('button[type="submit"]').disabled = false;

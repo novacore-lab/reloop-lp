@@ -31,6 +31,7 @@
     ['sns-trial-payment-line', 'katteni_first_payment_line_open'],
     ['sns-line-consultation', 'store_sns_line_open'],
     ['recruit-line-consult', 'store_recruit_line_open'],
+    ['line-payment-consult', 'store_payment_cost_line_open'],
     ['line-settlement-consult', 'store_settlement_line_open'],
     ['line-order-consult', 'store_order_line_open'],
   ]);
@@ -298,6 +299,7 @@
     ['data-track-post-draft', 'katteni-post-draft-ready', 'katteni_post_draft_ready'],
     ['data-track-promotion-estimate', 'promotion-estimate-ready', 'promotion_estimate_complete'],
     ['data-track-recruit-estimate', 'recruit-estimate-ready', 'store_recruit_estimate_complete'],
+    ['data-track-payment-cost', 'payment-cost-estimate-ready', 'store_payment_cost_estimate_complete'],
     ['data-track-payment-settlement', 'payment-settlement-ready', 'store_payment_settlement_complete'],
     ['data-track-order-estimate', 'store-order-estimate-ready', 'store_order_estimate_complete'],
     ['data-track-sns-estimate', 'store-sns-estimate-ready', 'store_sns_estimate_complete'],
