@@ -63,8 +63,11 @@
     ['diagnosis-note-opening', ['note', 'note_opening']],
   ]);
   const selectedRoutes = campaign.getAll('from');
+  const orderPostCampaign = 'uptenpo_order_time_20261205';
   const orderPost = selectedRoutes.length === 0 && page.pathname === '/reloop-lp/store-cost.html' &&
-    campaign.get('utm_source') === 'x' && campaign.get('utm_campaign') === 'uptenpo_order_time_20261205';
+    ['utm_source', 'utm_medium', 'utm_campaign'].every(key => campaign.getAll(key).length === 1) &&
+    campaign.get('utm_source') === 'x' && campaign.get('utm_medium') === 'organic_social' &&
+    campaign.get('utm_campaign') === orderPostCampaign;
   const knownLink = orderPost ? knownSourceLinks.get('x-pickup')
     : selectedRoutes.length === 1 ? knownSourceLinks.get(selectedRoutes[0]) : undefined;
   const entrySource = campaign.get('utm_source') ?? knownLink?.[0];
@@ -99,6 +102,7 @@
   const knownContent = knownLink && knownLink[0] === entrySource ? knownLink[1] : undefined;
   if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(entrySource)) {
     entry = { source: entrySource, medium: 'organic_social', content: knownContent };
+    if (orderPost) entry.campaign = orderPostCampaign;
   } else if (!hasAdMarker && (!medium || medium === 'referral') && entrySource === 'note') {
     entry = { source: entrySource, medium: 'referral', content: knownContent };
   } else if (!hasAdMarker && !medium && !entrySource && referringPlatform) {
@@ -142,7 +146,8 @@
       locationForAnalytics.searchParams.set('utm_source', source.source);
       locationForAnalytics.searchParams.set('utm_medium', source.medium);
       if (source.medium === 'organic_social') {
-        locationForAnalytics.searchParams.set('utm_campaign', 'store_tools');
+        const knownCampaign = source.source === 'x' && source.content === 'pickup_cost' && source.campaign === orderPostCampaign;
+        locationForAnalytics.searchParams.set('utm_campaign', knownCampaign ? orderPostCampaign : 'store_tools');
       }
       if ([...knownSourceLinks.values()].some(([platform, content]) => platform === source.source && content === source.content)) {
         locationForAnalytics.searchParams.set('utm_content', source.content);
