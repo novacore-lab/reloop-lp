@@ -8,10 +8,15 @@
   const monthlyTotal = form.querySelector('#order-monthly-total');
   const annualPayment = form.querySelector('#order-annual-payment');
   const annualTotal = form.querySelector('#order-annual-total');
+  const memo = document.querySelector('#order-consult-memo');
+  const memoText = document.querySelector('#order-consult-text');
+  const memoCopy = document.querySelector('#order-consult-copy');
+  const memoStatus = document.querySelector('#order-consult-status');
   const submit = form.querySelector('button[type="submit"]');
   const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
     .map(field => form.querySelector('#order-' + field));
   const number = new Intl.NumberFormat('ja-JP');
+  let memoRevision = 0;
 
   function duration(minutes) {
     if (minutes < 60) return `${number.format(minutes)}分`;
@@ -31,6 +36,7 @@
     event.preventDefault();
     if (!form.checkValidity()) {
       summary.hidden = true;
+      memo.hidden = true;
       validationMessage.textContent = '入力した件数、時間と費用を確認してください。';
       return;
     }
@@ -50,11 +56,40 @@
     annualPayment.textContent = costDifference(firstYearPayment);
     annualTotal.textContent = costDifference(firstYearChange);
     summary.hidden = false;
+    memoText.value = [
+      '注文受付の試算メモ',
+      `月の注文件数　${number.format(count)}件`,
+      `月の受付時間　${workTime.textContent}（${workTimeDifference.textContent}）`,
+      `月の支払額の差　${monthlyPayment.textContent}`,
+      `初年度の支払額の差　${annualPayment.textContent}`,
+    ].join('\n');
+    memoStatus.textContent = '';
+    memo.hidden = false;
     document.dispatchEvent(new Event('store-order-estimate-ready'));
   });
   form.addEventListener('input', () => {
     summary.hidden = true;
     validationMessage.textContent = '';
+    memoRevision++;
+    memo.hidden = true;
+    memoText.value = '';
+    memoStatus.textContent = '';
+  });
+  memoCopy.addEventListener('click', async () => {
+    const revision = memoRevision;
+    memoCopy.disabled = true;
+    try {
+      await navigator.clipboard.writeText(memoText.value);
+      if (revision === memoRevision) memoStatus.textContent = 'コピーしました。必要な部分をLINEの相談文に貼り付けてください。';
+    } catch {
+      if (revision === memoRevision) {
+        memoText.focus();
+        memoText.select();
+        memoStatus.textContent = 'メモを選択しました。端末の操作でコピーしてください。';
+      }
+    } finally {
+      memoCopy.disabled = false;
+    }
   });
   submit.disabled = false;
 

@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="payment-cost.js?v=20261205-payment-events"></script>
-  <script defer src="order-cost.js?v=20261205-first-year-payment"></script>
+  <script defer src="order-cost.js?v=20261205-consult-memo"></script>
   <script defer src="store-analytics.js?v=20261205-cost-consultations"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -57,6 +57,12 @@
     .order-summary dt { margin: 0; font-size: .9rem; }
     .order-summary small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
     .order-summary dd { text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .order-consult-memo { margin-block: .8rem 1rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #f5faf6; }
+    .order-consult-memo summary { min-height: 44px; padding-block: .55rem; font-weight: 700; cursor: pointer; }
+    .order-consult-memo label { display: grid; gap: .3rem; margin-block-start: .6rem; font-weight: 700; }
+    .order-consult-memo textarea { width: 100%; padding: .6rem; border: 1px solid var(--muted); border-radius: .4rem; font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
+    .store-guide .order-consult-memo .button { min-height: 44px; margin-block: .55rem .75rem; }
+    .order-consult-memo [role="status"]:not(:empty) { margin-block: 0 .6rem; }
     #payment-settlement-result { white-space: pre-line; }
     .reservation-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: .8rem 1rem; }
     .reservation-option { min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
@@ -250,6 +256,13 @@
         </div>
         <noscript><p>初期値の例では、月の支払額が10,000円増え、月の受付時間は7時間30分減ります（10時間30分から3時間）。1時間2,000円で換算すると、作業時間を含めた費用は月5,000円減ります。</p></noscript>
       </form>
+      <details class="order-consult-memo" id="order-consult-memo" hidden>
+        <summary>試算メモを相談に使う</summary>
+        <p>数字を共有したい場合は、メモをコピーしてLINEの相談文に貼り付け、内容を確認して送信してください。</p>
+        <label>注文受付の試算メモ <textarea id="order-consult-text" rows="6" readonly></textarea></label>
+        <button class="button outline" type="button" id="order-consult-copy">試算メモをコピー</button>
+        <p id="order-consult-status" role="status"></p>
+      </details>
       <p>支払額には月額料・手数料を含め、初年度は導入費も加えます。作業時間込みの費用差には、受付時間を入力した1時間あたりの費用で換算した額を加えます。初年度は同じ条件が12か月続く場合の試算です。</p>
       <p>忙しい時間帯に試すなら、売り切れの表示、受け取れる時刻、厨房へ注文が届くかを優先して確認します。集客も担う予約・配達サービスを使っている場合は、そこから入る新規注文の価値も合わせて考えてください。</p>
       <p>LINEに「注文受付」の相談文が入ります。今の受付方法と、分かる範囲で月の注文件数を書き足してから送信してください。</p>
