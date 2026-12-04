@@ -198,6 +198,14 @@
       if (allowed) recordAction('reservation_site_guide_open');
     });
   }
+  for (const link of document.querySelectorAll('a[data-store-customer-value]')) {
+    link.addEventListener('click', () => {
+      const eventName = 'retention_customer_value_open';
+      if (!allowed || recordedActions.has(eventName)) return;
+      recordAction(eventName);
+      recordedActions.add(eventName);
+    });
+  }
   if (settings.hasAttribute('data-track-booking')) {
     for (const link of document.querySelectorAll(`a[href^="${bookingUrl}?"]`)) {
       link.addEventListener('click', () => {
