@@ -62,9 +62,11 @@
     ['diagnosis-note-staffing', ['note', 'note_staffing']],
     ['diagnosis-note-opening', ['note', 'note_opening']],
   ]);
+  const repeatValueCampaign = 'uptenpo_repeat_value_20261213';
+  const repeatValuePage = '/restaurant-diagnosis/fan-simulator.html';
   const plannedCampaigns = new Map([
     ['uptenpo_order_time_20261205', { path: '/reloop-lp/store-cost.html', source: 'x', content: 'pickup_cost' }],
-    ['uptenpo_repeat_value_20261213', { path: '/restaurant-diagnosis/fan-simulator.html', source: 'threads', content: 'retention_customer_value' }],
+    [repeatValueCampaign, { path: repeatValuePage, source: 'threads', content: 'retention_customer_value' }],
   ]);
   const selectedRoutes = campaign.getAll('from');
   const candidateCampaign = campaign.get('utm_campaign');
@@ -90,10 +92,12 @@
   let referrer = '';
   let referringPlatform;
   let fromStorePage = false;
+  let referringStorePath;
   if (document.referrer) {
     try {
       const source = new URL(document.referrer);
       fromStorePage = isStorePage(source);
+      if (fromStorePage) referringStorePath = source.pathname;
       if (referrerHosts.has(source.hostname) || source.origin === page.origin) referrer = source.origin + '/';
       if (source.protocol === 'https:') referringPlatform = entryReferrers.get(source.hostname);
     } catch {
@@ -118,6 +122,11 @@
   let configured = false;
   let viewed = false;
   const recordedActions = new Set();
+  const repeatValueBooking = page.pathname === '/reloop-lp/sns-cost.html' &&
+    selectedRoutes.length === 1 && selectedRoutes[0] === 'repeat-visit' && referringStorePath === repeatValuePage
+    ? document.getElementById('sns-cost-consultation')
+    : null;
+  const originalRepeatBooking = repeatValueBooking?.href;
 
   function tag() {
     (window.dataLayer ??= []).push(arguments);
@@ -161,11 +170,26 @@
     return { page_location: locationForAnalytics.href, page_referrer: referrer, page_title: document.title };
   }
 
+  function updateRepeatValueBooking() {
+    if (!originalRepeatBooking) return;
+    const attributed = allowed && new URL(pageData.page_location).searchParams.get('utm_campaign') === repeatValueCampaign;
+    if (!attributed) {
+      repeatValueBooking.href = originalRepeatBooking;
+      return;
+    }
+    const destination = new URL(originalRepeatBooking);
+    if (destination.origin + destination.pathname !== bookingUrl) return;
+    destination.searchParams.set('source', 'reloop_threads_repeat_value_20261213');
+    destination.searchParams.set('7ownr51lvm69x', '紹介者なし（店舗サポートのThreads「常連1人の売上試算」の案内から）');
+    repeatValueBooking.href = destination.href;
+  }
+
   function applyChoice(value) {
     allowed = value === 'yes';
     window[disableKey] = !allowed;
     status.textContent = allowed ? '計測を許可しています。' : '計測は停止中です。';
     if (!allowed) {
+      updateRepeatValueBooking();
       try { sessionStorage.removeItem(socialVisitKey); } catch {
         // No saved attribution can be used when storage is unavailable.
       }
@@ -173,6 +197,7 @@
       return;
     }
     pageData = collectPageData();
+    updateRepeatValueBooking();
     if (!configured) {
       tag('consent', 'default', denied);
       tag('consent', 'update', { ...denied, analytics_storage: 'granted' });
