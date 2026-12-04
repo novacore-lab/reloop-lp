@@ -16,6 +16,7 @@
   const alternative = form.querySelector('#plan-alternative');
   const applyAlternative = form.querySelector('#apply-plan-alternative');
   const calculatorTrial = form.querySelector('#calculator-trial');
+  const calculatorTrialPlan = form.querySelector('#calculator-trial-plan');
   const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
   const trialLine = document.querySelector('#sns-trial-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
@@ -121,6 +122,13 @@
       output.textContent = combined + `今より月に約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
     }
     if (calculatorTrial) {
+      if (selectedPlan) {
+        const { tickets, fee } = planCost(selectedPlan);
+        const ticketNote = tickets ? `（追加チケット${format.format(tickets)}本込み）` : '';
+        calculatorTrialPlan.textContent = `今回の試算は${selectedPlan.planName}プランのWeb月払い、税込${format.format(fee)}円／月${ticketNote}です。`;
+      } else {
+        calculatorTrialPlan.textContent = '今回の試算には手入力した料金を使っています。';
+      }
       calculatorTrial.hidden = false;
       document.dispatchEvent(new Event('store-sns-estimate-ready'));
     }
