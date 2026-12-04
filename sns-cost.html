@@ -16,9 +16,9 @@
   <script defer src="katteni-browser-entry.js?v=20261203-trial-copy"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
-    .cost-header { background: #edf9f0; padding-block: clamp(28px, 5vw, 52px); }
+    .cost-header { background: #edf9f0; padding-block: clamp(20px, 4vw, 42px); }
     .cost-header a, .cost-guide a:not(.button) { text-decoration: underline; text-underline-offset: .2em; }
-    .cost-header h1 { margin: 12px 0; font-size: clamp(26px, 5vw, 39px); }
+    .cost-header h1 { margin: 8px 0; font-size: clamp(25px, 5vw, 39px); line-height: 1.35; }
     #store-analytics { margin-top: 24px; font-size: .875rem; }
     #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
     .cost-header p { color: var(--muted); }
@@ -34,9 +34,28 @@
     .plan-table tbody td { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .cost-guide ol { margin: 10px 0; padding-left: 1.4em; }
     .cost-example { padding: 16px; background: var(--mint); border-radius: 8px; }
-    .trial-entry { margin: 0; }
-    .trial-entry .katteni-offer-actions { align-items: center; }
-    .trial-entry .trial-entry-details { color: var(--deep); font-weight: 600; }
+    .trial-entry { margin: 0; padding: clamp(16px, 4vw, 28px); border-radius: 14px; background: white; }
+    .trial-entry .katteni-offer-label { margin-bottom: 5px; }
+    .trial-entry h2 { margin: 0; }
+    .trial-entry .trial-pitch { margin-top: 8px; }
+    .trial-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 11px 0; }
+    .trial-facts div { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #edf9f0; }
+    .trial-facts dt { color: var(--muted); font-size: .875rem; }
+    .trial-facts dd { margin: 2px 0 0; font-size: 1rem; font-weight: 800; line-height: 1.4; }
+    .trial-facts dd span { white-space: nowrap; }
+    .trial-facts dd small { color: var(--muted); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+    .trial-entry .trial-disclosure { color: var(--muted); font-size: .875rem; line-height: 1.55; }
+    .trial-entry .katteni-offer-actions { display: flex; align-items: center; gap: 6px 16px; margin-top: 10px; }
+    .trial-entry .katteni-offer-actions .button { min-height: 48px; }
+    .trial-entry .trial-entry-details { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
+    .trial-entry .trial-steps summary { display: list-item; list-style: revert; min-height: 44px; padding: 10px 0; }
+    .trial-entry .trial-steps summary::-webkit-details-marker { display: revert; }
+    @media (max-width: 520px) {
+      .cost-guide { padding-top: 14px; }
+      .trial-entry .katteni-offer-actions { align-items: stretch; flex-direction: column; }
+      .trial-entry .katteni-offer-actions .button { width: 100%; text-align: center; }
+      .trial-facts div { padding-inline: 9px; }
+    }
     .cost-calculator { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
     .cost-calculator h3 { margin-top: 0; }
     .cost-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 14px; }
@@ -71,24 +90,29 @@
     <div class="cost-wrap">
       <a href="./#sns-video">UP TENPOの店舗支援</a>
       <h1>飲食店のSNS運用費を見直す</h1>
-      <p>閉店後に写真を選び、文章を考え、動画を編集する。その時間まで含めて、店内で続けるか、外注やツールを使うかを比べましょう。</p>
+      <p>店内で作る、外注する、ツールを使う。費用と手間を比べて、お店に合う方法を選べます。</p>
     </div>
   </header>
   <main class="cost-guide cost-wrap">
     <aside class="katteni-offer trial-entry" aria-labelledby="trial-entry-title">
       <p class="katteni-offer-label">【PR】カッテニ</p>
-      <h2 id="trial-entry-title">お店の写真で、まず動画を1本作ってみる</h2>
-      <p class="katteni-offer-terms">初めての方は、紹介リンクからブラウザで登録すると14日間で動画や画像を合わせて3本まで作れます。作り直しも1本分です。カード登録が必要です。期間内に解約すれば請求はありません。継続すると選んだプランの料金が自動で請求されます。お支払い情報を入れる前に、申込画面の「14日間無料」の表示と、体験後の支払額をご確認ください。</p>
-      <p class="katteni-offer-terms"><strong>体験の申込みとカード登録はブラウザで完了します。</strong> スマホで投稿を作るときは、申込み後にアプリで同じアカウントにログインすると、登録した体験をそのまま使えます。<a href="#trial-existing-account">先にカッテニのアプリを開いた方</a></p>
-      <p class="katteni-offer-terms">体験後の週1プランは月払いで税込10,978円です。年払いを選ぶ場合は、申込画面で年間の支払額を確認してください。</p>
-      <p class="katteni-offer-terms">プランを選ぶ前に相談したい方は、使いたいSNSと、ひと月に投稿したい回数を分かる範囲でLINEの下書きに添えてください。</p>
+      <h2 id="trial-entry-title">お店の写真から動画を1本</h2>
+      <p class="trial-pitch">初めての方は、この紹介リンクからブラウザで登録すると14日間無料です。</p>
+      <dl class="trial-facts">
+        <div><dt>体験中の動画・画像</dt><dd>合計3本</dd></div>
+        <div><dt>体験後の週1プラン</dt><dd><span>月10,978円</span> <small>税込</small></dd></div>
+      </dl>
+      <p class="trial-disclosure">カード登録が必要です。期間内の解約で請求はありません。継続すると選んだプランの料金が自動で請求されます。</p>
       <div class="katteni-offer-actions">
         <a class="button" id="trial-referral" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial>14日間の無料体験へ</a>
-        <a class="button outline" id="sns-trial-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E3%82%92%E5%A7%8B%E3%82%81%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%81%E3%81%8A%E5%BA%97%E3%81%AB%E5%90%88%E3%81%86%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84SNS%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E3%81%B2%E3%81%A8%E6%9C%88%E3%81%AE%E6%8A%95%E7%A8%BF%E5%9B%9E%E6%95%B0%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A">無料体験の前にLINEで相談する</a>
         <a class="trial-entry-details" href="#plans">料金と投稿上限を見る</a>
-        <a class="trial-entry-details" href="#post-example-title">体験前に1本分の制作メモを作る</a>
-        <a class="trial-entry-details" href="#connect-store-sns">先にSNS連携の手順を見る</a>
       </div>
+      <p><a class="trial-entry-details" id="sns-trial-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E3%82%92%E5%A7%8B%E3%82%81%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%81%E3%81%8A%E5%BA%97%E3%81%AB%E5%90%88%E3%81%86%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84SNS%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E3%81%B2%E3%81%A8%E6%9C%88%E3%81%AE%E6%8A%95%E7%A8%BF%E5%9B%9E%E6%95%B0%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A">無料体験の前にLINEで相談する</a></p>
+      <details class="trial-steps">
+        <summary>動画づくりやSNS連携を準備する</summary>
+        <p>プランを選ぶ前に相談したい方は、使いたいSNSと、ひと月に投稿したい回数を分かる範囲でLINEの下書きに添えてください。</p>
+        <p><a href="#post-example-title">体験前に1本分の制作メモを作る</a> · <a href="#connect-store-sns">先にSNS連携の手順を見る</a></p>
+      </details>
       <details class="trial-steps" data-katteni-browser-entry>
         <summary>SNSアプリ内で登録画面が開かないとき</summary>
         <p>SNSアプリのメニューに「ブラウザで開く」があれば、SafariやChromeで開きます。見つからない場合は、上の体験リンクをコピーしてブラウザのアドレス欄に貼り付けてください。紹介ガイドで「このリンクから始める」を押します。</p>
@@ -100,6 +124,7 @@
       <p class="katteni-offer-terms">申込画面に「7日間」と出た場合は、カードを登録する前に、プラン選択画面で紹介コード <code>QNTEJW7R33</code> を確認してください。</p>
       <details class="trial-steps">
         <summary>紹介コードの確認と、無料体験を始める手順</summary>
+        <p><strong>体験の申込みとカード登録はブラウザで完了します。</strong> スマホを使う場合は、申込み後にアプリで同じアカウントにログインします。作り直しも1本分として数えます。</p>
         <ol id="trial-start">
           <li>上の紹介リンクをSafariやChromeで開き、ガイドの「このリンクから始める」を押します。新規登録はGoogleかメールアドレスを使います。</li>
           <li>プランを選ぶ画面で、コードが自動で入っていなければ「紹介コード・代理店コードをお持ちの方」から <code>QNTEJW7R33</code> を入力します。無料体験や有料プランを始める前に入力してください。</li>
