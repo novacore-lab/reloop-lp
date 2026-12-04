@@ -121,9 +121,10 @@
             </fieldset>
           </div>
           <details class="holiday-optional">
-            <summary>ラストオーダー・深夜営業など（任意）</summary>
+            <summary>開店時刻・ラストオーダー・深夜営業など（任意）</summary>
             <p class="holiday-hint">深夜営業で日付が変わる場合は「翌日」を選んでください。</p>
             <div class="holiday-fields">
+              <label>最終営業日の開店時刻<input id="holiday-open-time" type="time"></label>
               <label>閉店する日<select id="holiday-close-day"><option value="same">最終営業日</option><option value="next">最終営業日の翌日</option></select></label>
               <div class="holiday-pair">
                 <label>ラストオーダーの日<select id="holiday-order-day"><option value="same">最終営業日</option><option value="next">翌日</option></select></label>
@@ -273,6 +274,7 @@
       clearError();
       const lastDay = date('last-day');
       const reopenDay = date('reopen-day');
+      const openTime = value('open-time');
       const closeTime = value('close-time');
       const lastOrder = value('last-order');
       const reopenTime = value('reopen-time');
@@ -289,6 +291,10 @@
         showError('reopen-day', '最終営業日より後の日を営業再開日に選んでください。');
         return;
       }
+      if (openTime && !overnight && openTime >= closeTime) {
+        showError('open-time', '閉店より前の開店時刻を選んでください。日付をまたぐときは閉店する日を「翌日」に設定します。');
+        return;
+      }
       if (reopenDay === closingDay && reopenTime <= closeTime) {
         showError('reopen-time', '閉店と営業再開が同じ日の場合は、閉店より後の時刻を選んでください。');
         return;
@@ -297,11 +303,15 @@
         showError('last-order', 'ラストオーダーを閉店時刻までに設定し、日付も確認してください。');
         return;
       }
+      if (openTime && lastOrder && !orderNextDay && lastOrder < openTime) {
+        showError('last-order', 'ラストオーダーを開店時刻以降に設定し、日付も確認してください。');
+        return;
+      }
       const orderDate = orderNextDay ? lastDay + day : lastDay;
       const orderNote = lastOrder ? `（ラストオーダー ${overnight ? dateFormat.format(orderDate) + ' ' : ''}${lastOrder}）` : '';
       const closingNotice = overnight
-        ? `年内の最終営業日は${dateFormat.format(lastDay)}です。閉店は翌日${dateFormat.format(closingDay)}の${closeTime}です${orderNote}。`
-        : `年内は${dateFormat.format(lastDay)}の${closeTime}まで営業します${orderNote}。`;
+        ? `年内の最終営業日は${dateFormat.format(lastDay)}です。${openTime ? `開店は同日の${openTime}、` : ''}閉店は翌日${dateFormat.format(closingDay)}の${closeTime}です${orderNote}。`
+        : `年内は${dateFormat.format(lastDay)}の${openTime ? `${openTime}から` : ''}${closeTime}まで営業します${orderNote}。`;
       message.value = [
         `いつも${shop}をご利用いただき、ありがとうございます。`,
         closingNotice,
