@@ -56,54 +56,71 @@
   function planCost(plan) {
     const creations = monthlyCreations.valueAsNumber + monthlyRemakes.valueAsNumber;
     const tickets = Math.max(0, creations - Number(plan.planCapacity));
-    return { plan, tickets, fee: Number(plan.planFee) + tickets * ticketPrice };
+    const monthlyBase = Number(plan.planFee);
+    const ticketCost = tickets * ticketPrice;
+    return {
+      plan,
+      tickets,
+      fee: monthlyBase + ticketCost,
+      annualFee: monthlyBase * prepaidMonths + ticketCost * 12,
+    };
   }
 
-  function showPlanAlternative() {
-    if (!selectedPlan) return;
-    const current = planCost(selectedPlan);
+  function eligiblePlans() {
     const posts = monthlyPosts.valueAsNumber;
-    const eligible = planButtons.filter(({ dataset }) => !(posts > Number(dataset.planPostLimit)));
-    const options = eligible.map(({ dataset }) => planCost(dataset))
+    return planButtons.filter(({ dataset }) => !(posts > Number(dataset.planPostLimit)))
+      .map(({ dataset }) => planCost(dataset));
+  }
+
+  function showPlanAlternative(current, options) {
+    const lowest = options
       .filter(({ fee }) => Number.isSafeInteger(fee))
-      .sort((first, second) => first.fee - second.fee);
-    const lowest = options[0];
+      .sort((first, second) => first.fee - second.fee)[0];
     if (!lowest) {
-      if (eligible.length === 0) {
+      if (options.length === 0) {
         alternative.textContent = '掲載中の月払いプランでは投稿枠が足りません。予約するSNSや回数を見直してから、料金を比べてください。';
       }
       return;
     }
     if (!postLimitNotice() && lowest.fee >= current.fee) return;
     alternativePlan = lowest.plan;
-    const scope = Number.isNaN(posts) ? '制作本数で比べると' : '制作本数と投稿回数で比べると';
+    const scope = monthlyPosts.value === '' ? '制作本数で比べると' : '制作本数と投稿回数で比べると';
     const tickets = lowest.tickets ? `（追加チケット${format.format(lowest.tickets)}本込み）` : '';
     alternative.textContent = `${scope}、掲載中の月払いでは${lowest.plan.planName}プランが最も安く、税込月${format.format(lowest.fee)}円${tickets}です。`;
     applyAlternative.textContent = `${lowest.plan.planName}プランで試算する`;
     applyAlternative.hidden = false;
   }
 
-  function showPlanBilling(plan, tickets, monthlyFee) {
+  function showPlanBilling({ plan, tickets, fee, annualFee }, options) {
     if (!calculatorBilling) return;
     const monthlyBase = Number(plan.planFee);
-    const twelvePayments = monthlyFee * 12;
+    const twelvePayments = fee * 12;
     const upfront = monthlyBase * prepaidMonths;
-    const extra = tickets * ticketPrice * 12;
-    const annualTotal = upfront + extra;
-    if (!Number.isSafeInteger(twelvePayments) || !Number.isSafeInteger(annualTotal)) return;
+    if (!Number.isSafeInteger(twelvePayments) || !Number.isSafeInteger(annualFee)) return;
+    const extra = annualFee - upfront;
     form.querySelector('#calculator-billing-first-month').textContent = `${format.format(monthlyBase)}円`;
     form.querySelector('#calculator-billing-prepaid').textContent = `${format.format(upfront)}円`;
     form.querySelector('#calculator-billing-monthly').textContent = `${format.format(twelvePayments)}円`;
-    form.querySelector('#calculator-billing-year').textContent = `${format.format(annualTotal)}円`;
+    form.querySelector('#calculator-billing-year').textContent = `${format.format(annualFee)}円`;
     if (billingDifference) {
       const upfrontDifference = format.format(upfront - monthlyBase);
-      const annualDifference = format.format(twelvePayments - annualTotal);
+      const annualDifference = format.format(twelvePayments - annualFee);
       billingDifference.textContent = `年払いは月払いより初回の基本料が${upfrontDifference}円多く、同じ条件で12か月利用した場合の支払総額は${annualDifference}円少なくなる試算です。`;
     }
     billingTickets.hidden = tickets === 0;
     billingTickets.textContent = tickets > 0
       ? `追加チケット代は月払い・年払いとも基本料と別です。1年の合計には年間${format.format(extra)}円の追加チケット代を含めています。`
       : '';
+    const annualAlternative = form.querySelector('#calculator-annual-alternative');
+    if (annualAlternative) {
+      const lowest = options.reduce((best, option) => option.annualFee < best.annualFee ? option : best, { plan, annualFee });
+      const savesOnAnnual = lowest.annualFee < annualFee;
+      annualAlternative.hidden = !savesOnAnnual;
+      const scope = monthlyPosts.value === '' ? '制作本数が同じなら' : '制作本数と投稿回数が同じなら';
+      annualAlternative.textContent = savesOnAnnual
+        ? `${scope}、年払いでの1年間の支払額は${lowest.plan.planName}プランが税込${format.format(lowest.annualFee)}円で、表示中のプランより${format.format(annualFee - lowest.annualFee)}円少ない試算です。`
+        : '';
+    }
     calculatorBilling.hidden = false;
   }
 
@@ -155,7 +172,9 @@
       output.textContent = '入力した数字を確認してください。';
       return;
     }
-    showPlanAlternative();
+    const pricing = selectedPlan ? planCost(selectedPlan) : null;
+    const options = pricing ? eligiblePlans() : [];
+    if (pricing) showPlanAlternative(pricing, options);
 
     const limitNotice = postLimitNotice();
     if (limitNotice) {
@@ -197,12 +216,11 @@
       output.textContent = combined + `今より月に約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
     }
     if (calculatorTrial) {
-      const pricing = selectedPlan ? planCost(selectedPlan) : null;
       if (pricing) {
         const { tickets, fee } = pricing;
         const ticketNote = tickets ? `（追加チケット${format.format(tickets)}本込み）` : '';
         calculatorTrialPlan.textContent = `今回の試算は${selectedPlan.planName}プランのWeb月払い、税込${format.format(fee)}円／月${ticketNote}です。`;
-        showPlanBilling(selectedPlan, tickets, fee);
+        showPlanBilling(pricing, options);
       } else {
         calculatorTrialPlan.textContent = '今回の試算には手入力した料金を使っています。';
       }
