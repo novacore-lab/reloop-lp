@@ -20,7 +20,7 @@
   <meta name="twitter:image:alt" content="スマホを見る店主のイメージ。電気代・決済費・注文受付を比べる飲食店向けの無料試算。">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
-  <script defer src="electricity-bill.js?v=20261205-optional-memo"></script>
+  <script defer src="electricity-bill.js?v=20261205-period-breakdown"></script>
   <script defer src="payment-cost.js?v=20261205-transfer-fees"></script>
   <script defer src="order-cost.js?v=20261205-order-fee"></script>
   <script defer src="store-analytics.js?v=20261205-electricity-measurement"></script>
@@ -87,6 +87,11 @@
     .electricity-usage label + label { margin-block-start: .55rem; }
     .store-guide .electricity-usage .button { min-height: 44px; margin-block-start: 0; }
     #electricity-usage-status:not(:empty) { margin-block-start: .65rem; font-weight: 700; overflow-wrap: anywhere; }
+    .electricity-usage-split { margin-block: 0 .55rem; }
+    .electricity-usage-split > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7rem); align-items: baseline; gap: .5rem; padding-block: .35rem; border-bottom: 1px solid var(--line); }
+    .electricity-usage-split dt { margin: 0; font-weight: 400; }
+    .electricity-usage-split dd { text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .electricity-usage-note { margin-block-end: .65rem; font-size: .875rem; }
     #payment-result, #payment-settlement-result { white-space: pre-line; }
     .reservation-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: .8rem 1rem; }
     .reservation-option { min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
@@ -174,6 +179,15 @@
         <p id="electricity-usage-status" role="status"></p>
       </form>
       <div class="cost-result" id="electricity-usage-result" hidden>
+        <div id="electricity-usage-change" hidden>
+          <h4>使用量の増減の内訳</h4>
+          <dl class="electricity-usage-split">
+            <div><dt>合計使用量の差</dt><dd></dd></div>
+            <div><dt>日数の差による分</dt><dd></dd></div>
+            <div><dt>1日あたりの使用量の差による分</dt><dd></dd></div>
+          </dl>
+          <p class="electricity-usage-note">日数の差は、前の明細と同じペースで使った場合を基準に換算します。小数第2位まで表示します。</p>
+        </div>
         <p id="electricity-usage-next"></p>
       </div>
       <details class="store-consult-memo" id="electricity-consult-memo" hidden>
@@ -193,9 +207,9 @@
       </dl>
       <div class="store-example">
         <h3>使用量は増えたが、1日あたりでは同じ例</h3>
-        <p>1,200 kWhを30日で使った月も、1,320 kWhを33日で使った月も、1日あたりは<strong>40 kWh</strong>です。請求額の差を見るときは、日数とあわせて単価や調整額を確かめます。</p>
+        <p>1,200 kWhを30日で使った月も、1,320 kWhを33日で使った月も、1日あたりは<strong>40 kWh</strong>です。同じペースで3日長く使うと、合計は120 kWh増えます。請求額の差を見るときは、日数とあわせて単価や調整額を確かめます。</p>
       </div>
-      <p><a href="https://www.tepco.co.jp/ep/corporate/adjust2/index-j.html">法人向け電気料金・調整額の例（東京電力エナジーパートナー）</a></p>
+      <p>東京電力エナジーパートナーの調整額の例。<a href="https://www.tepco.co.jp/ep/private/fuelcost2/index-j.html">低圧の燃料費調整</a> · <a href="https://www.tepco.co.jp/ep/corporate/adjust2/index-j.html">高圧・特別高圧の燃料費・市場価格調整</a></p>
       <p id="electricity-consult-help">試算した方は相談用メモをLINEの下書きに貼り付けられます。比べたい月や相談したい点を書き足して送信してください。</p>
       <div class="store-line-actions">
         <a class="button" id="line-electricity-consult" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E9%9B%BB%E6%B0%97%E4%BB%A3%E3%81%AE%E6%98%8E%E7%B4%B0%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%AF%94%E3%81%B9%E3%81%9F%E3%81%84%E6%9C%88%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%98%8E%E7%B4%B0%E3%81%AE%E4%BD%BF%E7%94%A8%E9%87%8F%EF%BC%88kWh%E3%83%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E7%82%B9%EF%BC%9A" aria-describedby="electricity-consult-help">LINEで電気代の見直しを相談する</a>
