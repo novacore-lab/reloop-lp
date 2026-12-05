@@ -83,6 +83,7 @@
   const entrySource = campaign.get('utm_source') ?? knownLink?.[0];
   const isSocialSource = source => source === 'x' || source === 'threads';
   const isStorePage = url => url.origin === page.origin && /^\/(?:reloop-lp|restaurant-diagnosis)\//.test(url.pathname);
+  const hasPaidClickId = params => ['gclid', 'dclid', 'gbraid', 'wbraid'].some(name => params.has(name));
   const entryReferrers = new Map([
     ['t.co', 'x'], ['x.com', 'x'], ['www.x.com', 'x'], ['twitter.com', 'x'],
     ['threads.com', 'threads'], ['www.threads.com', 'threads'], ['l.threads.com', 'threads'],
@@ -95,21 +96,20 @@
   ]);
   let referrer = '';
   let referringPlatform;
-  let fromStorePage = false;
-  let referringStorePath;
+  let referringStore;
   if (document.referrer) {
     try {
       const source = new URL(document.referrer);
-      fromStorePage = isStorePage(source);
-      if (fromStorePage) referringStorePath = source.pathname;
+      if (isStorePage(source)) referringStore = source;
       if (referrerHosts.has(source.hostname) || source.origin === page.origin) referrer = source.origin + '/';
       if (source.protocol === 'https:') referringPlatform = entryReferrers.get(source.hostname);
     } catch {
       // Referrer data can be absent or unavailable in an in-app browser.
     }
   }
+  const referringStorePath = referringStore?.pathname;
   const medium = campaign.get('utm_medium') ?? '';
-  const hasAdMarker = ['gclid', 'dclid', 'gbraid', 'wbraid'].some(name => campaign.has(name));
+  const hasAdMarker = hasPaidClickId(campaign);
   let entry;
   const knownContent = knownLink && knownLink[0] === entrySource ? knownLink[1] : undefined;
   if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(entrySource)) {
@@ -139,22 +139,39 @@
     (window.dataLayer ??= []).push(arguments);
   }
 
+  function referringNoteVisit() {
+    if (!['/restaurant-diagnosis/', '/restaurant-diagnosis/index.html', '/restaurant-diagnosis/fan-simulator.html'].includes(referringStorePath)) return;
+    const params = referringStore.searchParams;
+    const sources = params.getAll('utm_source');
+    const mediums = params.getAll('utm_medium');
+    const routes = params.getAll('from');
+    const knownRoute = routes.length === 1 ? knownSourceLinks.get(routes[0]) : undefined;
+    if (mediums.length > 1 || (mediums.length === 1 && mediums[0] !== 'referral')) return;
+    const noteSource = sources.length === 1 ? sources[0] === 'note' : sources.length === 0 && knownRoute?.[0] === 'note';
+    if (noteSource) return { source: 'note', medium: 'referral', content: knownRoute?.[0] === 'note' ? knownRoute[1] : undefined };
+  }
+
   function entryAttribution() {
+    const canInherit = referringStore && isStorePage(page) && !hasAdMarker && !medium && !entrySource && !hasPaidClickId(referringStore.searchParams);
+    const previousNote = canInherit ? referringNoteVisit() : undefined;
+    const source = entry ?? previousNote;
     try {
-      if (entry && isStorePage(page)) {
-        sessionStorage.setItem(socialVisitKey, JSON.stringify({ ...entry, expires: Date.now() + socialVisitDuration }));
-      } else if (fromStorePage && isStorePage(page) && !hasAdMarker && !medium && !entrySource) {
+      if (canInherit) {
         const saved = JSON.parse(sessionStorage.getItem(socialVisitKey));
+        const matchesPreviousNote = !previousNote || saved?.source === previousNote.source && (!previousNote.content || saved.content === previousNote.content);
         if (saved && saved.expires > Date.now() &&
             (isSocialSource(saved.source) && (saved.medium === 'organic_social' || saved.medium === 'referral') ||
-             saved.source === 'note' && saved.medium === 'referral')) return saved;
-      } else {
+             saved.source === 'note' && saved.medium === 'referral') && matchesPreviousNote) return saved;
+      }
+      if (source && isStorePage(page)) {
+        sessionStorage.setItem(socialVisitKey, JSON.stringify({ ...source, expires: Date.now() + socialVisitDuration }));
+      } else if (!canInherit) {
         sessionStorage.removeItem(socialVisitKey);
       }
     } catch {
       // Use the source available on the current page when session storage is unavailable.
     }
-    return entry;
+    return source;
   }
 
   function collectPageData() {
