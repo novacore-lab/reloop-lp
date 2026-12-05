@@ -5,10 +5,20 @@
   const number = new Intl.NumberFormat('ja-JP');
   const fields = ['sales', 'current-rate', 'new-rate', 'current-monthly', 'new-monthly', 'switching']
     .map(field => form.querySelector('#payment-' + field));
+  const transfer = form.querySelector('#payment-transfer');
+  const transferFields = [...(transfer?.querySelectorAll('fieldset') ?? [])]
+    .map(group => [...group.querySelectorAll('input')]);
+  const updateTransferRequirements = () => {
+    for (const [fee, count] of transferFields) {
+      fee.required = count.valueAsNumber > 0;
+      count.required = fee.valueAsNumber > 0;
+    }
+  };
   const yen = value => number.format(value) + '円';
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    updateTransferRequirements();
     if (!form.checkValidity()) {
       memo?.clear();
       output.textContent = '入力した金額と手数料率を確認してください。';
@@ -16,8 +26,12 @@
     }
     const [sales, currentRate, newRate, currentMonthly, newMonthly, switching] = fields.map(field => field.valueAsNumber);
     const fee = rate => Math.round(sales * Math.round(rate * 100) / 10000);
-    const current = fee(currentRate) + currentMonthly;
-    const proposed = fee(newRate) + newMonthly;
+    const [[currentTransferFee, currentTransferCount] = [0, 0], [newTransferFee, newTransferCount] = [0, 0]] =
+      transferFields.map(pair => pair.map(field => field.valueAsNumber || 0));
+    const currentTransferCost = currentTransferFee * currentTransferCount;
+    const newTransferCost = newTransferFee * newTransferCount;
+    const current = fee(currentRate) + currentMonthly + currentTransferCost;
+    const proposed = fee(newRate) + newMonthly + newTransferCost;
     const monthlyDifference = proposed - current;
     const firstYearDifference = monthlyDifference * 12 + switching;
     const effect = firstYearDifference === 0 ? '同額になる' : yen(Math.abs(firstYearDifference)) + (firstYearDifference < 0 ? '下がる' : '上がる');
@@ -26,8 +40,12 @@
     const payback = monthlyDifference < 0 && switching > 0
       ? `切替費用${yen(switching)}を回収できる目安は、同じ条件が続く場合の${number.format(Math.ceil(switching / -monthlyDifference))}か月目です。`
       : '';
+    const transferBreakdown = currentTransferCost || newTransferCost
+      ? `振込手数料の月額は、現在${yen(currentTransferCost)}、変更後${yen(newTransferCost)}です。`
+      : '';
     output.textContent = [
       `現在は月${yen(current)}、変更後は月${yen(proposed)}です。`,
+      transferBreakdown,
       monthlyEffect,
       `初年度は切替費用を含めて${effect}試算です。`,
       payback,
@@ -37,15 +55,21 @@
       `月のキャッシュレス決済額　${yen(sales)}`,
       `手数料率　${number.format(currentRate)}％ → ${number.format(newRate)}％`,
       `その他の月額費用　${yen(currentMonthly)} → ${yen(newMonthly)}`,
+      transferBreakdown && `振込手数料（1回あたり×月の回数）　${yen(currentTransferFee)}×${number.format(currentTransferCount)}回 → ${yen(newTransferFee)}×${number.format(newTransferCount)}回`,
       `切替費用　${yen(switching)}`,
       output.textContent,
-    ].join('\n'));
+    ].filter(Boolean).join('\n'));
     document.dispatchEvent(new Event('payment-cost-estimate-ready'));
   });
   form.addEventListener('input', () => {
+    updateTransferRequirements();
     output.textContent = '';
     memo?.clear();
   });
+  if (transfer) {
+    transfer.addEventListener('invalid', () => { transfer.open = true; }, true);
+    transfer.hidden = false;
+  }
   form.querySelector('button[type="submit"]').disabled = false;
 })();
 

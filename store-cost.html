@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
   <script defer src="electricity-bill.js?v=20261205-electricity-measurement"></script>
-  <script defer src="payment-cost.js?v=20261205-payment-memo"></script>
+  <script defer src="payment-cost.js?v=20261205-transfer-fees"></script>
   <script defer src="order-cost.js?v=20261205-order-fee"></script>
   <script defer src="store-analytics.js?v=20261205-electricity-measurement"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
@@ -75,6 +75,12 @@
     .store-consult-memo textarea { width: 100%; padding: .6rem; border: 1px solid var(--muted); border-radius: .4rem; font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
     .store-guide .store-consult-memo .button { min-height: 44px; margin-block: .55rem .75rem; }
     .store-consult-status:not(:empty) { margin-block: 0 1rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--mint); }
+    .payment-transfer { padding-inline: .85rem; border: 1px solid var(--line); border-radius: .5rem; background: #f5faf6; }
+    .payment-transfer summary { display: list-item; list-style: revert; min-height: 44px; padding-block: .55rem; font-weight: 700; }
+    .payment-transfer summary::-webkit-details-marker { display: revert; }
+    .payment-transfer fieldset { min-width: 0; margin: 0; padding: .65rem .75rem .75rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .payment-transfer legend { padding-inline: .25rem; font-weight: 700; }
+    .payment-transfer label + label { margin-block-start: .6rem; }
     .electricity-usage .cost-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
     .electricity-usage fieldset { min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; }
     .electricity-usage legend { padding-inline: .25rem; font-weight: 700; }
@@ -283,6 +289,22 @@
           <label>切替後のその他月額費用（円）<input id="payment-new-monthly" type="number" required min="0" max="1000000000" step="1" value="1000"></label>
           <label>端末代・解約料などの切替費用（円）<input id="payment-switching" type="number" required min="0" max="1000000000" step="1" value="6000"></label>
         </div>
+        <details class="payment-transfer" id="payment-transfer" hidden>
+          <summary>振込手数料を加える（任意）</summary>
+          <p>手数料がかかる振込だけ数えます。すでに「その他月額費用」に含めている金額は、そちらの欄から引いてください。</p>
+          <div class="cost-fields">
+            <fieldset>
+              <legend>現在</legend>
+              <label>1回あたりの振込手数料（円）<input name="currentTransferFee" type="number" min="0" max="1000000000" step="1" inputmode="numeric"></label>
+              <label>月あたりの有料振込回数（回）<input name="currentTransferCount" type="number" min="0" max="100000" step="1" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset>
+              <legend>切替後</legend>
+              <label>1回あたりの振込手数料（円）<input name="newTransferFee" type="number" min="0" max="1000000000" step="1" inputmode="numeric"></label>
+              <label>月あたりの有料振込回数（回）<input name="newTransferCount" type="number" min="0" max="100000" step="1" inputmode="numeric"></label>
+            </fieldset>
+          </div>
+        </details>
         <button class="button outline" type="submit" disabled>月額と初年度の差を計算する</button>
         <p class="cost-result" id="payment-result" role="status"></p>
         <noscript><p>試算例の条件では、現在は月16,250円、切替後は月14,750円で、月1,500円下がります。切替費用6,000円の回収目安は4か月目で、初年度の差は切替費用込みで12,000円減です。</p></noscript>
@@ -296,6 +318,7 @@
       <p class="store-consult-status" id="payment-consult-status" role="status"></p>
       <p class="cost-topic-links"><a href="#payment-settlement">入金日が変わる場合は、支払日に間に合うか試算する</a></p>
       <p>カードやQRなどで料率が違う場合、決済方法ごとの売上と手数料を確認してください。今の平均料率の目安は、明細の決済手数料合計をキャッシュレス決済額で割って100を掛けて求めます。試算では同じ売上が12か月続くと仮定し、入金の間隔や手数料の細かい端数は個別に確認します。</p>
+      <p>たとえばSTORES 決済は、手動入金が1回10万円未満の場合、振込手数料が200円（税込）です。月に2回この条件で振り込むと400円かかります。自動入金は無料で、月末締め・翌月20日入金です。20日が土日祝の場合は翌営業日です。</p>
       <p>見積もりを確認する際の公式料金表。 <a href="https://stores.fun/payments/pricing">STORES 決済</a> · <a href="https://squareup.com/jp/ja/payments/our-fees">Square</a></p>
       <p>相談文を入れた状態でLINEのトークが開きます。内容を確認して送信してください。</p>
       <div class="store-line-actions">
