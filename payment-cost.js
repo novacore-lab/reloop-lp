@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#payment-cost-form');
   const output = form.querySelector('#payment-result');
+  const memo = window.createStoreConsultMemo?.('payment');
   const number = new Intl.NumberFormat('ja-JP');
   const fields = ['sales', 'current-rate', 'new-rate', 'current-monthly', 'new-monthly', 'switching']
     .map(field => form.querySelector('#payment-' + field));
@@ -9,6 +10,7 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.checkValidity()) {
+      memo?.clear();
       output.textContent = '入力した金額と手数料率を確認してください。';
       return;
     }
@@ -30,9 +32,20 @@
       `初年度は切替費用を含めて${effect}試算です。`,
       payback,
     ].filter(Boolean).join('\n');
+    memo?.show([
+      '決済費の試算メモ',
+      `月のキャッシュレス決済額　${yen(sales)}`,
+      `手数料率　${number.format(currentRate)}％ → ${number.format(newRate)}％`,
+      `その他の月額費用　${yen(currentMonthly)} → ${yen(newMonthly)}`,
+      `切替費用　${yen(switching)}`,
+      output.textContent,
+    ].join('\n'));
     document.dispatchEvent(new Event('payment-cost-estimate-ready'));
   });
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', () => {
+    output.textContent = '';
+    memo?.clear();
+  });
   form.querySelector('button[type="submit"]').disabled = false;
 })();
 
@@ -40,6 +53,7 @@
   const form = document.querySelector('#payment-settlement-form');
   if (!form) return;
   const output = form.querySelector('#payment-settlement-result');
+  const memo = window.createStoreConsultMemo?.('settlement');
   const fields = form.elements;
   const number = new Intl.NumberFormat('ja-JP');
   const calendar = new Intl.DateTimeFormat('ja-JP', {
@@ -50,6 +64,7 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.checkValidity()) {
+      memo?.clear();
       output.textContent = '支払日・振込予定日と金額を確認してください。';
       return;
     }
@@ -71,8 +86,12 @@
       result = `支払いが先なら、${shortage(before)}。\n振込が先なら、${shortage(after)}。\n振込の反映時刻と支払期限を確認してください。`;
     }
     output.textContent = `${dates}\n${result}`;
+    memo?.show('入金日と支払日の試算メモ\n' + output.textContent);
     document.dispatchEvent(new Event('payment-settlement-ready'));
   });
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', () => {
+    output.textContent = '';
+    memo?.clear();
+  });
   form.querySelector('button[type="submit"]').disabled = false;
 })();

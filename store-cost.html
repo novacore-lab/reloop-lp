@@ -17,8 +17,9 @@
   <meta property="og:image:alt" content="スマホを見る店主のイメージ。お店の費用と作業時間を比べる、飲食店向けの無料試算。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
-  <script defer src="payment-cost.js?v=20261205-switching-payback"></script>
-  <script defer src="order-cost.js?v=20261205-order-volume"></script>
+  <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
+  <script defer src="payment-cost.js?v=20261205-payment-memo"></script>
+  <script defer src="order-cost.js?v=20261205-payment-memo"></script>
   <script defer src="store-analytics.js?v=20261205-line-qr"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -65,12 +66,12 @@
     .order-break-even h4 { margin: 0; font-size: 1rem; }
     .store-guide .order-break-even .order-summary { margin: .3rem 0 0; padding: 0; background: none; }
     .order-break-even p { margin-block-start: .5rem; font-size: .875rem; }
-    .order-consult-memo { margin-block: .8rem 1rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #f5faf6; }
-    .order-consult-memo summary { min-height: 44px; padding-block: .55rem; font-weight: 700; cursor: pointer; }
-    .order-consult-memo label { display: grid; gap: .3rem; margin-block-start: .6rem; font-weight: 700; }
-    .order-consult-memo textarea { width: 100%; padding: .6rem; border: 1px solid var(--muted); border-radius: .4rem; font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
-    .store-guide .order-consult-memo .button { min-height: 44px; margin-block: .55rem .75rem; }
-    #order-consult-status:not(:empty) { margin-block: 0 1rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--mint); }
+    .store-consult-memo { margin-block: .8rem 1rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #f5faf6; }
+    .store-consult-memo summary { min-height: 44px; padding-block: .55rem; font-weight: 700; cursor: pointer; }
+    .store-consult-memo label { display: grid; gap: .3rem; margin-block-start: .6rem; font-weight: 700; }
+    .store-consult-memo textarea { width: 100%; padding: .6rem; border: 1px solid var(--muted); border-radius: .4rem; font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
+    .store-guide .store-consult-memo .button { min-height: 44px; margin-block: .55rem .75rem; }
+    .store-consult-status:not(:empty) { margin-block: 0 1rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--mint); }
     #payment-result, #payment-settlement-result { white-space: pre-line; }
     .reservation-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: .8rem 1rem; }
     .reservation-option { min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
@@ -227,6 +228,13 @@
         <p class="cost-result" id="payment-result" role="status"></p>
         <noscript><p>試算例の条件では、現在は月16,250円、切替後は月14,750円で、月1,500円下がります。切替費用6,000円の回収目安は4か月目で、初年度の差は切替費用込みで12,000円減です。</p></noscript>
       </form>
+      <details class="store-consult-memo" id="payment-consult-memo" hidden>
+        <summary>決済費の試算メモを相談に使う</summary>
+        <p>必要な部分をコピーしてLINEの相談文に貼り付け、内容を確認して送信してください。</p>
+        <label>決済費の試算メモ <textarea id="payment-consult-text" rows="6" readonly></textarea></label>
+        <button class="button outline" type="button" id="payment-consult-copy">試算メモをコピー</button>
+      </details>
+      <p class="store-consult-status" id="payment-consult-status" role="status"></p>
       <p class="cost-topic-links"><a href="#payment-settlement">入金日が変わる場合は、支払日に間に合うか試算する</a></p>
       <p>カードやQRなどで料率が違う場合、決済方法ごとの売上と手数料を確認してください。今の平均料率の目安は、明細の決済手数料合計をキャッシュレス決済額で割って100を掛けて求めます。試算では同じ売上が12か月続くと仮定し、入金の間隔や手数料の細かい端数は個別に確認します。</p>
       <p>見積もりを確認する際の公式料金表。 <a href="https://stores.fun/payments/pricing">STORES 決済</a> · <a href="https://squareup.com/jp/ja/payments/our-fees">Square</a></p>
@@ -251,6 +259,13 @@
         <p class="cost-result" id="payment-settlement-result" role="status"></p>
         <noscript><p>振込が支払いより後なら、支払額から入金前に使える額を引いた金額が、不足する額の目安です。</p></noscript>
       </form>
+      <details class="store-consult-memo" id="settlement-consult-memo" hidden>
+        <summary>入金日と支払日の試算メモを相談に使う</summary>
+        <p>必要な部分をコピーしてLINEの相談文に貼り付け、内容を確認して送信してください。</p>
+        <label>入金日と支払日の試算メモ <textarea id="settlement-consult-text" rows="6" readonly></textarea></label>
+        <button class="button outline" type="button" id="settlement-consult-copy">試算メモをコピー</button>
+      </details>
+      <p class="store-consult-status" id="settlement-consult-status" role="status"></p>
       <p>振込と支払いが同じ日なら、振込の反映時刻と支払期限の時刻まで確認します。休日を挟む週は、各社のカレンダーや振込一覧に出ている日付を使ってください。 <a href="https://squareup.com/help/jp/ja/article/3807-deposit-options-with-square">Squareの振込日</a> · <a href="https://faq.airpayment.jp/hc/ja/articles/219379377">Airペイの振込日</a></p>
       <p>LINEで相談する場合は、表示された文を確認して送信してください。試算に入力した金額は自動で入りません。</p>
       <div class="store-line-actions">
@@ -295,13 +310,13 @@
         </div>
         <noscript><p>初期値の例では、月の支払額が10,000円増え、月の受付時間は7時間30分減ります（10時間30分から3時間）。1時間2,000円で換算すると、作業時間を含めた費用は月5,000円減り、受付時間の短縮が支払増に見合う目安は月60件です。</p></noscript>
       </form>
-      <details class="order-consult-memo" id="order-consult-memo" hidden>
+      <details class="store-consult-memo" id="order-consult-memo" hidden>
         <summary>試算メモを相談に使う</summary>
         <p>数字を共有したい場合は、メモをコピーしてLINEの相談文に貼り付け、内容を確認して送信してください。</p>
         <label>注文受付の試算メモ <textarea id="order-consult-text" rows="6" readonly></textarea></label>
         <button class="button outline" type="button" id="order-consult-copy">試算メモをコピー</button>
       </details>
-      <p id="order-consult-status" role="status"></p>
+      <p class="store-consult-status" id="order-consult-status" role="status"></p>
       <p>支払額には月額料・手数料を含め、初年度は導入費も加えます。作業時間込みの費用差には、受付時間を入力した1時間あたりの費用で換算した額を加えます。初年度は同じ条件が12か月続く場合の試算です。</p>
       <p>忙しい時間帯に試すなら、売り切れの表示、受け取れる時刻、厨房へ注文が届くかを優先して確認します。集客も担う予約・配達サービスを使っている場合は、そこから入る新規注文の価値も合わせて考えてください。</p>
       <p>スマホのLINEを開くと「注文受付」の相談文が入ります。今の受付方法と、分かる範囲で月の注文件数を書き足してください。</p>

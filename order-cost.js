@@ -11,10 +11,7 @@
   const breakEven = form.querySelector('#order-break-even');
   const breakEvenMonthly = form.querySelector('#order-break-even-monthly');
   const breakEvenAnnual = form.querySelector('#order-break-even-annual');
-  const memo = document.querySelector('#order-consult-memo');
-  const memoText = document.querySelector('#order-consult-text');
-  const memoCopy = document.querySelector('#order-consult-copy');
-  const memoStatus = document.querySelector('#order-consult-status');
+  const memo = window.createStoreConsultMemo?.('order');
   const submit = form.querySelector('button[type="submit"]');
   const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
     .map(field => form.querySelector('#order-' + field));
@@ -44,7 +41,7 @@
     event.preventDefault();
     if (!form.checkValidity()) {
       summary.hidden = true;
-      memo.hidden = true;
+      memo?.clear();
       validationMessage.textContent = '入力した件数、時間と費用を確認してください。';
       return;
     }
@@ -72,43 +69,19 @@
       }
     }
     summary.hidden = false;
-    memoText.value = [
+    memo?.show([
       '注文受付の試算メモ',
       `月の注文件数　${number.format(count)}件`,
       `月の受付時間　${workTime.textContent}（${workTimeDifference.textContent}）`,
       `月の支払額の差　${monthlyPayment.textContent}`,
       `初年度の支払額の差　${annualPayment.textContent}`,
-    ].join('\n');
-    memoStatus.textContent = '';
-    memo.hidden = false;
+    ].join('\n'));
     document.dispatchEvent(new Event('store-order-estimate-ready'));
   });
   form.addEventListener('input', () => {
     summary.hidden = true;
     validationMessage.textContent = '';
-    memo.hidden = true;
-    memoText.value = '';
-    memoStatus.textContent = '';
-  });
-  memoCopy.addEventListener('click', async () => {
-    const text = memoText.value;
-    if (!text || memo.hidden) return;
-    memoCopy.disabled = true;
-    memoStatus.textContent = '試算メモをコピーしています。';
-    try {
-      await navigator.clipboard.writeText(text);
-      memoStatus.textContent = !memo.hidden && text === memoText.value
-        ? 'コピーしました。必要な部分をLINEの相談文に貼り付けてください。'
-        : '変更前の試算メモがコピーされました。最新の条件で試算し、メモをコピーし直してください。';
-    } catch {
-      if (!memo.hidden && text === memoText.value) {
-        memoText.focus();
-        memoText.select();
-        memoStatus.textContent = 'メモを選択しました。端末の操作でコピーしてください。';
-      }
-    } finally {
-      memoCopy.disabled = false;
-    }
+    memo?.clear();
   });
   submit.disabled = false;
 
