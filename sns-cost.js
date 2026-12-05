@@ -18,6 +18,7 @@
   const calculatorTrial = form.querySelector('#calculator-trial');
   const calculatorTrialPlan = form.querySelector('#calculator-trial-plan');
   const calculatorBilling = form.querySelector('#calculator-billing');
+  const billingDifference = form.querySelector('#calculator-billing-difference');
   const billingTickets = form.querySelector('#calculator-billing-tickets');
   const calculatorMemo = form.querySelector('#calculator-memo');
   const memoText = form.querySelector('#calculator-memo-text');
@@ -94,6 +95,11 @@
     form.querySelector('#calculator-billing-prepaid').textContent = `${format.format(upfront)}円`;
     form.querySelector('#calculator-billing-monthly').textContent = `${format.format(twelvePayments)}円`;
     form.querySelector('#calculator-billing-year').textContent = `${format.format(annualTotal)}円`;
+    if (billingDifference) {
+      const upfrontDifference = format.format(upfront - monthlyBase);
+      const annualDifference = format.format(twelvePayments - annualTotal);
+      billingDifference.textContent = `年払いは月払いより初回の基本料が${upfrontDifference}円多く、同じ条件で12か月利用した場合の支払総額は${annualDifference}円少なくなる試算です。`;
+    }
     billingTickets.hidden = tickets === 0;
     billingTickets.textContent = tickets > 0
       ? `追加チケット代は月払い・年払いとも基本料と別です。1年の合計には年間${format.format(extra)}円の追加チケット代を含めています。`

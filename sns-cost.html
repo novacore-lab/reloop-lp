@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
-  <script defer src="sns-cost.js?v=20261205-free-trial-only"></script>
+  <script defer src="sns-cost.js?v=20261205-billing-difference"></script>
   <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -92,6 +92,7 @@
     #calculator-billing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin-block: 8px; }
     #calculator-billing dd { margin: 0; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     #calculator-billing h4 { margin: 0 0 4px; font-size: .95rem; }
+    #calculator-billing-difference:empty { display: none; }
     .calculator-memo { margin: 12px 0 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #f6faf7; }
     .calculator-memo summary { min-height: 44px; padding-block: 8px; }
     .calculator-memo textarea { display: block; width: 100%; min-width: 0; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; resize: vertical; }
@@ -257,6 +258,7 @@
               <dt>月払い（1か月分）</dt><dd id="calculator-billing-first-month"></dd>
               <dt>年払い（一括）</dt><dd id="calculator-billing-prepaid"></dd>
             </dl>
+            <p id="calculator-billing-difference"></p>
             <p class="small">追加チケット代は別料金です。年払いを途中で解約しても、残りの期間分は原則返金されません。 <a href="https://katteni-app.com/faq">公式の料金・解約条件</a></p>
             <details class="trial-steps">
               <summary id="calculator-billing-year-title">1年間の支払額を比べる</summary>
