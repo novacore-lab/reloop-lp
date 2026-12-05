@@ -45,7 +45,7 @@
     .holiday-guide :is(input, select, textarea):focus-visible { outline: 2px solid var(--holiday-accent); outline-offset: 2px; }
     .holiday-optional, .holiday-reopen-hours, .holiday-guide [data-katteni-browser-entry] { padding: 0 10px; background: #f4f7f2; border: 1px solid #d8e6dc; border-radius: 9px; }
     .holiday-reopen-hours { margin-top: 8px; }
-    .holiday-reopen-hours .holiday-pair { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); padding-block: 0 10px; }
+    .holiday-reopen-hours .holiday-pair { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); padding-block: 4px 10px; }
     .holiday-guide summary { display: grid; grid-template-columns: minmax(0, 1fr) 9px; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 700; color: #254e3c; }
     .holiday-guide summary::-webkit-details-marker { display: none; }
     .holiday-guide summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
@@ -75,6 +75,7 @@
     #store-analytics { font-size: .875rem; }
     #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
     @supports (field-sizing: content) { .holiday-draft textarea { field-sizing: content; } }
+    @media (max-width: 374px) { .holiday-group .holiday-pair { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 759px) { .holiday-preview-panel:has(.holiday-draft[hidden]) { display: none; } }
     @media (min-width: 760px) {
       .holiday-maker-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(22px, 4vw, 52px); }
