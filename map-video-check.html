@@ -11,7 +11,7 @@
   <meta property="og:description" content="飲食店向け。動画ファイルを選ぶと、30秒・75MB・720pの3項目を端末内で確認できます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/map-video-check.html">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
-  <script src="map-video-check.js?v=20261205-limits" defer></script>
+  <script src="map-video-check.js?v=20261205-next-step" defer></script>
   <script src="store-analytics.js?v=20261205-consent-handoff" defer></script>
   <script src="katteni-browser-entry.js?v=20261205-manual-trial-link" defer></script>
   <style>
@@ -40,7 +40,12 @@
     #video-check-status { font-weight: 700; }
     #video-check-status:empty { margin: 0; }
     .video-check-card a { display: inline-flex; align-items: center; min-height: 44px; }
+    #video-result-steps { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .5rem; }
+    #video-result-steps a:first-child { font-weight: 700; }
+    .video-guide h2[id] { scroll-margin-block-start: 1rem; }
     .video-guide .katteni-offer-actions .button { min-height: 48px; text-align: center; }
+    .video-example { margin-block: .75rem; }
+    .video-example summary { min-block-size: 44px; padding-block: .55rem; cursor: pointer; }
     #store-analytics { font-size: .875rem; }
     #store-analytics button, [data-katteni-browser-entry] button { padding: .35rem .6rem; margin: .35rem .4rem 0 0; }
     @media (max-width: 38rem) {
@@ -60,24 +65,50 @@
   </header>
   <main class="video-wrap video-guide">
     <section class="video-check-card" aria-labelledby="video-check">
-      <h2 id="video-check">投稿前のファイルチェック</h2>
+      <h2 id="video-check" tabindex="-1">投稿前のファイルチェック</h2>
       <p id="video-help">目安は30秒以内、75 MB以下、720p以上です。解像度は横長なら高さ、縦長なら幅が720ピクセル以上かを確認します。動画は端末内で読み取ります。</p>
       <label for="video-file">お店の動画を選ぶ</label>
       <input id="video-file" type="file" accept="video/*" aria-describedby="video-help" disabled>
       <p id="video-check-status" role="status"></p>
       <ul id="video-check-results" role="list" hidden></ul>
-      <p id="video-result-steps" hidden><a href="#video-publish">Googleマップへの掲載手順を見る</a></p>
-      <noscript><p>動画の詳細画面で、長さ、ファイルサイズ、解像度の3つを確認してください。</p></noscript>
+      <div id="video-result-steps" hidden>
+        <a href="#video-publish">Googleマップへの掲載手順を見る</a>
+        <a href="#video-trial">同じ素材でSNS向けの1本を試す（PR）</a>
+      </div>
+      <noscript><p>動画の詳細画面で、長さ、ファイルサイズ、解像度の3つを確認してください。<a href="#video-adjust">動画の直し方・確認方法を見る</a></p></noscript>
       <p><a href="https://support.google.com/business/answer/6103862?hl=ja">Google公式の動画要件と追加方法</a></p>
+    </section>
+    <section aria-labelledby="video-adjust">
+      <h2 id="video-adjust" tabindex="-1">掲載前に動画を直す・確認する</h2>
+      <ul>
+        <li><strong>30秒を超えている場合。</strong> スマホの写真アプリなどで必要な場面だけを30秒以内に切り出し、コピーとして保存します。</li>
+        <li><strong>75 MBを超えている場合。</strong> 動画を短くするか、編集アプリの書き出し設定で画質を1段階下げます。保存後に容量と短辺の両方を確認します。</li>
+        <li><strong>短辺が720ピクセル未満の場合。</strong> 撮影時の元ファイルを選ぶか、720p以上の設定で撮り直します。</li>
+        <li><strong>長さや解像度を取得できない場合。</strong> 写真アプリやファイルの詳細画面で、再生時間と縦横のピクセル数を確認します。</li>
+      </ul>
+      <p><a href="#video-check">ファイルチェックに戻る</a></p>
+    </section>
+    <section aria-labelledby="video-publish">
+      <h2 id="video-publish" tabindex="-1">Googleマップへの掲載手順</h2>
+      <ol>
+        <li><strong>場所を伝えるなら、外観や入口。</strong> オーナー確認を済ませた店舗をGoogle検索かGoogleマップで開き、写真の追加画面から動画を選びます。</li>
+        <li><strong>期間のある案内は、最新情報に。</strong> 季節のメニューや営業日の案内は、ビジネスプロフィールの投稿画面で説明と動画を追加します。予約を案内する場合はボタンの先で実際の日程や店舗名を確かめます。</li>
+        <li><strong>投稿後は公開状況を確認する。</strong> 公開されたら、お客さまの画面で動画と営業時間・店名・予約先を確認します。</li>
+      </ol>
+      <p><a href="https://support.google.com/business/answer/7342169?hl=ja">Google公式の「最新情報」の投稿手順</a> · <a href="holiday-hours.html#holiday-maker-title">年末年始の営業案内文を作る</a></p>
     </section>
     <aside class="katteni-offer" aria-labelledby="video-trial">
       <p class="katteni-offer-label">【PR】カッテニ</p>
-      <h2 id="video-trial">撮った素材でSNS向けの縦型動画も試す</h2>
-      <p>カッテニの無料体験では、撮った素材で縦型動画を3本まで試作できます。台本の作成時に1本分を使います。まずは外観や料理の短い動画で、仕上がりと編集時間を確かめられます。</p>
+      <h2 id="video-trial" tabindex="-1">撮った素材でSNS向けの縦型動画も試す</h2>
+      <p>カッテニの無料体験では、動画と画像を合計3本まで試作できます。動画は台本の作成時に1本分を使います。</p>
+      <details class="video-example">
+        <summary>外観と看板メニューで最初の1本を作る</summary>
+        <p>店の外観、入口の目印、看板メニューの順で短い素材を用意します。台本には店名と、現在案内できるメニュー・営業時間を入れます。完成したら文字が読みやすいか、料金や営業時間が合っているかを確認します。</p>
+      </details>
       <p class="katteni-offer-terms">下の紹介リンクから初めてブラウザで登録すると14日間無料です。カード登録が必要で、期間内に解約しない場合は選んだプランの料金がかかります。登録前に「14日間無料」の表示と体験後の料金を確認してください。</p>
       <div class="katteni-offer-actions">
         <a class="button" id="map-video-trial-start" data-katteni-trial href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
-        <a href="https://katteni-app.com/faq">カッテニ公式の動画本数と利用条件</a>
+        <a href="https://katteni-app.com/faq">カッテニ公式の制作本数と利用条件</a>
       </div>
       <details data-katteni-browser-entry>
         <summary>SNSアプリ内で登録画面が開かないとき</summary>
@@ -87,15 +118,6 @@
         <p role="status"></p>
       </details>
     </aside>
-    <section aria-labelledby="video-publish">
-      <h2 id="video-publish">Googleマップへの掲載手順</h2>
-      <ol>
-        <li><strong>場所を伝えるなら、外観や入口。</strong> Google検索かGoogleマップで管理している店舗を開き、写真の追加画面から動画を選びます。オーナー確認を済ませた店舗で公開を確認してください。</li>
-        <li><strong>期間のある案内は、最新情報に。</strong> 季節のメニューや営業日の案内は、ビジネスプロフィールの投稿画面で説明と動画を追加します。予約を案内する場合はボタンの先で実際の日程や店舗名を確かめます。</li>
-        <li><strong>投稿後はお客さまの画面で見る。</strong> 表示される動画と一緒に、営業時間・店名・予約先を確認します。</li>
-      </ol>
-      <p><a href="https://support.google.com/business/answer/7342169?hl=ja">Google公式の「最新情報」の投稿手順</a> · <a href="holiday-hours.html#holiday-maker-title">年末年始の営業案内文を作る</a></p>
-    </section>
     <section id="store-analytics" data-track-trial-copy hidden aria-label="アクセス計測の設定">
       <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリック・コピーを集計します。動画ファイルは端末内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>

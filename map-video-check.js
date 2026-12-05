@@ -3,6 +3,7 @@
   const status = document.getElementById('video-check-status');
   const results = document.getElementById('video-check-results');
   const steps = document.getElementById('video-result-steps');
+  const nextStep = steps.querySelector('a');
   const durationLimit = 30;
   const sizeLimit = 75;
   const numberFormat = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 2 });
@@ -26,6 +27,12 @@
       return item;
     }));
     results.hidden = false;
+  }
+
+  function showNextStep(needsReview) {
+    nextStep.href = needsReview ? '#video-adjust' : '#video-publish';
+    nextStep.textContent = needsReview ? '動画の直し方・確認方法を見る' : 'Googleマップへの掲載手順を見る';
+    steps.hidden = false;
   }
 
   input.addEventListener('change', () => {
@@ -58,6 +65,7 @@
       release();
       status.textContent = 'この端末で動画の長さと解像度を取得できませんでした。ファイルの詳細を確認してください。';
       showChecks([size]);
+      showNextStep(true);
     };
     video.preload = 'metadata';
     video.onloadedmetadata = () => {
@@ -76,7 +84,7 @@
       ];
       const adjustmentCount = checks.filter(([, , meetsLimit]) => !meetsLimit).length;
       showChecks(checks);
-      steps.hidden = adjustmentCount > 0;
+      showNextStep(adjustmentCount > 0);
       status.textContent = adjustmentCount > 0
         ? `3項目のうち、${adjustmentCount}項目を見直してください。`
         : '3項目が目安を満たしました。';
