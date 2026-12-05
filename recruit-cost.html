@@ -20,7 +20,7 @@
   <meta name="twitter:image:alt" content="求人費の試算例。掲載費19,800円、面接3人、店内作業90分を1時間2,000円で換算。面接1人あたり掲載費のみで6,600円、店内作業込みで7,600円。">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="recruit-cost.js?v=20261205-recruit-staff-time"></script>
-  <script defer src="store-analytics.js?v=20261204-recruit-metrics"></script>
+  <script defer src="store-analytics.js?v=20261205-line-qr"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
     .recruit-header { background: var(--mint); padding-block: clamp(28px, 5vw, 52px); }
@@ -108,10 +108,10 @@
       <h2 id="recruit-contact-title">求人費の見直しをLINEで相談</h2>
       <p>「求人費の比較ページを見ました」という相談文が入ります。分かる範囲で店舗数と募集したい職種を書き足し、確認してから送信してください。</p>
       <a class="button" id="recruit-line-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%82%E4%BA%BA%E8%B2%BB%E3%81%AE%E6%AF%94%E8%BC%83%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E5%8B%9F%E9%9B%86%E3%81%97%E3%81%9F%E3%81%84%E8%81%B7%E7%A8%AE%E3%81%A8%E6%8E%B2%E8%BC%89%E8%B2%BB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで求人費を相談する</a>
-      <p><a class="consultation-qr" id="recruit-line-qr" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer">PCで公式LINEのQRコードを表示（別タブ）</a></p>
+      <p><a class="consultation-qr" id="recruit-line-qr" data-store-line-qr="recruit-cost" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer">PCで公式LINEのQRコードを表示（別タブ）</a></p>
     </aside>
     <section id="store-analytics" data-track-recruit-estimate hidden aria-label="アクセス計測の設定">
-      <p>計測を許可すると、閲覧、試算ができた回数、LINE相談リンクを押した回数をGoogle アナリティクスで集計します。試算の入力値はブラウザ内で処理します。</p>
+      <p>計測を許可すると、閲覧、試算ができた回数、LINE相談リンクと公式LINEのQRコードを開いた回数をGoogle アナリティクスで集計します。試算の入力値はブラウザ内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>
       <button type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>

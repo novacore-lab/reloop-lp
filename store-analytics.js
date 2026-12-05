@@ -25,6 +25,7 @@
     ])],
   ]);
   const costLineUrl = 'https://line.me/R/oaMessage/%40701coecn/';
+  const costLineQrUrl = 'https://line.me/R/ti/p/%40701coecn';
   const lineEvents = new Map([
     ['sns-trial-line-consultation', 'katteni_consult_line_open'],
     ['sns-calculator-line-consultation', 'katteni_calculator_line_open'],
@@ -280,6 +281,11 @@
     if (!eventName) continue;
     link.addEventListener('click', () => {
       if (allowed) recordAction(eventName);
+    });
+  }
+  for (const link of document.querySelectorAll(`a[data-store-line-qr][href="${costLineQrUrl}"]`)) {
+    link.addEventListener('click', () => {
+      if (allowed) recordAction('store_line_qr_open', { link_id: link.dataset.storeLineQr });
     });
   }
   for (const [attribute, eventName] of [

@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="sns-cost.js?v=20261205-billing-comparison"></script>
-  <script defer src="store-analytics.js?v=20261205-note-consent-handoff"></script>
+  <script defer src="store-analytics.js?v=20261205-line-qr"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
     .cost-wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -131,7 +131,7 @@
       </div>
       <div class="trial-line-paths">
         <a class="trial-entry-details" id="sns-trial-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E3%82%92%E5%A7%8B%E3%82%81%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%81%E3%81%8A%E5%BA%97%E3%81%AB%E5%90%88%E3%81%86%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84SNS%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E3%81%B2%E3%81%A8%E6%9C%88%E3%81%AE%E6%8A%95%E7%A8%BF%E5%9B%9E%E6%95%B0%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A">スマホのLINEで体験前に相談する</a>
-        <a class="trial-entry-details" id="sns-trial-line-qr" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+        <a class="trial-entry-details" id="sns-trial-line-qr" data-store-line-qr="trial-before" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
       </div>
       <details class="trial-steps">
         <summary>動画づくりやSNS連携を準備する</summary>
@@ -167,7 +167,7 @@
         </div>
         <div class="trial-line-paths">
           <a class="trial-entry-details" id="sns-trial-payment-line" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%82%92%E4%BD%93%E9%A8%93%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E5%88%9D%E5%9B%9E%E3%81%AE%E6%94%AF%E6%89%95%E3%81%84%E5%89%8D%E3%81%AB%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A8%E6%96%99%E9%87%91%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%93%E9%A8%93%E7%B5%82%E4%BA%86%E6%97%A5%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0A%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A">スマホのLINEで初回の支払いを相談する</a>
-          <a class="trial-entry-details" id="sns-trial-payment-qr" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+          <a class="trial-entry-details" id="sns-trial-payment-qr" data-store-line-qr="first-payment" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
         </div>
         <p class="trial-disclosure">QRコードから開いたときは「カッテニの初回の支払いについて」とお伝えください。カード情報は記入せず、相談文を確認してから送信してください。</p>
       </div>
@@ -178,7 +178,7 @@
       <p>外注費や店内の作業をどこから見直すか、UP TENPOの公式LINEで相談できます。スマートフォンでトークを開き、相談文を確認して送信してください。</p>
       <div class="katteni-offer-actions">
         <a class="button outline" id="sns-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E5%BA%97%E8%88%97%E3%81%AESNS%E9%81%8B%E7%94%A8%E8%B2%BB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">公式LINEでSNS運用費を相談する</a>
-        <a class="consultation-qr" id="sns-line-qr" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer">PCで公式LINEのQRコードを表示（別タブ）</a>
+        <a class="consultation-qr" id="sns-line-qr" data-store-line-qr="sns-support" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer">PCで公式LINEのQRコードを表示（別タブ）</a>
       </div>
     </section>
     <section aria-labelledby="compare">
@@ -258,7 +258,7 @@
             <a href="#trial-start">登録・解約の手順</a>
           </div>
           <p class="small">試算でプランを選んでいる場合は、プラン名がLINEの下書きに入ります。</p>
-          <a class="consultation-qr" id="sns-calculator-line-qr" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer" aria-describedby="sns-calculator-qr-help">PCで公式LINEのQRコードを表示（別タブ）</a>
+          <a class="consultation-qr" id="sns-calculator-line-qr" data-store-line-qr="sns-calculator" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer" aria-describedby="sns-calculator-qr-help">PCで公式LINEのQRコードを表示（別タブ）</a>
           <p class="small" id="sns-calculator-qr-help">スマホで読み取り、「SNS運用費の試算を見た」とお伝えください。試算したプランがあれば、上の結果を見ながらプラン名を添えられます。</p>
         </aside>
         <p>初期値はカッテニ週1プランです。<a href="#plans">プランごとの料金</a>から選ぶと、動画・画像の件数に作り直しの回数を加え、制作枠を超えた分の追加チケット代を月額に足します。作業時間の換算には、完成させる件数と1件あたりの時間、入力した時給を使います。料金欄を手入力すると、その額で比較できます。費用は税込か税抜にそろえてください。試算では広告費や一時的な解約費を除きます。</p>
@@ -408,7 +408,7 @@
     </aside>
     <p><a href="recruit-cost.html">飲食店の求人費の比べ方を見る</a></p>
     <section id="store-analytics" data-track-trial-copy data-track-post-draft data-track-booking data-track-sns-estimate hidden aria-label="アクセス計測の設定">
-      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリック・コピーを集計します。LINE相談・面談予約のリンクを開いた回数と、制作メモを作った操作も集計します。フォームの入力値はブラウザ内で処理します。</p>
+      <p>アクセス計測を許可すると、Google アナリティクスで閲覧ページと無料体験リンクのクリック・コピーを集計します。LINE相談・公式LINEのQRコード・面談予約のリンクを開いた回数と、制作メモを作った操作も集計します。フォームの入力値はブラウザ内で処理します。</p>
       <button type="button" data-analytics-choice="yes">計測を許可</button>
       <button type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>
