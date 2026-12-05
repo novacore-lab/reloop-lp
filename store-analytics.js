@@ -74,17 +74,32 @@
     [repeatValueCampaign, { path: repeatValuePage, source: 'threads', content: 'retention_customer_value' }],
   ]);
   const selectedRoutes = campaign.getAll('from');
-  const candidateCampaign = campaign.get('utm_campaign');
-  const plannedPost = plannedCampaigns.get(candidateCampaign);
-  const trackedPost = plannedPost && selectedRoutes.length === 0 && page.pathname === plannedPost.path &&
-    ['utm_source', 'utm_medium', 'utm_campaign'].every(key => campaign.getAll(key).length === 1) &&
-    campaign.get('utm_source') === plannedPost.source && campaign.get('utm_medium') === 'organic_social';
-  const knownLink = trackedPost ? [plannedPost.source, plannedPost.content]
-    : selectedRoutes.length === 1 ? knownSourceLinks.get(selectedRoutes[0]) : undefined;
-  const entrySource = campaign.get('utm_source') ?? knownLink?.[0];
+  const campaignFields = ['utm_source', 'utm_medium', 'utm_campaign'];
   const isSocialSource = source => source === 'x' || source === 'threads';
   const isStorePage = url => url.origin === page.origin && /^\/(?:reloop-lp|restaurant-diagnosis)\//.test(url.pathname);
   const hasPaidClickId = params => ['gclid', 'dclid', 'gbraid', 'wbraid'].some(name => params.has(name));
+  const hasEntryMarker = params => campaignFields.some(key => params.has(key)) ||
+    params.getAll('from').length > 1 || knownSourceLinks.has(params.get('from'));
+
+  function visitFromUrl(params, pathname) {
+    if (hasPaidClickId(params) || [...campaignFields, 'from'].some(key => params.getAll(key).length > 1)) return;
+    const route = params.get('from');
+    const explicitSource = params.get('utm_source');
+    const medium = params.get('utm_medium') ?? '';
+    const campaignName = params.get('utm_campaign');
+    const planned = plannedCampaigns.get(campaignName);
+    if (planned?.path === pathname && route === null && explicitSource === planned.source && medium === 'organic_social') {
+      return { source: planned.source, medium, content: planned.content, campaign: campaignName };
+    }
+    const knownLink = knownSourceLinks.get(route);
+    const source = explicitSource ?? knownLink?.[0];
+    const content = knownLink?.[0] === source ? knownLink?.[1] : undefined;
+    if (isSocialSource(source) && (!medium || medium === 'social' || medium === 'organic_social')) {
+      return { source, medium: 'organic_social', content };
+    }
+    if (source === 'note' && (!medium || medium === 'referral')) return { source, medium: 'referral', content };
+  }
+
   const entryReferrers = new Map([
     ['t.co', 'x'], ['x.com', 'x'], ['www.x.com', 'x'], ['twitter.com', 'x'],
     ['threads.com', 'threads'], ['www.threads.com', 'threads'], ['l.threads.com', 'threads'],
@@ -109,18 +124,9 @@
     }
   }
   const referringStorePath = referringStore?.pathname;
-  const medium = campaign.get('utm_medium') ?? '';
-  const hasAdMarker = hasPaidClickId(campaign);
-  let entry;
-  const knownContent = knownLink && knownLink[0] === entrySource ? knownLink[1] : undefined;
-  if (!hasAdMarker && (!medium || medium === 'social' || medium === 'organic_social') && isSocialSource(entrySource)) {
-    entry = { source: entrySource, medium: 'organic_social', content: knownContent };
-    if (trackedPost) entry.campaign = candidateCampaign;
-  } else if (!hasAdMarker && (!medium || medium === 'referral') && entrySource === 'note') {
-    entry = { source: entrySource, medium: 'referral', content: knownContent };
-  } else if (!hasAdMarker && !medium && !entrySource && referringPlatform) {
-    entry = { source: referringPlatform, medium: 'referral' };
-  }
+  const explicitEntry = hasEntryMarker(campaign) || hasPaidClickId(campaign);
+  const entry = visitFromUrl(campaign, page.pathname) ??
+    (!explicitEntry && referringPlatform ? { source: referringPlatform, medium: 'referral' } : undefined);
   let pageData;
   const denied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
   let allowed = false;
@@ -135,29 +141,19 @@
     (window.dataLayer ??= []).push(arguments);
   }
 
-  function referringNoteVisit() {
-    if (!['/restaurant-diagnosis/', '/restaurant-diagnosis/index.html', '/restaurant-diagnosis/fan-simulator.html'].includes(referringStorePath)) return;
-    const params = referringStore.searchParams;
-    const sources = params.getAll('utm_source');
-    const mediums = params.getAll('utm_medium');
-    const routes = params.getAll('from');
-    const knownRoute = routes.length === 1 ? knownSourceLinks.get(routes[0]) : undefined;
-    if (mediums.length > 1 || (mediums.length === 1 && mediums[0] !== 'referral')) return;
-    const noteSource = sources.length === 1 ? sources[0] === 'note' : sources.length === 0 && knownRoute?.[0] === 'note';
-    if (noteSource) return { source: 'note', medium: 'referral', content: knownRoute?.[0] === 'note' ? knownRoute[1] : undefined };
-  }
-
   function entryAttribution() {
-    const canInherit = referringStore && isStorePage(page) && !hasAdMarker && !medium && !entrySource && !hasPaidClickId(referringStore.searchParams);
-    const previousNote = canInherit ? referringNoteVisit() : undefined;
-    const source = entry ?? previousNote;
+    const previousParams = referringStore?.searchParams;
+    const previousEntry = previousParams && visitFromUrl(previousParams, referringStorePath);
+    const canInherit = previousParams && isStorePage(page) && !explicitEntry && !hasPaidClickId(previousParams) &&
+      (!hasEntryMarker(previousParams) || previousEntry);
+    const source = entry ?? (canInherit ? previousEntry : undefined);
     try {
       if (canInherit) {
         const saved = JSON.parse(sessionStorage.getItem(socialVisitKey));
-        const matchesPreviousNote = !previousNote || saved?.source === previousNote.source && (!previousNote.content || saved.content === previousNote.content);
+        const matchesPreviousEntry = !previousEntry || ['source', 'medium', 'content', 'campaign'].every(key => saved?.[key] === previousEntry[key]);
         if (saved && saved.expires > Date.now() &&
             (isSocialSource(saved.source) && (saved.medium === 'organic_social' || saved.medium === 'referral') ||
-             saved.source === 'note' && saved.medium === 'referral') && matchesPreviousNote) return saved;
+             saved.source === 'note' && saved.medium === 'referral') && matchesPreviousEntry) return saved;
       }
       if (source && isStorePage(page)) {
         sessionStorage.setItem(socialVisitKey, JSON.stringify({ ...source, expires: Date.now() + socialVisitDuration }));
