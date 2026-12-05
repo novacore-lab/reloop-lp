@@ -8,6 +8,9 @@
   const monthlyTotal = form.querySelector('#order-monthly-total');
   const annualPayment = form.querySelector('#order-annual-payment');
   const annualTotal = form.querySelector('#order-annual-total');
+  const breakEven = form.querySelector('#order-break-even');
+  const breakEvenMonthly = form.querySelector('#order-break-even-monthly');
+  const breakEvenAnnual = form.querySelector('#order-break-even-annual');
   const memo = document.querySelector('#order-consult-memo');
   const memoText = document.querySelector('#order-consult-text');
   const memoCopy = document.querySelector('#order-consult-copy');
@@ -29,6 +32,12 @@
     const rounded = Math.round(Math.abs(amount));
     const change = amount < 0 ? '減' : '増';
     return rounded ? `${number.format(rounded)}円${change}` : `1円未満の${change}`;
+  }
+
+  function orderThreshold(extraPayment, minutesSaved, hourlyCost, months) {
+    if (extraPayment <= 0) return '支払増なし';
+    const orders = Math.ceil(extraPayment * 60 / (minutesSaved * hourlyCost * months));
+    return `月${number.format(orders)}件以上`;
   }
 
   form.addEventListener('submit', event => {
@@ -54,6 +63,14 @@
     monthlyTotal.textContent = costDifference(monthlyChange);
     annualPayment.textContent = costDifference(firstYearPayment);
     annualTotal.textContent = costDifference(firstYearChange);
+    const minutesSaved = minutesBefore - minutesAfter;
+    if (breakEven) {
+      breakEven.hidden = minutesSaved <= 0 || hourlyCost === 0 || (addedMonthly <= 0 && firstYearPayment <= 0);
+      if (!breakEven.hidden) {
+        breakEvenMonthly.textContent = orderThreshold(addedMonthly, minutesSaved, hourlyCost, 1);
+        breakEvenAnnual.textContent = orderThreshold(firstYearPayment, minutesSaved, hourlyCost, 12);
+      }
+    }
     summary.hidden = false;
     memoText.value = [
       '注文受付の試算メモ',
