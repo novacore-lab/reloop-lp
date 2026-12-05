@@ -3,7 +3,7 @@
   const result = document.getElementById('electricity-usage-result');
   const status = document.getElementById('electricity-usage-status');
   const next = document.getElementById('electricity-usage-next');
-  const memo = window.createStoreConsultMemo('electricity');
+  const memo = window.createStoreConsultMemo?.('electricity');
   const dailyUsage = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 2 });
   const recordedValue = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 20 });
   const { beforeDays, beforeUsage, currentDays, currentUsage } = form.elements;
@@ -13,7 +13,7 @@
   form.addEventListener('input', () => {
     result.hidden = true;
     status.textContent = '';
-    memo.clear();
+    memo?.clear();
   });
 
   form.addEventListener('submit', event => {
@@ -44,7 +44,7 @@
     next.textContent = guidance;
     result.hidden = false;
     status.textContent = `前の明細は1日 ${formattedBefore} kWh、今回の明細は1日 ${formattedCurrent} kWh。 ${assessment}`;
-    memo.show(['電気代の比較メモ', beforeLine, currentLine, assessment, '次に確認する項目：' + guidance].join('\n'));
+    memo?.show(['電気代の比較メモ', beforeLine, currentLine, assessment, '次に確認する項目：' + guidance].join('\n'));
     document.dispatchEvent(new Event('electricity-estimate-ready'));
   });
 
