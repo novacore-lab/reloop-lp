@@ -20,7 +20,7 @@
   <meta name="twitter:image:alt" content="求人費の試算例。掲載費19,800円、面接3人、店内作業90分を1時間2,000円で換算。面接1人あたり掲載費のみで6,600円、店内作業込みで7,600円。">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
-  <script defer src="recruit-cost.js?v=20261205-recruit-next-step"></script>
+  <script defer src="recruit-cost.js?v=20261205-recruit-memo-tax"></script>
   <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -34,8 +34,8 @@
     .recruit-example { margin-block: 12px; padding: 14px; background: var(--mint); border-radius: 8px; }
     .recruit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 16px; }
     .recruit-fields label { display: grid; gap: 4px; font-weight: 600; }
-    .recruit-fields input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; font: inherit; font-size: 16px; }
-    .recruit-fields input:focus-visible, #recruit-calculator button:focus-visible { outline: 3px solid #b56b1d; outline-offset: 3px; }
+    .recruit-fields :is(input, select) { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; font: inherit; font-size: 16px; }
+    .recruit-fields :is(input, select):focus-visible, #recruit-calculator button:focus-visible { outline: 3px solid #b56b1d; outline-offset: 3px; }
     #recruit-result { margin-block: 12px; font-weight: 700; }
     #recruit-next-step { margin-block: 12px; padding: 10px 12px; border-left: 3px solid var(--deep); border-radius: 5px; background: #f5faf6; }
     .recruit-staff-fields, .recruit-staff-result { margin-block: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #f5faf6; }
@@ -84,13 +84,21 @@
       <h2 id="examples" tabindex="-1">面接1件にかかった費用を比べる</h2>
       <p class="recruit-example">仮例。掲載料が19,800円で面接が3件なら、掲載料は1件あたり6,600円です。同じ掲載料で面接が1件なら19,800円です。</p>
       <form id="recruit-calculator">
-        <p>同じ求人の掲載中に受けた応募を数え、その人たちと実施した面接を集計します。掲載終了後に実施した分も含め、同じ人との面接が複数回あっても1人として数えます。費用は税込か税抜にそろえてください。</p>
+        <p>入力欄の数字は試算例です。自店の費用と人数に置き換えてください。同じ求人の掲載中に受けた応募を数え、その人たちと実施した面接を集計します。掲載終了後に実施した分も含め、同じ人との面接が複数回あっても1人として数えます。</p>
         <div class="recruit-fields">
           <label>掲載料（円）<input id="recruit-ad-cost" type="number" min="0" max="100000000" step="1" value="19800" required></label>
           <label>スカウトなどの追加費用（円）<input id="recruit-extra-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
           <label>応募した人数<input id="recruit-applicants" type="number" min="0" max="1000000" step="1" value="6" required></label>
           <label>面接を実施した人数<input id="recruit-interviewed" type="number" min="0" max="1000000" step="1" value="3" required></label>
+          <label>掲載料と追加費用の表記（任意）
+            <select id="recruit-tax-basis" aria-describedby="recruit-tax-help">
+              <option value="未指定">未指定</option>
+              <option value="税込">税込</option>
+              <option value="税抜">税抜</option>
+            </select>
+          </label>
         </div>
+        <p id="recruit-tax-help">掲載料と追加費用は税込か税抜にそろえて入力してください。選んだ表記をLINE相談用のメモに添えます。</p>
         <details class="recruit-staff-fields" id="recruit-staff-fields">
           <summary>応募対応・面接の作業時間も含める</summary>
           <p id="recruit-staff-help">同じ募集について、応募者への連絡、日程調整、面接にかかった時間を担当者全員分足します。採用後の給与や研修費は別に見積もってください。</p>
@@ -112,7 +120,7 @@
       </form>
       <details class="recruit-staff-fields" id="recruit-consult-memo" hidden>
         <summary>LINE相談用の試算メモ</summary>
-        <p>必要な部分をコピーし、LINEの相談文に貼り付けてから内容を確認してください。</p>
+        <p>数字を確認してからコピーし、LINEの相談文に貼り付けてください。分かる範囲で店舗数と募集職種を書き足せます。</p>
         <label>求人費の試算メモ<textarea id="recruit-consult-text" rows="6" readonly></textarea></label>
         <div class="recruit-memo-actions">
           <button class="button outline" id="recruit-consult-copy" type="button">試算メモをコピー</button>

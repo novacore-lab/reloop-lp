@@ -6,6 +6,7 @@
   const staffMinutes = form.querySelector('#recruit-staff-minutes');
   const staffHourly = form.querySelector('#recruit-staff-hourly');
   const staffResult = form.querySelector('#recruit-staff-result');
+  const taxBasis = form.querySelector('#recruit-tax-basis');
   const memo = document.getElementById('recruit-consult-memo') && window.createStoreConsultMemo?.('recruit');
   const fields = ['ad-cost', 'extra-cost', 'applicants', 'interviewed']
     .map(name => form.querySelector('#recruit-' + name));
@@ -73,6 +74,7 @@
     memo?.show([
       '求人費の試算について相談したいです。',
       `掲載料 ${yen(adCost)}、追加費用 ${yen(extraCost)}`,
+      `掲載料・追加費用の表記 ${taxBasis?.value ?? '未指定'}`,
       ...lines,
       ...staffLines,
     ].join('\n'));
