@@ -3,6 +3,8 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileNavigation = document.getElementById('mobile-navigation');
 const mobileLayout = window.matchMedia('(max-width:800px)');
+const pageHeader = document.querySelector('.site-header');
+const fixedShortcuts = document.querySelector('.floating-menu');
 function closeNavigation(){
   if(mobileNavigation.open) mobileNavigation.close();
 }
@@ -26,6 +28,30 @@ mobileNavigation.addEventListener('click',event=>{
   if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) closeNavigation();
 });
 mobileLayout.addEventListener('change',event=>{if(!event.matches) closeNavigation();});
+
+document.addEventListener('focusin', event => {
+  const target = event.target;
+  if (!target.matches('main :focus-visible, footer :focus-visible, #store-analytics :focus-visible')) return;
+
+  function revealFocus() {
+    if (document.activeElement !== target) return;
+    const targetBounds = target.getBoundingClientRect();
+    const menuBounds = fixedShortcuts.getBoundingClientRect();
+    const headerEdge = pageHeader.getBoundingClientRect().bottom + 8;
+    const overlapsMenu = menuBounds.height && targetBounds.right > menuBounds.left && targetBounds.left < menuBounds.right;
+    const lowerEdge = overlapsMenu ? menuBounds.top - 8 : window.innerHeight;
+    const roomAbove = targetBounds.top - headerEdge;
+    const overlapBelow = targetBounds.bottom - lowerEdge;
+    const offset = roomAbove < 0 ? roomAbove : Math.max(0, Math.min(roomAbove, overlapBelow));
+    if (offset) window.scrollBy({ top: offset, behavior: 'instant' });
+  }
+
+  window.requestAnimationFrame(() => {
+    revealFocus();
+    // The preview can hide or reveal the shortcut menu after scrolling.
+    window.requestAnimationFrame(revealFocus);
+  });
+});
 
 const videoUrl='https://videos.pexels.com/video-files/31387241/13393574_1920_1080_30fps.mp4';
 const scenes={
@@ -104,9 +130,9 @@ function keepDemoVisible(){
  document.body.classList.add('demo-preview-active');
  const area=document.querySelector('.demo-device-area');
  const top=area.getBoundingClientRect().top;
- const header=document.querySelector('.site-header').getBoundingClientRect().height;
+ const header=pageHeader.getBoundingClientRect().height;
  const controls=document.querySelector('.demo-device-controls').getBoundingClientRect();
- const bottom=window.innerHeight-document.querySelector('.mobile-cta').getBoundingClientRect().height;
+ const bottom=window.innerHeight-fixedShortcuts.getBoundingClientRect().height;
  if(top<header+8||controls.bottom>bottom){window.scrollTo({top:window.scrollY+top-header-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}
 }
 stageSelect.addEventListener('change',()=>{stop();selectedStage=stageSelect.value;render(current==='remind'||current==='last'?current:selectedStage);keepDemoVisible();});
