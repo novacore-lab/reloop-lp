@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
-  <script defer src="sns-cost.js?v=20261205-billing-comparison"></script>
+  <script defer src="sns-cost.js?v=20261205-first-and-annual-payments"></script>
   <script defer src="store-analytics.js?v=20261205-line-qr"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -90,6 +90,7 @@
     #calculator-billing summary { min-height: 44px; padding-block: 8px; }
     #calculator-billing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin-block: 8px; }
     #calculator-billing dd { margin: 0; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    #calculator-billing h4 { margin: 12px 0 4px; font-size: .95rem; }
     #plan-selection-status:empty { margin: 0; }
     .plan-use { font: inherit; font-size: .85rem; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; cursor: pointer; }
     .trial-steps { margin-top: 14px; }
@@ -242,14 +243,20 @@
           <p>看板メニューの写真を使い、普段のお店に合う形式で試します。撮影から投稿前の確認までにかかった時間を試算に入れて比べられます。</p>
           <p id="calculator-trial-plan"></p>
           <details class="trial-steps" id="calculator-billing" hidden>
-            <summary>このプランを1年間使う支払額を比べる</summary>
-            <p>毎月同じ本数で12か月使う場合の税込試算です。</p>
-            <dl>
-              <dt>月払い12回の合計</dt><dd id="calculator-billing-monthly"></dd>
-              <dt>年払いの初回基本料（一括）</dt><dd id="calculator-billing-prepaid"></dd>
+            <summary>初回基本料と年間支払額</summary>
+            <p>Web版の税込試算です。1年の合計は、毎月同じ本数で12か月使う場合です。</p>
+            <h4 id="calculator-billing-first-title">体験後の初回基本料</h4>
+            <dl aria-labelledby="calculator-billing-first-title">
+              <dt>月払い（1か月分）</dt><dd id="calculator-billing-first-month"></dd>
+              <dt>年払い（一括）</dt><dd id="calculator-billing-prepaid"></dd>
+            </dl>
+            <h4 id="calculator-billing-year-title">1年間の支払額</h4>
+            <dl aria-labelledby="calculator-billing-year-title">
+              <dt>月払い12回</dt><dd id="calculator-billing-monthly"></dd>
+              <dt>年払い</dt><dd id="calculator-billing-year"></dd>
             </dl>
             <p id="calculator-billing-tickets" hidden></p>
-            <p>年払いは途中で解約しても、残りの期間分は原則返金されません。 <a href="https://katteni-app.com/faq">公式の料金・解約条件</a></p>
+            <p>年払いは途中で解約しても、残りの期間分は原則返金されません。 <a href="#trial-first-payment">体験終了日と実際の初回支払額の確認手順</a> · <a href="https://katteni-app.com/faq">公式の料金・解約条件</a></p>
           </details>
           <p>紹介リンクからブラウザで登録すると、初めての方は14日間無料です。カード登録が必要です。登録前に申込画面で「14日間無料」の表示、プラン・支払い周期・初回の請求額を確認してください。体験期間内に解約しない場合は料金がかかります。</p>
           <div class="katteni-offer-actions">

@@ -79,15 +79,19 @@
 
   function showPlanBilling(plan, tickets, monthlyFee) {
     if (!calculatorBilling) return;
+    const monthlyBase = Number(plan.planFee);
     const twelvePayments = monthlyFee * 12;
-    const upfront = Number(plan.planFee) * prepaidMonths;
+    const upfront = monthlyBase * prepaidMonths;
     const extra = tickets * ticketPrice * 12;
-    if (!Number.isSafeInteger(twelvePayments) || !Number.isSafeInteger(upfront + extra)) return;
-    form.querySelector('#calculator-billing-monthly').textContent = `${format.format(twelvePayments)}円`;
+    const annualTotal = upfront + extra;
+    if (!Number.isSafeInteger(twelvePayments) || !Number.isSafeInteger(annualTotal)) return;
+    form.querySelector('#calculator-billing-first-month').textContent = `${format.format(monthlyBase)}円`;
     form.querySelector('#calculator-billing-prepaid').textContent = `${format.format(upfront)}円`;
+    form.querySelector('#calculator-billing-monthly').textContent = `${format.format(twelvePayments)}円`;
+    form.querySelector('#calculator-billing-year').textContent = `${format.format(annualTotal)}円`;
     billingTickets.hidden = tickets === 0;
     billingTickets.textContent = tickets > 0
-      ? `追加チケット代は月払い・年払いとも基本料と別です。年間${format.format(extra)}円を足すと、年払いの1年合計は${format.format(upfront + extra)}円です。`
+      ? `追加チケット代は月払い・年払いとも基本料と別です。1年の合計には年間${format.format(extra)}円の追加チケット代を含めています。`
       : '';
     calculatorBilling.hidden = false;
   }
