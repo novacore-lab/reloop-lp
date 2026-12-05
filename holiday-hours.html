@@ -249,6 +249,8 @@
     const value = name => field(name).value.trim();
     const date = name => Date.parse(value(name) + 'T00:00:00Z');
     let invalidField;
+    let draftCurrent = false;
+    let copyPending = false;
 
     function clearError() {
       invalidField?.removeAttribute('aria-invalid');
@@ -346,26 +348,49 @@
       ].filter(Boolean).join('\n');
       sample.hidden = true;
       draft.hidden = false;
-      copy.disabled = false;
-      copyStatus.textContent = '';
+      draftCurrent = true;
+      copy.disabled = copyPending;
+      if (!copyPending) copyStatus.textContent = '';
       draftTitle.focus();
       document.dispatchEvent(new Event('katteni-post-draft-ready'));
     });
 
     form.addEventListener('input', event => {
+      if (!copyPending) copyStatus.textContent = '';
       if (event.target === message) return;
       if (invalidField) clearError();
       if (draft.hidden) return;
+      draftCurrent = false;
       copy.disabled = true;
-      copyStatus.textContent = '';
       status.textContent = '予定を変更しました。「告知文を作る」を押すと文面が更新されます。';
     });
 
     copy.addEventListener('click', async () => {
+      if (!draftCurrent || copyPending) return;
+      const text = message.value;
+      copyPending = true;
+      copy.disabled = true;
+      copyStatus.removeAttribute('data-error');
+      copyStatus.textContent = '告知文をコピーしています。';
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(message.value);
-        copyStatus.textContent = '告知文をコピーしました。';
+        await navigator.clipboard.writeText(text);
+        copied = true;
       } catch {
+        // Select the text for manual copying only if it is still current.
+      }
+      copyPending = false;
+      copy.disabled = !draftCurrent;
+      if (!draftCurrent || message.value !== text) {
+        const result = copied ? '変更前の告知文がコピーされました。' : '告知文をコピーできませんでした。';
+        const retry = draftCurrent
+          ? '表示中の告知文をコピーし直してください。'
+          : '予定を反映した告知文を作り直し、コピーしてください。';
+        copyStatus.setAttribute('data-error', '');
+        copyStatus.textContent = result + retry;
+      } else if (copied) {
+        copyStatus.textContent = '告知文をコピーしました。';
+      } else {
         message.focus();
         message.select();
         copyStatus.textContent = '告知文を選択しました。端末の操作でコピーできます。';
