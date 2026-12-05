@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#recruit-calculator');
   const output = form.querySelector('#recruit-result');
+  const nextStep = form.querySelector('#recruit-next-step');
   const staffFields = form.querySelector('#recruit-staff-fields');
   const staffMinutes = form.querySelector('#recruit-staff-minutes');
   const staffHourly = form.querySelector('#recruit-staff-hourly');
@@ -12,11 +13,18 @@
   const percent = new Intl.NumberFormat('ja-JP', { style: 'percent', maximumFractionDigits: 1 });
   const yen = amount => `${number.format(Math.round(amount))}円`;
 
+  function showNextStep(text = '') {
+    if (!nextStep) return;
+    nextStep.textContent = text;
+    nextStep.hidden = !text;
+  }
+
   staffFields?.addEventListener('invalid', () => { staffFields.open = true; }, true);
 
   form.addEventListener('submit', event => {
     event.preventDefault();
     memo?.clear();
+    showNextStep();
     if (staffResult) staffResult.hidden = true;
     if (!form.checkValidity()) {
       output.textContent = '金額と人数は0以上の整数で入力してください。';
@@ -46,6 +54,9 @@
     }
     if (interviewed > 0) lines.push(`面接1人あたり${yen(total / interviewed)}。`);
     output.textContent = lines.join(' ');
+    if (interviewed === 0) showNextStep(applicants === 0
+      ? '掲載費と応募0人を記録します。次に、掲載ページが表示されているか、勤務地・募集時間帯・時給が伝わるかを確認してください。'
+      : '掲載費と応募・面接の人数を記録します。次に、応募受付から初回連絡までの時間と、面接候補日をいつ伝えたかを確認してください。');
     const staffLines = [];
     if (includesStaff && staffResult) {
       const workCost = staffMinutes.valueAsNumber * staffHourly.valueAsNumber / 60;
@@ -70,6 +81,7 @@
 
   form.addEventListener('input', () => {
     output.textContent = '';
+    showNextStep();
     if (staffResult) staffResult.hidden = true;
     memo?.clear();
   });

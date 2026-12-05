@@ -20,7 +20,7 @@
   <meta name="twitter:image:alt" content="求人費の試算例。掲載費19,800円、面接3人、店内作業90分を1時間2,000円で換算。面接1人あたり掲載費のみで6,600円、店内作業込みで7,600円。">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
-  <script defer src="recruit-cost.js?v=20261205-recruit-consult-memo"></script>
+  <script defer src="recruit-cost.js?v=20261205-recruit-next-step"></script>
   <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -37,6 +37,7 @@
     .recruit-fields input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; font: inherit; font-size: 16px; }
     .recruit-fields input:focus-visible, #recruit-calculator button:focus-visible { outline: 3px solid #b56b1d; outline-offset: 3px; }
     #recruit-result { margin-block: 12px; font-weight: 700; }
+    #recruit-next-step { margin-block: 12px; padding: 10px 12px; border-left: 3px solid var(--deep); border-radius: 5px; background: #f5faf6; }
     .recruit-staff-fields, .recruit-staff-result { margin-block: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #f5faf6; }
     .recruit-staff-fields summary { min-height: 44px; padding-block: 8px; font-weight: 700; cursor: pointer; }
     .recruit-staff-result h3 { margin-block-end: 6px; font-size: 1rem; }
@@ -83,7 +84,7 @@
       <h2 id="examples" tabindex="-1">面接1件にかかった費用を比べる</h2>
       <p class="recruit-example">仮例。掲載料が19,800円で面接が3件なら、掲載料は1件あたり6,600円です。同じ掲載料で面接が1件なら19,800円です。</p>
       <form id="recruit-calculator">
-        <p>同じ求人の掲載期間の数字を入れてください。費用は税込か税抜にそろえ、同じ人との面接が複数回あっても1人として数えます。</p>
+        <p>同じ求人の掲載中に受けた応募を数え、その人たちと実施した面接を集計します。掲載終了後に実施した分も含め、同じ人との面接が複数回あっても1人として数えます。費用は税込か税抜にそろえてください。</p>
         <div class="recruit-fields">
           <label>掲載料（円）<input id="recruit-ad-cost" type="number" min="0" max="100000000" step="1" value="19800" required></label>
           <label>スカウトなどの追加費用（円）<input id="recruit-extra-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
@@ -106,6 +107,7 @@
             <p id="recruit-staff-total"></p>
             <p id="recruit-staff-per-person"></p>
           </div>
+          <p id="recruit-next-step" hidden></p>
         </div>
       </form>
       <details class="recruit-staff-fields" id="recruit-consult-memo" hidden>
@@ -118,7 +120,7 @@
         </div>
       </details>
       <p id="recruit-consult-status" role="status"></p>
-      <p>掲載期間と募集職種が近い回で比べれば、どこを変えるべきか見えやすくなります。面接が0件のときは費用と件数をそのまま残し、次の募集では求人文や応募後の連絡など、見直す点を一つ決めてください。</p>
+      <p>掲載期間と募集職種が近い回で、費用と応募・面接の人数を比べてください。日程調整中の応募は、面接を実施した後に集計へ加えます。</p>
     </section>
     <aside class="katteni-offer recruit-contact" id="consult" aria-labelledby="recruit-contact-title">
       <h2 id="recruit-contact-title">求人費の見直しをLINEで相談</h2>
