@@ -80,6 +80,12 @@
     .trial-help a { padding-block: 3px; font-size: .9rem; font-weight: 650; }
     .trial-account-options { padding-inline-start: 1.35rem; }
     .trial-account-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+    .trial-payment-route { margin-block: 14px; padding: 12px; border: 1px solid #d9e6dc; border-radius: 9px; background: #f6f8f4; }
+    .trial-payment-route h3 { margin: 0; font-size: 1.05rem; }
+    .trial-payment-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 6px; }
+    .trial-payment-choices a { display: flex; align-items: center; min-height: 44px; padding: 6px 9px; border: 1px solid #b9cbbf; border-radius: 7px; background: #fff; color: #165b43; font-weight: 700; }
+    .trial-payment-choices a:hover { background: #e8f2e8; }
+    .trial-account-options li:focus-visible { outline: 2px solid #466c5c; outline-offset: 3px; }
     .trial-practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; margin-block: 12px; }
     .trial-practice-actions a { display: inline-flex; align-items: center; min-height: 44px; }
     .trial-practice-actions .button { background: #165b43; border-color: #165b43; box-shadow: none; }
@@ -161,7 +167,7 @@
           <li><a href="#trial-steps">紹介コード・日数が違う</a></li>
           <li><a href="#trial-existing">アプリで登録済み</a></li>
           <li><a href="#trial-practice">体験中の初回投稿</a></li>
-          <li><a href="#trial-billing">終了日・支払額の確認</a></li>
+          <li><a href="#trial-payment-route">終了日・支払額の確認</a></li>
         </ul>
       </section>
       <section aria-labelledby="trial-steps">
@@ -221,8 +227,17 @@
         <ol>
           <li><strong>今週案内したいことを1つ選ぶ。</strong> たとえば、週末限定のランチをお店の写真で紹介します。商品名、税込料金、提供する曜日と時間を手元に置いておきます。</li>
           <li><strong>投稿先と日時を確認して、1本分を予約する。</strong> 「毎週の予告」で「これで作る」を選ぶと動画と投稿文ができ、Instagramなどでは予約まで進みます。TikTok・YouTubeは、確認画面で公開範囲などを設定してから予約します。値段・営業時間・店名・投稿先を確認し、用意から予約までにかかった時間をメモします。</li>
-          <li><strong>お店のプロフィールで公開を確かめ、体験終了前に続けるか決める。</strong> 公開できたか、かかった時間、毎月作りたい本数を見て、選んだプランの料金と照合します。カッテニの分析は投稿の翌日から確認できます。 <a href="#trial-billing">初回支払い前のプラン確認へ進む</a></li>
+          <li><strong>お店のプロフィールで公開を確かめ、体験終了前に続けるか決める。</strong> 公開できたか、かかった時間、毎月作りたい本数を見て、選んだプランの料金と照合します。カッテニの分析は投稿の翌日から確認できます。 <a href="#trial-payment-route">初回支払い前のプラン確認へ進む</a></li>
         </ol>
+        <section class="trial-payment-route" aria-labelledby="trial-payment-route">
+          <h3 id="trial-payment-route" tabindex="-1">体験の申込み先から終了日・支払額を確認する</h3>
+          <p>スマホを使っている方も、体験の申込みを完了した場所を選びます。分からないときは、申込み時のメールや購入履歴を確認してください。</p>
+          <nav class="trial-payment-choices" aria-label="申込み先ごとの確認手順">
+            <a href="#trial-billing">Webで申し込んだ</a>
+            <a href="#trial-ios-billing">App Storeで申し込んだ</a>
+            <a href="#trial-android-billing">Google Playで申し込んだ</a>
+          </nav>
+        </section>
         <h3 id="trial-billing" tabindex="-1">Webで始めた体験の終了日と支払額を確認する</h3>
         <p>App StoreやGoogle Playで申し込んだ方は、<a href="#trial-app-billing">アプリで始めた体験の確認・解約手順</a>へ進んでください。</p>
         <p>Webで申し込んだアカウントでブラウザ版にログインします。申込みの対象にしたお店のプロフィールを選び、「設定」から「プラン管理」を開きます。</p>
@@ -248,10 +263,10 @@
         </section>
         <section class="trial-cancel" aria-labelledby="trial-app-billing">
           <h4 id="trial-app-billing" tabindex="-1">アプリで始めた体験の確認・解約手順</h4>
-          <p>申込みに使ったApple AccountまたはGoogleアカウントで、カッテニの契約を開きます。終了日や次回の更新日、更新後の料金を確認してください。</p>
+          <p>申込みに使ったApple AccountまたはGoogleアカウントで、カッテニの契約を開きます。</p>
           <ul class="trial-account-options">
-            <li><strong>iPhoneアプリで申し込んだ場合。</strong> 「設定」から自分の名前を選び、「サブスクリプション」を開きます。Appleは、無料体験を更新しない場合、終了の24時間以上前に解約するよう案内しています。</li>
-            <li><strong>Androidアプリで申し込んだ場合。</strong> Google Playの「定期購入」からカッテニを選びます。更新しない場合は「定期購入を解約」を押し、画面の案内に沿って進みます。</li>
+            <li id="trial-ios-billing" tabindex="-1"><strong>App Storeで申し込んだ場合。</strong> 「設定」で自分の名前を選び、「サブスクリプション」からカッテニを開きます。終了日または次回の更新日、更新後の料金を確認します。Appleは、無料体験を更新しない場合、終了の24時間以上前に解約するよう案内しています。 <span class="trial-account-links"><a href="https://account.apple.com/account/manage/section/subscriptions">Appleのサブスクリプションを開く</a></span></li>
+            <li id="trial-android-billing" tabindex="-1"><strong>Google Playで申し込んだ場合。</strong> Google Playの「定期購入」からカッテニを選び、終了日または次回の更新日、更新後の料金を確認します。更新しない場合は「定期購入を解約」を押し、画面の案内に沿って進みます。 <span class="trial-account-links"><a href="https://play.google.com/store/account/subscriptions?hl=ja">Google Playの定期購入を開く</a></span></li>
           </ul>
           <p>カッテニが一覧に見つからないときは、申込み時のメールや購入履歴で、契約したサービスとアカウントを確かめてください。<a href="#trial-payment-restore">購入済みのプランがアプリに反映されない場合</a></p>
           <p class="trial-account-links"><a href="https://support.apple.com/ja-jp/118428">Apple公式のサブスクリプション手順</a> <a href="https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%3DAndroid&amp;hl=ja">Google Play公式の定期購入手順</a></p>
