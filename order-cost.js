@@ -16,7 +16,6 @@
   const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
     .map(field => form.querySelector('#order-' + field));
   const number = new Intl.NumberFormat('ja-JP');
-  let memoRevision = 0;
 
   function duration(minutes) {
     if (minutes < 60) return `${number.format(minutes)}分`;
@@ -70,19 +69,22 @@
   form.addEventListener('input', () => {
     summary.hidden = true;
     validationMessage.textContent = '';
-    memoRevision++;
     memo.hidden = true;
     memoText.value = '';
     memoStatus.textContent = '';
   });
   memoCopy.addEventListener('click', async () => {
-    const revision = memoRevision;
+    const text = memoText.value;
+    if (!text || memo.hidden) return;
     memoCopy.disabled = true;
+    memoStatus.textContent = '試算メモをコピーしています。';
     try {
-      await navigator.clipboard.writeText(memoText.value);
-      if (revision === memoRevision) memoStatus.textContent = 'コピーしました。必要な部分をLINEの相談文に貼り付けてください。';
+      await navigator.clipboard.writeText(text);
+      memoStatus.textContent = !memo.hidden && text === memoText.value
+        ? 'コピーしました。必要な部分をLINEの相談文に貼り付けてください。'
+        : '変更前の試算メモがコピーされました。最新の条件で試算し、メモをコピーし直してください。';
     } catch {
-      if (revision === memoRevision) {
+      if (!memo.hidden && text === memoText.value) {
         memoText.focus();
         memoText.select();
         memoStatus.textContent = 'メモを選択しました。端末の操作でコピーしてください。';
