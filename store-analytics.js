@@ -6,7 +6,7 @@
   const trialUrl = 'https://katteni-app.com/partner/guide/code?code=QNTEJW7R33';
   const trialPlacements = new Set([
     'trial-referral', 'trial-quick-start', 'trial-handover-start', 'trial-channels-start', 'sns-trial-after-calculator', 'sns-trial-after-example', 'sns-trial-final',
-    'holiday-result-trial', 'holiday-guide-trial',
+    'holiday-result-trial', 'holiday-guide-trial', 'map-video-trial-start',
     'retention-target-trial', 'retention-customer-value-trial', 'retention-trial-before', 'retention-trial-after',
     'reloop-video-trial', 'diagnosis-result-trial', 'store-cost-trial',
   ]);
