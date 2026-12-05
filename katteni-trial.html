@@ -66,7 +66,9 @@
     .trial-start .katteni-offer-actions { align-items: center; gap: 5px 14px; margin: 12px 0 4px; }
     #trial-quick-start { min-height: 48px; background: #165b43; border-color: #165b43; box-shadow: none; }
     #trial-quick-start:hover { background: #124633; }
-    .trial-plans a, .trial-help a { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
+    .trial-plans a, .trial-help a, a.trial-cancel-link { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
+    a.trial-cancel-link { font-size: .9rem; font-weight: 650; }
+    .trial-cancel { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dce7d9; }
     .trial-wrap p.trial-plans { margin: 0; }
     .trial-support { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: 10px 0; padding: 10px 12px; border: 1px solid #d9e6dc; border-radius: 9px; background: #f6f8f4; }
     .trial-support > div { flex: 1 1 15rem; min-width: 0; }
@@ -121,7 +123,7 @@
         <h2 id="trial-apply-title">Webで14日間試す</h2>
         <dl class="trial-conditions" id="trial-conditions">
           <div><dt>申込み</dt><dd>初めての方が対象。紹介リンクからWebで申し込み、カードを登録します。</dd></div>
-          <div><dt>解約</dt><dd>体験期間内なら請求はありません。</dd></div>
+          <div><dt>解約</dt><dd>体験期間内に解約すれば請求はありません。</dd></div>
           <div><dt>体験終了後</dt><dd>期間内に解約しないと、選んだプランの料金が自動で請求されます。</dd></div>
         </dl>
         <div class="trial-price-heading" id="trial-price-heading">体験後の支払例（週1プラン・税込）</div>
@@ -144,6 +146,7 @@
         <p class="trial-check" id="trial-check">申込画面で「14日間無料」、体験終了日、月払い・年払いの選択、初回の支払額を確認してください。</p>
         <div class="katteni-offer-actions">
           <a class="button" id="trial-quick-start" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial aria-describedby="trial-conditions trial-check">14日間の無料体験へ</a>
+          <a class="trial-cancel-link" href="#trial-cancel">Webの解約手順を見る</a>
         </div>
         <details data-katteni-browser-entry>
           <summary>X・Threadsで開けないとき</summary>
@@ -230,7 +233,16 @@
           <a href="sns-cost.html#sns-trial-payment-line">初回の支払いをLINEで相談する</a>
         </div>
         <p>Webの体験を継続する場合は、終了後に登録したカードへ選んだプランの料金が請求されます。</p>
-        <p><strong>体験期間内に解約すれば請求はなく、終了日までは体験できます。</strong> プラン管理で「解約を受け付けています」と表示されていることと、利用できる最終日を確認してください。</p>
+        <section class="trial-cancel" aria-labelledby="trial-cancel">
+          <h4 id="trial-cancel" tabindex="-1">Webで始めた無料体験を解約する</h4>
+          <p>体験期間内に解約すれば請求はなく、終了日まで使えます。</p>
+          <ol>
+            <li>申し込んだアカウントで<a href="https://web.katteni-app.com/auth/SignIn" data-katteni-web-plan>カッテニWeb版にログイン</a>します。</li>
+            <li>解約したいお店のプロフィールを選び、「設定」から「プラン管理」を開いて解約します。契約はプロフィールごとです。</li>
+            <li>プラン管理に「解約を受け付けています」と表示されたら、利用できる最終日も確認します。</li>
+          </ol>
+          <p>アプリで申し込んだ場合は、App StoreのサブスクリプションまたはGoogle Playの定期購入から手続きします。</p>
+        </section>
         <p><strong>体験終了後はフリープランも使えます。</strong> スマートフォンのアプリで、自分で用意した画像・動画の投稿を月3回まで予約できます。AIでの制作やX連携が必要なら、有料プランの条件をご確認ください。 <a href="sns-cost.html#free-plan-after-trial">フリープランの詳しい条件を見る</a></p>
         <p>年払いは月払い11か月分の料金で12か月利用できます。初回の年払い決済後に解約すると次回の更新が止まり、残り期間分は原則返金されません。 <a href="https://katteni-app.com/faq">カッテニ公式の料金・解約FAQ</a></p>
         <p><a href="sns-cost.html#sns-trial-line-consultation">始める前に、お店に合うプランをLINEで相談する</a></p>
