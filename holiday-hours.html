@@ -115,6 +115,7 @@
                 <label>最終営業日<input id="holiday-last-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
                 <label>閉店時刻<input id="holiday-close-time" type="time" required></label>
               </div>
+              <p class="holiday-hint">24:00に閉店する場合は、時刻を「00:00」と入力し、<a id="holiday-close-day-link" href="#holiday-close-day">閉店する日を選ぶ</a>から「最終営業日の翌日」を選びます。</p>
             </fieldset>
             <fieldset class="holiday-group">
               <legend>年始の営業再開</legend>
@@ -128,6 +129,7 @@
                   <label>閉店時刻<input id="holiday-reopen-close-time" type="time"></label>
                   <label>閉店する日<select id="holiday-reopen-close-day"><option value="same">営業再開日</option><option value="next">翌日</option></select></label>
                 </div>
+                <p class="holiday-hint">24:00に閉店する場合は、時刻を「00:00」、閉店する日を「翌日」にします。</p>
               </details>
             </fieldset>
           </div>
@@ -255,6 +257,10 @@
     let draftCurrent = false;
     let copyPending = false;
 
+    field('close-day-link').addEventListener('click', () => {
+      field('close-day').closest('details').open = true;
+    });
+
     function clearError() {
       invalidField?.removeAttribute('aria-invalid');
       invalidField?.removeAttribute('aria-describedby');
@@ -274,11 +280,11 @@
       invalidField.focus();
     }
 
-    function closureText(lastDay, reopenDay, overnight) {
+    function closureText(lastDay, reopenDay, closesAfterMidnight) {
       const firstClosed = lastDay + day;
       const lastClosed = reopenDay - day;
       if (firstClosed > lastClosed) return '';
-      if (overnight) return `閉店後は${dateFormat.format(lastClosed)}までお休みをいただきます。`;
+      if (closesAfterMidnight) return `閉店後は${dateFormat.format(lastClosed)}までお休みをいただきます。`;
       const start = dateFormat.format(firstClosed);
       const end = firstClosed === lastClosed ? '' : '〜' + dateFormat.format(lastClosed);
       return `${start}${end}はお休みをいただきます。`;
@@ -343,7 +349,7 @@
       message.value = [
         `いつも${shop}をご利用いただき、ありがとうございます。`,
         closingNotice,
-        closureText(lastDay, reopenDay, overnight),
+        closureText(lastDay, reopenDay, overnight && closeTime !== '00:00'),
         `${dateFormat.format(reopenDay)}の${reopenTime}から営業を再開します。`,
         reopenCloseTime && reopenCloseNotice,
         contact && `ご予約・お問い合わせは${contact}へ。`,
