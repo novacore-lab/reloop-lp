@@ -48,6 +48,9 @@
     .trial-entry .katteni-offer-actions { display: flex; align-items: center; gap: 6px 16px; margin-top: 10px; }
     .trial-entry .katteni-offer-actions .button { min-height: 48px; }
     .trial-entry .trial-entry-details { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
+    .trial-line-paths { display: flex; flex-wrap: wrap; gap: 0 16px; }
+    .trial-line-paths a { min-width: 0; }
+    #sns-trial-payment-line { scroll-margin-block-start: 5rem; }
     .trial-billing-next { border-top: 1px solid var(--line); margin-top: 14px; padding-block: 12px 6px; }
     .trial-billing-next h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.5; }
     .trial-entry .trial-steps summary { display: list-item; list-style: revert; min-height: 44px; padding: 10px 0; }
@@ -126,7 +129,10 @@
         <a class="button" id="trial-referral" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow" data-katteni-trial>14日間の無料体験へ</a>
         <a class="trial-entry-details" href="#plans">料金と投稿上限を見る</a>
       </div>
-      <p><a class="trial-entry-details" id="sns-trial-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E3%82%92%E5%A7%8B%E3%82%81%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%81%E3%81%8A%E5%BA%97%E3%81%AB%E5%90%88%E3%81%86%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84SNS%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E3%81%B2%E3%81%A8%E6%9C%88%E3%81%AE%E6%8A%95%E7%A8%BF%E5%9B%9E%E6%95%B0%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A">無料体験の前にLINEで相談する</a></p>
+      <div class="trial-line-paths">
+        <a class="trial-entry-details" id="sns-trial-line-consultation" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%81%AE%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E3%82%92%E5%A7%8B%E3%82%81%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%81%E3%81%8A%E5%BA%97%E3%81%AB%E5%90%88%E3%81%86%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84SNS%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0A%E3%81%B2%E3%81%A8%E6%9C%88%E3%81%AE%E6%8A%95%E7%A8%BF%E5%9B%9E%E6%95%B0%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A">スマホのLINEで体験前に相談する</a>
+        <a class="trial-entry-details" id="sns-trial-line-qr" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
       <details class="trial-steps">
         <summary>動画づくりやSNS連携を準備する</summary>
         <p>プランを選ぶ前に相談したい方は、使いたいSNSと、ひと月に投稿したい回数を分かる範囲でLINEの下書きに添えてください。</p>
@@ -158,9 +164,12 @@
         <p>体験終了日、月払いか年払いか、初回の支払額を確かめてから、継続するか決めます。Webで申し込んだ方は、ブラウザ版の「設定」から「プラン管理」を開きます。カッテニからは終了の2日前に案内があります。</p>
         <div class="katteni-offer-actions">
           <a class="button outline" href="katteni-trial.html#trial-billing">Web版の確認・解約手順を見る</a>
-          <a class="trial-entry-details" id="sns-trial-payment-line" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%82%92%E4%BD%93%E9%A8%93%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E5%88%9D%E5%9B%9E%E3%81%AE%E6%94%AF%E6%89%95%E3%81%84%E5%89%8D%E3%81%AB%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A8%E6%96%99%E9%87%91%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%93%E9%A8%93%E7%B5%82%E4%BA%86%E6%97%A5%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0A%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A">初回の支払いをLINEで相談する</a>
         </div>
-        <p class="trial-disclosure">LINEで相談するときは、カード情報を記入せず、下書きを確認して送信してください。</p>
+        <div class="trial-line-paths">
+          <a class="trial-entry-details" id="sns-trial-payment-line" href="https://line.me/R/oaMessage/%40701coecn/?%E3%82%AB%E3%83%83%E3%83%86%E3%83%8B%E3%82%92%E4%BD%93%E9%A8%93%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E5%88%9D%E5%9B%9E%E3%81%AE%E6%94%AF%E6%89%95%E3%81%84%E5%89%8D%E3%81%AB%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A8%E6%96%99%E9%87%91%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E4%BD%93%E9%A8%93%E7%B5%82%E4%BA%86%E6%97%A5%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0A%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A">スマホのLINEで初回の支払いを相談する</a>
+          <a class="trial-entry-details" id="sns-trial-payment-qr" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+        </div>
+        <p class="trial-disclosure">QRコードから開いたときは「カッテニの初回の支払いについて」とお伝えください。カード情報は記入せず、相談文を確認してから送信してください。</p>
       </div>
       <p><a href="katteni-trial.html#trial-apply">カッテニの14日間無料体験の申込み手順を見る</a></p>
     </aside>
