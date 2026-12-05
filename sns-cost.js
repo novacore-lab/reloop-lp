@@ -17,9 +17,12 @@
   const applyAlternative = form.querySelector('#apply-plan-alternative');
   const calculatorTrial = form.querySelector('#calculator-trial');
   const calculatorTrialPlan = form.querySelector('#calculator-trial-plan');
+  const calculatorBilling = form.querySelector('#calculator-billing');
+  const billingTickets = form.querySelector('#calculator-billing-tickets');
   const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
   const trialLine = document.querySelector('#sns-trial-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
+  const prepaidMonths = 11;
   const planButtons = [...document.querySelectorAll('[data-plan-fee]')];
   let selectedPlan = toolFee.value === toolFee.defaultValue
     ? planButtons.find(button => button.dataset.defaultPlan === 'true')?.dataset
@@ -74,6 +77,21 @@
     applyAlternative.hidden = false;
   }
 
+  function showPlanBilling(plan, tickets, monthlyFee) {
+    if (!calculatorBilling) return;
+    const twelvePayments = monthlyFee * 12;
+    const upfront = Number(plan.planFee) * prepaidMonths;
+    const extra = tickets * ticketPrice * 12;
+    if (!Number.isSafeInteger(twelvePayments) || !Number.isSafeInteger(upfront + extra)) return;
+    form.querySelector('#calculator-billing-monthly').textContent = `${format.format(twelvePayments)}円`;
+    form.querySelector('#calculator-billing-prepaid').textContent = `${format.format(upfront)}円`;
+    billingTickets.hidden = tickets === 0;
+    billingTickets.textContent = tickets > 0
+      ? `追加チケット代は月払い・年払いとも基本料と別です。年間${format.format(extra)}円を足すと、年払いの1年合計は${format.format(upfront + extra)}円です。`
+      : '';
+    calculatorBilling.hidden = false;
+  }
+
   function estimate() {
     clearEstimate();
     if (!form.checkValidity()) {
@@ -126,6 +144,7 @@
         const { tickets, fee } = planCost(selectedPlan);
         const ticketNote = tickets ? `（追加チケット${format.format(tickets)}本込み）` : '';
         calculatorTrialPlan.textContent = `今回の試算は${selectedPlan.planName}プランのWeb月払い、税込${format.format(fee)}円／月${ticketNote}です。`;
+        showPlanBilling(selectedPlan, tickets, fee);
       } else {
         calculatorTrialPlan.textContent = '今回の試算には手入力した料金を使っています。';
       }
@@ -165,6 +184,7 @@
     }
     applyAlternative.hidden = true;
     if (calculatorTrial) calculatorTrial.hidden = true;
+    if (calculatorBilling) calculatorBilling.hidden = true;
     alternativePlan = undefined;
     updateCalculatorConsultation();
   }
@@ -224,7 +244,6 @@
   if (profileCost) {
     const prices = new Map(planButtons.map(({ dataset }) => [dataset.planName, Number(dataset.planFee)]));
     const fields = [...profileCost.querySelectorAll('[data-profile-plan]')];
-    const prepaidMonths = Number(profileCost.dataset.prepaidMonths);
     const costs = profileCost.querySelector('dl');
     const notice = profileCost.querySelector('#profile-cost-status');
     profileCost.addEventListener('submit', event => {

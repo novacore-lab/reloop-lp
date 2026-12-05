@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
-  <script defer src="sns-cost.js?v=20261205-trial-plan"></script>
+  <script defer src="sns-cost.js?v=20261205-billing-comparison"></script>
   <script defer src="store-analytics.js?v=20261205-trial-first-post"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -83,6 +83,10 @@
     .cost-estimate p + p { margin-top: 4px; }
     .calculator-trial { margin-block: 16px; padding: 14px; background: var(--mint); border-radius: 8px; }
     .calculator-trial .katteni-offer-actions { align-items: center; }
+    #calculator-billing { margin-block: 10px; padding-inline: 10px; border: 1px solid var(--line); border-radius: 8px; background: #f6faf7; }
+    #calculator-billing summary { min-height: 44px; padding-block: 8px; }
+    #calculator-billing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin-block: 8px; }
+    #calculator-billing dd { margin: 0; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     #plan-selection-status:empty { margin: 0; }
     .plan-use { font: inherit; font-size: .85rem; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; cursor: pointer; }
     .trial-steps { margin-top: 14px; }
@@ -228,6 +232,16 @@
           <p id="calculator-trial-title"><strong>【PR】カッテニで動画か画像を1件作り、作業時間を測る</strong></p>
           <p>看板メニューの写真を使い、普段のお店に合う形式で試します。撮影から投稿前の確認までにかかった時間を試算に入れて比べられます。</p>
           <p id="calculator-trial-plan"></p>
+          <details class="trial-steps" id="calculator-billing" hidden>
+            <summary>このプランを1年間使う支払額を比べる</summary>
+            <p>毎月同じ本数で12か月使う場合の税込試算です。</p>
+            <dl>
+              <dt>月払い12回の合計</dt><dd id="calculator-billing-monthly"></dd>
+              <dt>年払いの初回基本料（一括）</dt><dd id="calculator-billing-prepaid"></dd>
+            </dl>
+            <p id="calculator-billing-tickets" hidden></p>
+            <p>年払いは途中で解約しても、残りの期間分は原則返金されません。 <a href="https://katteni-app.com/faq">公式の料金・解約条件</a></p>
+          </details>
           <p>紹介リンクからブラウザで登録すると、初めての方は14日間無料です。カード登録が必要です。登録前に申込画面で「14日間無料」の表示、プラン・支払い周期・初回の請求額を確認してください。体験期間内に解約しない場合は料金がかかります。</p>
           <div class="katteni-offer-actions">
             <a class="button" id="sns-trial-after-calculator" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
@@ -339,7 +353,7 @@
       <h2 id="multiple-locations">2店舗以上で使うなら、店舗ごとに必要な本数を確認する</h2>
       <p>カッテニでは、同じ店のInstagramやThreadsなどを一つのプロフィールにまとめられます。店舗ごとに運用を分ける場合は、同じアカウントで別のプロフィールを作れます。有料プランの契約はプロフィールごとです。</p>
       <p class="cost-example">月払いの試算例。1店舗目に週1プラン、2店舗目に週3プランを月払いで使う場合、10,978円＋32,978円で合計43,956円（税込）です。両店で必要な制作本数と投稿回数をそれぞれ確認してください。</p>
-      <form class="profile-cost" id="profile-cost" data-prepaid-months="11" aria-labelledby="profile-cost-title" hidden>
+      <form class="profile-cost" id="profile-cost" aria-labelledby="profile-cost-title" hidden>
         <h3 id="profile-cost-title">複数プロフィールの料金を試算する</h3>
         <p>プランごとに契約するプロフィール数を入れてください。金額は税込です。追加チケットや割引は含めていません。</p>
         <div class="cost-fields">
