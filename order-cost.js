@@ -15,6 +15,7 @@
   const submit = form.querySelector('button[type="submit"]');
   const fields = ['count', 'minutes-before', 'minutes-after', 'hourly-cost', 'added-monthly', 'setup-cost']
     .map(field => form.querySelector('#order-' + field));
+  const feeInput = form.querySelector('#order-fee-per-order');
   const number = new Intl.NumberFormat('ja-JP');
 
   function duration(minutes) {
@@ -31,9 +32,14 @@
     return rounded ? `${number.format(rounded)}円${change}` : `1円未満の${change}`;
   }
 
-  function orderThreshold(extraPayment, minutesSaved, hourlyCost, months) {
-    if (extraPayment <= 0) return '支払増なし';
-    const orders = Math.ceil(extraPayment * 60 / (minutesSaved * hourlyCost * months));
+  function orderThreshold(fixedPayment, savingsNumerator, months) {
+    if (savingsNumerator < 0 && fixedPayment <= 0) {
+      const orders = Math.abs(Math.floor(fixedPayment * 60 / (savingsNumerator * months)));
+      return `月${number.format(orders)}件まで`;
+    }
+    if (fixedPayment <= 0) return '費用増なし';
+    if (savingsNumerator <= 0) return '費用増を補える件数なし';
+    const orders = Math.ceil(fixedPayment * 60 / (savingsNumerator * months));
     return `月${number.format(orders)}件以上`;
   }
 
@@ -45,7 +51,9 @@
       validationMessage.textContent = '入力した件数、時間と費用を確認してください。';
       return;
     }
-    const [count, minutesBefore, minutesAfter, hourlyCost, addedMonthly, setupCost] = fields.map(field => field.valueAsNumber);
+    const [count, minutesBefore, minutesAfter, hourlyCost, fixedMonthly, setupCost] = fields.map(field => field.valueAsNumber);
+    const feePerOrder = feeInput?.valueAsNumber ?? 0;
+    const addedMonthly = fixedMonthly + count * feePerOrder;
     const before = count * minutesBefore;
     const after = count * minutesAfter;
     const timeChange = after - before;
@@ -62,20 +70,25 @@
     annualTotal.textContent = costDifference(firstYearChange);
     const minutesSaved = minutesBefore - minutesAfter;
     if (breakEven) {
-      breakEven.hidden = minutesSaved <= 0 || hourlyCost === 0 || (addedMonthly <= 0 && firstYearPayment <= 0);
+      const firstYearFixed = fixedMonthly * 12 + setupCost;
+      // Keep the numerator in whole units so thresholds do not round the cost per order.
+      const savingsNumerator = minutesSaved * hourlyCost - feePerOrder * 60;
+      const hasFixedIncrease = fixedMonthly > 0 || firstYearFixed > 0;
+      breakEven.hidden = feePerOrder === 0 && (savingsNumerator <= 0 || !hasFixedIncrease);
       if (!breakEven.hidden) {
-        breakEvenMonthly.textContent = orderThreshold(addedMonthly, minutesSaved, hourlyCost, 1);
-        breakEvenAnnual.textContent = orderThreshold(firstYearPayment, minutesSaved, hourlyCost, 12);
+        breakEvenMonthly.textContent = orderThreshold(fixedMonthly, savingsNumerator, 1);
+        breakEvenAnnual.textContent = orderThreshold(firstYearFixed, savingsNumerator, 12);
       }
     }
     summary.hidden = false;
     memo?.show([
       '注文受付の試算メモ',
       `月の注文件数　${number.format(count)}件`,
+      feePerOrder ? `月の固定費の差　${costDifference(fixedMonthly)}／注文1件あたりの手数料差　${costDifference(feePerOrder)}` : '',
       `月の受付時間　${workTime.textContent}（${workTimeDifference.textContent}）`,
       `月の支払額の差　${monthlyPayment.textContent}`,
       `初年度の支払額の差　${annualPayment.textContent}`,
-    ].join('\n'));
+    ].filter(Boolean).join('\n'));
     document.dispatchEvent(new Event('store-order-estimate-ready'));
   });
   form.addEventListener('input', () => {

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
   <script defer src="payment-cost.js?v=20261205-payment-memo"></script>
-  <script defer src="order-cost.js?v=20261205-payment-memo"></script>
+  <script defer src="order-cost.js?v=20261205-order-fee"></script>
   <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -308,10 +308,11 @@
           <label>現在の受付時間（1件・分）<input id="order-minutes-before" type="number" min="0" max="180" step="1" value="7" required></label>
           <label>変更後に残る受付時間（1件・分）<input id="order-minutes-after" type="number" min="0" max="180" step="1" value="2" required></label>
           <label>作業1時間の費用（円）<input id="order-hourly-cost" type="number" min="0" max="100000" step="1" value="2000" required></label>
-          <label>月額料・手数料の増減（円）<input id="order-added-monthly" type="number" min="-1000000" max="1000000" step="1" value="10000" required></label>
+          <label>月の固定費の増減（円）<input id="order-added-monthly" type="number" min="-1000000" max="1000000" step="1" value="10000" required></label>
+          <label>手数料の増減（1件・円）<input id="order-fee-per-order" type="number" min="-1000000" max="1000000" step="1" value="0" required></label>
           <label>初回だけかかる導入費・端末代（円）<input id="order-setup-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
         </div>
-        <p>月額料や手数料が下がる場合は、差額をマイナスで入力してください。導入費や端末代がなければ0円のままで試算できます。</p>
+        <p>注文数で変わる手数料は1件あたりの差額を入力します。料率で見積もるときは、平均の注文金額から1件あたりの手数料を求めます。固定費や手数料が下がる場合はマイナス、差がない場合は0円を入れます。</p>
         <button class="button outline" type="submit" disabled>受付時間と費用差を計算する</button>
         <div id="order-result" role="status">
           <p class="cost-result" id="order-error"></p>
@@ -323,12 +324,12 @@
             <div><dt>初年度の費用差<small>作業時間・導入費込み</small></dt><dd id="order-annual-total"></dd></div>
           </dl>
           <div class="order-break-even" id="order-break-even" hidden>
-            <h4>支払増に見合う注文件数</h4>
+            <h4>作業時間を含めた費用が今以下になる件数</h4>
             <dl class="order-summary">
               <div><dt>毎月<small>導入費を除く</small></dt><dd id="order-break-even-monthly"></dd></div>
               <div><dt>初年度<small>導入費込み</small></dt><dd id="order-break-even-annual"></dd></div>
             </dl>
-            <p>短くなる受付時間を、1時間あたりの作業費で換算した目安です。月額料・手数料の差は一定とし、注文数で手数料が変わる場合は件数に応じた金額で見直してください。</p>
+            <p>注文1件ごとの手数料と受付時間の差を使って計算します。初年度は、同じ件数と条件が12か月続くとした場合の目安です。</p>
           </div>
         </div>
         <noscript><p>初期値の例では、月の支払額が10,000円増え、月の受付時間は7時間30分減ります（10時間30分から3時間）。1時間2,000円で換算すると、作業時間を含めた費用は月5,000円減り、受付時間の短縮が支払増に見合う目安は月60件です。</p></noscript>
