@@ -19,7 +19,8 @@
   <meta name="twitter:image" content="https://novacore-lab.github.io/reloop-lp/assets/recruit-cost-share.jpg">
   <meta name="twitter:image:alt" content="求人費の試算例。掲載費19,800円、面接3人、店内作業90分を1時間2,000円で換算。面接1人あたり掲載費のみで6,600円、店内作業込みで7,600円。">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="recruit-cost.js?v=20261205-recruit-staff-time"></script>
+  <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
+  <script defer src="recruit-cost.js?v=20261205-recruit-consult-memo"></script>
   <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -40,6 +41,11 @@
     .recruit-staff-fields summary { min-height: 44px; padding-block: 8px; font-weight: 700; cursor: pointer; }
     .recruit-staff-result h3 { margin-block-end: 6px; font-size: 1rem; }
     .recruit-staff-result p + p { margin-block-start: 5px; }
+    #recruit-consult-text { display: block; width: 100%; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; font: inherit; font-size: 16px; resize: vertical; }
+    #recruit-consult-memo label { display: block; margin-block: 8px; font-weight: 650; }
+    .recruit-memo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .recruit-memo-actions > * { display: inline-flex; align-items: center; min-height: 44px; }
+    #recruit-consult-status:empty { display: none; }
     .recruit-contact .button { margin-top: 12px; }
     .recruit-contact .consultation-qr { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
     #store-analytics { margin-top: 24px; font-size: .875rem; }
@@ -102,6 +108,16 @@
           </div>
         </div>
       </form>
+      <details class="recruit-staff-fields" id="recruit-consult-memo" hidden>
+        <summary>LINE相談用の試算メモ</summary>
+        <p>必要な部分をコピーし、LINEの相談文に貼り付けてから内容を確認してください。</p>
+        <label>求人費の試算メモ<textarea id="recruit-consult-text" rows="6" readonly></textarea></label>
+        <div class="recruit-memo-actions">
+          <button class="button outline" id="recruit-consult-copy" type="button">試算メモをコピー</button>
+          <a href="#consult">LINE相談へ進む</a>
+        </div>
+      </details>
+      <p id="recruit-consult-status" role="status"></p>
       <p>掲載期間と募集職種が近い回で比べれば、どこを変えるべきか見えやすくなります。面接が0件のときは費用と件数をそのまま残し、次の募集では求人文や応募後の連絡など、見直す点を一つ決めてください。</p>
     </section>
     <aside class="katteni-offer recruit-contact" id="consult" aria-labelledby="recruit-contact-title">

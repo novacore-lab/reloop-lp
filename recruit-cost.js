@@ -5,6 +5,7 @@
   const staffMinutes = form.querySelector('#recruit-staff-minutes');
   const staffHourly = form.querySelector('#recruit-staff-hourly');
   const staffResult = form.querySelector('#recruit-staff-result');
+  const memo = document.getElementById('recruit-consult-memo') && window.createStoreConsultMemo?.('recruit');
   const fields = ['ad-cost', 'extra-cost', 'applicants', 'interviewed']
     .map(name => form.querySelector('#recruit-' + name));
   const number = new Intl.NumberFormat('ja-JP');
@@ -15,6 +16,7 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    memo?.clear();
     if (staffResult) staffResult.hidden = true;
     if (!form.checkValidity()) {
       output.textContent = '金額と人数は0以上の整数で入力してください。';
@@ -44,22 +46,32 @@
     }
     if (interviewed > 0) lines.push(`面接1人あたり${yen(total / interviewed)}。`);
     output.textContent = lines.join(' ');
+    const staffLines = [];
     if (includesStaff && staffResult) {
       const workCost = staffMinutes.valueAsNumber * staffHourly.valueAsNumber / 60;
       const combined = total + workCost;
-      staffResult.querySelector('#recruit-staff-total').textContent = `店内作業${number.format(staffMinutes.valueAsNumber)}分の費用換算は${yen(workCost)}。掲載料・追加費用と合わせて${yen(combined)}。`;
+      const staffTotal = `店内作業${number.format(staffMinutes.valueAsNumber)}分の費用換算は${yen(workCost)}。掲載料・追加費用と合わせて${yen(combined)}。`;
+      staffResult.querySelector('#recruit-staff-total').textContent = staffTotal;
       const unitCosts = [];
       if (applicants > 0) unitCosts.push(`応募1人あたり${yen(combined / applicants)}。`);
       if (interviewed > 0) unitCosts.push(`面接1人あたり${yen(combined / interviewed)}。`);
       staffResult.querySelector('#recruit-staff-per-person').textContent = unitCosts.join(' ');
       staffResult.hidden = false;
+      staffLines.push(`作業1時間あたりの費用 ${yen(staffHourly.valueAsNumber)}`, staffTotal, ...unitCosts);
     }
+    memo?.show([
+      '求人費の試算について相談したいです。',
+      `掲載料 ${yen(adCost)}、追加費用 ${yen(extraCost)}`,
+      ...lines,
+      ...staffLines,
+    ].join('\n'));
     document.dispatchEvent(new Event('recruit-estimate-ready'));
   });
 
   form.addEventListener('input', () => {
     output.textContent = '';
     if (staffResult) staffResult.hidden = true;
+    memo?.clear();
   });
   form.querySelector('button[type="submit"]').disabled = false;
 })();
