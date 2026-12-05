@@ -19,6 +19,10 @@
   const calculatorTrialPlan = form.querySelector('#calculator-trial-plan');
   const calculatorBilling = form.querySelector('#calculator-billing');
   const billingTickets = form.querySelector('#calculator-billing-tickets');
+  const calculatorMemo = form.querySelector('#calculator-memo');
+  const memoText = form.querySelector('#calculator-memo-text');
+  const memoCopy = form.querySelector('#calculator-memo-copy');
+  const memoStatus = form.querySelector('#calculator-memo-status');
   const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
   const trialLine = document.querySelector('#sns-trial-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
@@ -30,6 +34,7 @@
   const format = new Intl.NumberFormat('ja-JP');
   const formatTime = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
   let alternativePlan;
+  let memoCopyPending = false;
 
   function updateCalculatorConsultation(planName) {
     if (!calculatorLine || !trialLine) return;
@@ -96,6 +101,48 @@
     calculatorBilling.hidden = false;
   }
 
+  function showCalculatorMemo(pricing) {
+    const posts = monthlyPosts.valueAsNumber;
+    memoText.value = [
+      'SNS運用費の試算について相談したいです。',
+      pricing ? `${pricing.plan.planName}プランのWeb月払い。追加チケットは月${format.format(pricing.tickets)}本の見込みです。` : '料金は手入力で試算しています。',
+      `比較した料金は税込で月${format.format(toolFee.valueAsNumber)}円です。`,
+      `月に動画・画像を${format.format(monthlyCreations.valueAsNumber)}件作り、作り直しは${format.format(monthlyRemakes.valueAsNumber)}回を想定しています。`,
+      Number.isFinite(posts) ? `使う投稿枠は月${format.format(posts)}回です。` : '',
+      `1件の作業時間は現在${format.format(minutesBefore.valueAsNumber)}分で、ツール利用後は${format.format(minutesAfter.valueAsNumber)}分を想定しています。`,
+    ].filter(Boolean).join('\n');
+    calculatorMemo.hidden = false;
+    memoCopy.disabled = memoCopyPending;
+  }
+
+  memoCopy.addEventListener('click', async () => {
+    const text = memoText.value;
+    if (!text || calculatorMemo.hidden || memoCopyPending) return;
+    memoCopyPending = true;
+    memoCopy.disabled = true;
+    memoStatus.textContent = '試算メモをコピーしています。';
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      // The current memo can still be selected for manual copying.
+    }
+    memoCopyPending = false;
+    memoCopy.disabled = false;
+    if (calculatorMemo.hidden || memoText.value !== text) {
+      const result = copied ? '変更前の試算メモがコピーされました。' : '試算メモをコピーできませんでした。';
+      memoStatus.textContent = result + '最新の条件で試算し、表示中のメモをコピーしてください。';
+    } else if (copied) {
+      memoStatus.textContent = '試算メモをコピーしました。必要な部分をLINEの相談文に貼り付けてください。';
+    } else {
+      calculatorMemo.open = true;
+      memoText.focus();
+      memoText.select();
+      memoStatus.textContent = '試算メモを選択しました。端末の操作でコピーできます。';
+    }
+  });
+
   function estimate() {
     clearEstimate();
     if (!form.checkValidity()) {
@@ -144,14 +191,16 @@
       output.textContent = combined + `今より月に約${format.format(Math.abs(monthlyDifference))}円${change}試算です。`;
     }
     if (calculatorTrial) {
-      if (selectedPlan) {
-        const { tickets, fee } = planCost(selectedPlan);
+      const pricing = selectedPlan ? planCost(selectedPlan) : null;
+      if (pricing) {
+        const { tickets, fee } = pricing;
         const ticketNote = tickets ? `（追加チケット${format.format(tickets)}本込み）` : '';
         calculatorTrialPlan.textContent = `今回の試算は${selectedPlan.planName}プランのWeb月払い、税込${format.format(fee)}円／月${ticketNote}です。`;
         showPlanBilling(selectedPlan, tickets, fee);
       } else {
         calculatorTrialPlan.textContent = '今回の試算には手入力した料金を使っています。';
       }
+      showCalculatorMemo(pricing);
       calculatorTrial.hidden = false;
       document.dispatchEvent(new Event('store-sns-estimate-ready'));
     }
@@ -189,6 +238,9 @@
     applyAlternative.hidden = true;
     if (calculatorTrial) calculatorTrial.hidden = true;
     if (calculatorBilling) calculatorBilling.hidden = true;
+    calculatorMemo.hidden = true;
+    memoText.value = '';
+    if (!memoCopyPending) memoStatus.textContent = '';
     alternativePlan = undefined;
     updateCalculatorConsultation();
   }

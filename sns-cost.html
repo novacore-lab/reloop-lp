@@ -11,7 +11,7 @@
   <meta property="og:description" content="動画1本を出すのに何分かかるか。素材集め、編集、投稿前の確認を分けて、続けられる方法を選びます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/sns-cost.html">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
-  <script defer src="sns-cost.js?v=20261205-first-and-annual-payments"></script>
+  <script defer src="sns-cost.js?v=20261205-calculator-consultation-note"></script>
   <script defer src="store-analytics.js?v=20261205-line-qr"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
@@ -91,6 +91,12 @@
     #calculator-billing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin-block: 8px; }
     #calculator-billing dd { margin: 0; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     #calculator-billing h4 { margin: 12px 0 4px; font-size: .95rem; }
+    .calculator-memo { margin: 12px 0 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #f6faf7; }
+    .calculator-memo summary { min-height: 44px; padding-block: 8px; }
+    .calculator-memo textarea { display: block; width: 100%; min-width: 0; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; resize: vertical; }
+    .calculator-memo button { min-height: 44px; margin-bottom: 10px; }
+    #calculator-memo-status:not(:empty) { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    @supports (field-sizing: content) { .calculator-memo textarea { field-sizing: content; min-height: 10rem; max-height: 19rem; } }
     #plan-selection-status:empty { margin: 0; }
     .plan-use { font: inherit; font-size: .85rem; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; cursor: pointer; }
     .trial-steps { margin-top: 14px; }
@@ -238,6 +244,13 @@
           <p id="plan-alternative"></p>
         </div>
         <button class="button outline" id="apply-plan-alternative" type="button" hidden></button>
+        <details class="trial-steps calculator-memo" id="calculator-memo" hidden>
+          <summary id="calculator-memo-title">LINE相談用の試算メモ</summary>
+          <p>内容を確認し、使いたい部分をコピーしてLINEの相談文に貼り付けられます。</p>
+          <textarea id="calculator-memo-text" rows="6" aria-labelledby="calculator-memo-title" readonly></textarea>
+          <button class="button outline" type="button" id="calculator-memo-copy">試算メモをコピー</button>
+        </details>
+        <p id="calculator-memo-status" role="status"></p>
         <aside class="calculator-trial" id="calculator-trial" aria-labelledby="calculator-trial-title" hidden>
           <p id="calculator-trial-title"><strong>【PR】カッテニで動画か画像を1件作り、作業時間を測る</strong></p>
           <p>看板メニューの写真を使い、普段のお店に合う形式で試します。撮影から投稿前の確認までにかかった時間を試算に入れて比べられます。</p>
