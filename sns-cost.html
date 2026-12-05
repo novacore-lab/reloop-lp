@@ -47,7 +47,7 @@
     .trial-entry .trial-disclosure { color: var(--muted); font-size: .875rem; line-height: 1.55; }
     .trial-entry .katteni-offer-actions { display: flex; align-items: center; gap: 6px 16px; margin-top: 10px; }
     .trial-entry .katteni-offer-actions .button { min-height: 48px; }
-    .trial-entry .trial-entry-details, .consultation-qr { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
+    .trial-entry-details, .consultation-qr { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
     .trial-line-paths { display: flex; flex-wrap: wrap; gap: 0 16px; }
     .trial-line-paths a { min-width: 0; }
     #sns-trial-payment-line { scroll-margin-block-start: 5rem; }
@@ -86,11 +86,12 @@
     .cost-estimate p + p { margin-top: 4px; }
     .calculator-trial { margin-block: 16px; padding: 14px; background: var(--mint); border-radius: 8px; }
     .calculator-trial .katteni-offer-actions { align-items: center; }
-    #calculator-billing { margin-block: 10px; padding-inline: 10px; border: 1px solid var(--line); border-radius: 8px; background: #f6faf7; }
+    #calculator-billing { margin-block: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #f6faf7; }
+    #calculator-billing details { margin-top: 8px; border-top: 1px solid var(--line); }
     #calculator-billing summary { min-height: 44px; padding-block: 8px; }
     #calculator-billing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin-block: 8px; }
     #calculator-billing dd { margin: 0; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-    #calculator-billing h4 { margin: 12px 0 4px; font-size: .95rem; }
+    #calculator-billing h4 { margin: 0 0 4px; font-size: .95rem; }
     .calculator-memo { margin: 12px 0 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #f6faf7; }
     .calculator-memo summary { min-height: 44px; padding-block: 8px; }
     .calculator-memo textarea { display: block; width: 100%; min-width: 0; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; resize: vertical; }
@@ -255,27 +256,29 @@
           <p id="calculator-trial-title"><strong>【PR】カッテニで動画か画像を1件作り、作業時間を測る</strong></p>
           <p>看板メニューの写真を使い、普段のお店に合う形式で試します。撮影から投稿前の確認までにかかった時間を試算に入れて比べられます。</p>
           <p id="calculator-trial-plan"></p>
-          <details class="trial-steps" id="calculator-billing" hidden>
-            <summary>初回基本料と年間支払額</summary>
-            <p>Web版の税込試算です。1年の合計は、毎月同じ本数で12か月使う場合です。</p>
-            <h4 id="calculator-billing-first-title">体験後の初回基本料</h4>
+          <div id="calculator-billing" hidden>
+            <h4 id="calculator-billing-first-title">体験後の初回基本料（Web版・税込）</h4>
             <dl aria-labelledby="calculator-billing-first-title">
               <dt>月払い（1か月分）</dt><dd id="calculator-billing-first-month"></dd>
               <dt>年払い（一括）</dt><dd id="calculator-billing-prepaid"></dd>
             </dl>
-            <h4 id="calculator-billing-year-title">1年間の支払額</h4>
-            <dl aria-labelledby="calculator-billing-year-title">
-              <dt>月払い12回</dt><dd id="calculator-billing-monthly"></dd>
-              <dt>年払い</dt><dd id="calculator-billing-year"></dd>
-            </dl>
-            <p id="calculator-billing-tickets" hidden></p>
-            <p>年払いは途中で解約しても、残りの期間分は原則返金されません。 <a href="#trial-first-payment">体験終了日と実際の初回支払額の確認手順</a> · <a href="https://katteni-app.com/faq">公式の料金・解約条件</a></p>
-          </details>
-          <p>紹介リンクからブラウザで登録すると、初めての方は14日間無料です。カード登録が必要です。登録前に申込画面で「14日間無料」の表示、プラン・支払い周期・初回の請求額を確認してください。体験期間内に解約しない場合は料金がかかります。</p>
+            <p class="small">追加チケット代は別料金です。年払いを途中で解約しても、残りの期間分は原則返金されません。 <a href="https://katteni-app.com/faq">公式の料金・解約条件</a></p>
+            <details class="trial-steps">
+              <summary id="calculator-billing-year-title">1年間の支払額を比べる</summary>
+              <p>毎月同じ本数で12か月使う場合の税込試算です。</p>
+              <dl aria-labelledby="calculator-billing-year-title">
+                <dt>月払い12回</dt><dd id="calculator-billing-monthly"></dd>
+                <dt>年払い</dt><dd id="calculator-billing-year"></dd>
+              </dl>
+              <p id="calculator-billing-tickets" hidden></p>
+            </details>
+          </div>
+          <p>紹介リンクからブラウザで登録すると、初めての方は14日間無料です。カード登録が必要です。登録前に申込画面で「14日間無料」の表示、プラン・支払い周期・初回の請求額を確認してください。体験期間内に解約しない場合は料金がかかります。 <a href="#trial-first-payment">体験終了日と実際の初回支払額の確認手順</a></p>
           <div class="katteni-offer-actions">
             <a class="button" id="sns-trial-after-calculator" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
             <a class="button outline" id="sns-calculator-line-consultation" href="#sns-trial-line-consultation">スマホのLINEで試算内容を相談する</a>
-            <a href="#trial-start">登録・解約の手順</a>
+            <a class="trial-entry-details" href="katteni-trial.html#trial-apply">無料体験の登録手順</a>
+            <a class="trial-entry-details" href="katteni-trial.html#trial-cancel">Webの解約手順</a>
           </div>
           <p class="small">試算でプランを選んでいる場合は、プラン名がLINEの下書きに入ります。</p>
           <a class="consultation-qr" id="sns-calculator-line-qr" data-store-line-qr="sns-calculator" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer" aria-describedby="sns-calculator-qr-help">PCで公式LINEのQRコードを表示（別タブ）</a>
@@ -320,7 +323,8 @@
       <p class="katteni-offer-terms">初めての方は下の紹介リンクからブラウザで登録すると14日間無料です。カード登録が必要で、期間内に解約しない場合は選んだプランの料金が請求されます。</p>
       <div class="katteni-offer-actions">
         <a class="button" id="sns-trial-after-example" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ（PR）</a>
-        <a href="#trial-start">登録・解約の手順</a>
+        <a class="trial-entry-details" href="katteni-trial.html#trial-apply">無料体験の登録手順</a>
+        <a class="trial-entry-details" href="katteni-trial.html#trial-cancel">Webの解約手順</a>
       </div>
       <p><a href="#trial-schedule">体験中に投稿の予約まで試す手順</a> · <a href="#instagram-reel-trial">Instagramリールで試す</a> · <a href="holiday-hours.html?from=holiday-sns-cost#holiday-maker-title">年末年始の告知文を作る（無料）</a> · <a href="map-video-check.html#video-check">Googleマップ掲載前の動画チェック</a></p>
     </section>
