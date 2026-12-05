@@ -24,7 +24,7 @@
   const memoCopy = form.querySelector('#calculator-memo-copy');
   const memoStatus = form.querySelector('#calculator-memo-status');
   const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
-  const trialLine = document.querySelector('#sns-trial-line-consultation');
+  const costLine = document.querySelector('#sns-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
   const prepaidMonths = 11;
   const planButtons = [...document.querySelectorAll('[data-plan-fee]')];
@@ -37,8 +37,8 @@
   let memoCopyPending = false;
 
   function updateCalculatorConsultation(planName) {
-    if (!calculatorLine || !trialLine) return;
-    const url = new URL(trialLine.href);
+    if (!calculatorLine || !costLine) return;
+    const url = new URL(costLine.href);
     if (planName) {
       const message = decodeURIComponent(url.search.slice(1));
       url.search = encodeURIComponent(`${message}\n試算したプラン：${planName}（Web月払い）`);
@@ -434,32 +434,26 @@
   }
   const sourceEntries = new URLSearchParams(window.location.search).getAll('from');
   const consultationSources = new Map([
-    ['uptenpo-x', { booking: 'reloop_sns_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
-    ['uptenpo-threads', { booking: 'reloop_sns_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
-    ['threads-pickup', { booking: 'reloop_sns_threads_pickup', line: 'Threadsの注文受付の投稿を見て、SNS運用費のページに進みました。' }],
-    ['threads-reservation', { booking: 'reloop_sns_threads_reservation', line: 'Threadsの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。' }],
-    ['x-reservation', { booking: 'reloop_sns_x_reservation', line: 'Xの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。' }],
-    ['restaurant-diagnosis', { booking: 'reloop_diagnosis_sns', line: '飲食店の経営診断からSNS運用費のページを見ました。' }],
-    ['repeat-visit', { booking: 'reloop_repeat_visit', line: '再来店の試算から、カッテニの案内を見ました。' }],
-    ['diagnosis-uptenpo-x', { booking: 'reloop_diagnosis_x', line: 'UP TENPOのX投稿からSNS運用費のページを見ました。' }],
-    ['diagnosis-uptenpo-threads', { booking: 'reloop_diagnosis_threads', line: '店舗サポートのThreads投稿からSNS運用費のページを見ました。' }],
-    ['diagnosis-note-reservation', { booking: 'reloop_note_reservation', line: 'noteの予約・空席対策の記事からSNS運用費のページを見ました。' }],
-    ['diagnosis-note-staffing', { booking: 'reloop_note_staffing', line: 'noteの人件費・シフト対策の記事からSNS運用費のページを見ました。' }],
-    ['diagnosis-note-opening', { booking: 'reloop_note_opening', line: 'noteの開業前の投資回収の記事からSNS運用費のページを見ました。' }],
+    ['uptenpo-x', 'UP TENPOのX投稿からSNS運用費のページを見ました。'],
+    ['uptenpo-threads', '店舗サポートのThreads投稿からSNS運用費のページを見ました。'],
+    ['threads-pickup', 'Threadsの注文受付の投稿を見て、SNS運用費のページに進みました。'],
+    ['threads-reservation', 'Threadsの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。'],
+    ['x-reservation', 'Xの予約窓口の切替の投稿を見て、SNS運用費のページに進みました。'],
+    ['restaurant-diagnosis', '飲食店の経営診断からSNS運用費のページを見ました。'],
+    ['repeat-visit', '再来店の試算から、カッテニの案内を見ました。'],
+    ['diagnosis-uptenpo-x', 'UP TENPOのX投稿からSNS運用費のページを見ました。'],
+    ['diagnosis-uptenpo-threads', '店舗サポートのThreads投稿からSNS運用費のページを見ました。'],
+    ['diagnosis-note-reservation', 'noteの予約・空席対策の記事からSNS運用費のページを見ました。'],
+    ['diagnosis-note-staffing', 'noteの人件費・シフト対策の記事からSNS運用費のページを見ました。'],
+    ['diagnosis-note-opening', 'noteの開業前の投資回収の記事からSNS運用費のページを見ました。'],
   ]);
   const consultationSource = sourceEntries.length === 1 ? consultationSources.get(sourceEntries[0]) : undefined;
   if (consultationSource) {
-    const consultation = document.querySelector('#sns-cost-consultation');
-    const bookingUrl = new URL(consultation.href);
-    bookingUrl.searchParams.set('source', consultationSource.booking);
-    bookingUrl.searchParams.set('7ownr51lvm69x', `紹介者なし（${consultationSource.line.replace(/。$/, '')}）`);
-    consultation.href = bookingUrl.href;
-
-    for (const selector of ['#sns-line-consultation', '#sns-trial-line-consultation', '#sns-trial-payment-line']) {
+    for (const selector of ['#sns-line-consultation', '#sns-trial-payment-line']) {
       const lineConsultation = document.querySelector(selector);
       const lineUrl = new URL(lineConsultation.href);
       const message = decodeURIComponent(lineUrl.search.slice(1));
-      lineUrl.search = encodeURIComponent(`${consultationSource.line}\n${message}`);
+      lineUrl.search = encodeURIComponent(`${consultationSource}\n${message}`);
       lineConsultation.href = lineUrl.href;
     }
   }

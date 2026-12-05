@@ -127,11 +127,6 @@
   let configured = false;
   let viewed = false;
   const recordedActions = new Set();
-  const repeatValueBooking = page.pathname === '/reloop-lp/sns-cost.html' &&
-    selectedRoutes.length === 1 && selectedRoutes[0] === 'repeat-visit' && referringStorePath === repeatValuePage
-    ? document.getElementById('sns-cost-consultation')
-    : null;
-  const originalRepeatBooking = repeatValueBooking?.href;
   const orderLine = entry?.campaign === orderTimeCampaign ? document.getElementById('line-order-consult') : null;
   const orderLineNotice = orderLine && document.getElementById('order-line-source-note');
   const originalOrderLine = orderLine?.href;
@@ -196,20 +191,6 @@
     return { page_location: locationForAnalytics.href, page_referrer: referrer, page_title: document.title };
   }
 
-  function updateRepeatValueBooking() {
-    if (!originalRepeatBooking) return;
-    const attributed = allowed && new URL(pageData.page_location).searchParams.get('utm_campaign') === repeatValueCampaign;
-    if (!attributed) {
-      repeatValueBooking.href = originalRepeatBooking;
-      return;
-    }
-    const destination = new URL(originalRepeatBooking);
-    if (destination.origin + destination.pathname !== bookingUrl) return;
-    destination.searchParams.set('source', 'reloop_threads_repeat_value_20261213');
-    destination.searchParams.set('7ownr51lvm69x', '紹介者なし（店舗サポートのThreads「常連1人の売上試算」の案内から）');
-    repeatValueBooking.href = destination.href;
-  }
-
   function applyChoice(value) {
     allowed = value === 'yes';
     window[disableKey] = !allowed;
@@ -221,7 +202,6 @@
       orderLineNotice.hidden = !allowed;
     }
     if (!allowed) {
-      updateRepeatValueBooking();
       try { sessionStorage.removeItem(socialVisitKey); } catch {
         // No saved attribution can be used when storage is unavailable.
       }
@@ -229,7 +209,6 @@
       return;
     }
     pageData = collectPageData();
-    updateRepeatValueBooking();
     if (!configured) {
       tag('consent', 'default', denied);
       tag('consent', 'update', { ...denied, analytics_storage: 'granted' });
