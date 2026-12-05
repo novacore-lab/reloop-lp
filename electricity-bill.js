@@ -45,6 +45,7 @@
     result.hidden = false;
     status.textContent = `前の明細は1日 ${formattedBefore} kWh、今回の明細は1日 ${formattedCurrent} kWh。 ${assessment}`;
     memo.show(['電気代の比較メモ', beforeLine, currentLine, assessment, '次に確認する項目：' + guidance].join('\n'));
+    document.dispatchEvent(new Event('electricity-estimate-ready'));
   });
 
   form.hidden = false;

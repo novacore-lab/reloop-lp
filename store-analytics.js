@@ -72,6 +72,7 @@
   const plannedCampaigns = new Map([
     [orderTimeCampaign, { path: '/reloop-lp/store-cost.html', source: 'x', content: 'pickup_cost' }],
     [repeatValueCampaign, { path: repeatValuePage, source: 'threads', content: 'retention_customer_value' }],
+    ['uptenpo_electricity_daily_20261220', { path: '/reloop-lp/store-cost.html', source: 'threads', content: 'electricity_daily_usage' }],
   ]);
   const selectedRoutes = campaign.getAll('from');
   const campaignFields = ['utm_source', 'utm_medium', 'utm_campaign'];
@@ -255,7 +256,9 @@
     const eventName = lineEvents.get(link.id) ?? (link.hasAttribute('data-store-cost-line') ? 'store_cost_line_open' : undefined);
     if (!eventName) continue;
     link.addEventListener('click', () => {
-      if (allowed) recordAction(eventName);
+      if (!allowed) return;
+      recordAction(eventName);
+      if (link.id === 'line-electricity-consult') recordAction('store_electricity_line_open');
     });
   }
   for (const link of document.querySelectorAll(`a[data-store-line-qr][href="${costLineQrUrl}"]`)) {
@@ -302,6 +305,7 @@
     ['data-track-payment-cost', 'payment-cost-estimate-ready', 'store_payment_cost_estimate_complete'],
     ['data-track-payment-settlement', 'payment-settlement-ready', 'store_payment_settlement_complete'],
     ['data-track-order-estimate', 'store-order-estimate-ready', 'store_order_estimate_complete'],
+    ['data-track-electricity-estimate', 'electricity-estimate-ready', 'store_electricity_estimate_complete'],
     ['data-track-sns-estimate', 'store-sns-estimate-ready', 'store_sns_estimate_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;

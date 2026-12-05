@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
-  <script defer src="electricity-bill.js?v=20261205-daily-use"></script>
+  <script defer src="electricity-bill.js?v=20261205-electricity-measurement"></script>
   <script defer src="payment-cost.js?v=20261205-payment-memo"></script>
   <script defer src="order-cost.js?v=20261205-order-fee"></script>
-  <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
+  <script defer src="store-analytics.js?v=20261205-electricity-measurement"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
     html { scroll-behavior: auto; scroll-padding-top: 0; }
@@ -392,8 +392,8 @@
         <a data-store-line-qr="store-general" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
       </div>
     </section>
-    <section id="store-analytics" data-track-trial-copy data-track-payment-cost data-track-payment-settlement data-track-order-estimate hidden aria-label="アクセス計測の設定">
-      <p>許可すると、Google アナリティクスでページ閲覧、決済費・入金日・注文受付の試算完了、LINE相談・公式LINEのQRコード・予約案内・教材へのリンクのクリック、カッテニの無料体験リンクのクリック・コピーを集計します。相談文や試算に入力した値は送りません。</p>
+    <section id="store-analytics" data-track-trial-copy data-track-payment-cost data-track-payment-settlement data-track-order-estimate data-track-electricity-estimate hidden aria-label="アクセス計測の設定">
+      <p>許可すると、Google アナリティクスでページ閲覧、電気代・決済費・入金日・注文受付の試算完了、LINE相談・公式LINEのQRコード・予約案内・教材へのリンクのクリック、カッテニの無料体験リンクのクリック・コピーを集計します。相談文や試算に入力した値は送りません。</p>
       <button class="button outline small" type="button" data-analytics-choice="yes">計測を許可</button>
       <button class="button outline small" type="button" data-analytics-choice="no">計測を停止</button>
       <p id="store-analytics-status" role="status"></p>
