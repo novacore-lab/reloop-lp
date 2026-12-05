@@ -80,6 +80,7 @@
   const memo = window.createStoreConsultMemo?.('settlement');
   const fields = form.elements;
   const number = new Intl.NumberFormat('ja-JP');
+  const calendarDay = 86_400_000;
   const calendar = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short',
   });
@@ -94,16 +95,19 @@
     }
     const before = Math.max(0, fields.dueAmount.valueAsNumber - fields.available.valueAsNumber);
     const after = Math.max(0, before - fields.depositAmount.valueAsNumber);
-    const due = fields.due.value;
-    const deposit = fields.depositDate.value;
-    const dates = `支払日 ${calendar.format(new Date(due))}、振込予定日 ${calendar.format(new Date(deposit))}。`;
+    const due = fields.due.valueAsNumber;
+    const deposit = fields.depositDate.valueAsNumber;
+    const daysBetween = (deposit - due) / calendarDay;
+    const interval = daysBetween === 0 ? ''
+      : `（暦日で支払日の${number.format(Math.abs(daysBetween))}日${daysBetween < 0 ? '前' : '後'}）`;
+    const dates = `支払日 ${calendar.format(due)}、振込予定日 ${calendar.format(deposit)}${interval}。`;
     let result;
     if (before === 0) {
       result = '入力した条件では、入金前に使える額で支払えます。';
-    } else if (deposit < due) {
+    } else if (daysBetween < 0) {
       result = `予定どおり振り込まれれば、${shortage(after)}。\n支払いまでに振込が反映されなければ、${shortage(before)}。`;
-    } else if (deposit > due) {
-      result = `振込予定日は支払日のあとです。支払日に${shortage(before)}。`;
+    } else if (daysBetween > 0) {
+      result = `支払日に${shortage(before)}。`;
     } else if (after === before) {
       result = `振込と支払いは同じ日で、支払日に${shortage(before)}。`;
     } else {
