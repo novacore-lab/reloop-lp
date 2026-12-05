@@ -16,9 +16,20 @@
     const fee = rate => Math.round(sales * Math.round(rate * 100) / 10000);
     const current = fee(currentRate) + currentMonthly;
     const proposed = fee(newRate) + newMonthly;
-    const firstYearDifference = (proposed - current) * 12 + switching;
+    const monthlyDifference = proposed - current;
+    const firstYearDifference = monthlyDifference * 12 + switching;
     const effect = firstYearDifference === 0 ? '同額になる' : yen(Math.abs(firstYearDifference)) + (firstYearDifference < 0 ? '下がる' : '上がる');
-    output.textContent = `現在は月${yen(current)}、変更後は月${yen(proposed)}です。初年度は切替費用を含めて${effect}試算です。`;
+    const monthlyEffect = monthlyDifference === 0 ? '毎月の費用は同額です。'
+      : `毎月の費用は${yen(Math.abs(monthlyDifference))}${monthlyDifference < 0 ? '減ります' : '増えます'}。`;
+    const payback = monthlyDifference < 0 && switching > 0
+      ? `切替費用${yen(switching)}を回収できる目安は、同じ条件が続く場合の${number.format(Math.ceil(switching / -monthlyDifference))}か月目です。`
+      : '';
+    output.textContent = [
+      `現在は月${yen(current)}、変更後は月${yen(proposed)}です。`,
+      monthlyEffect,
+      `初年度は切替費用を含めて${effect}試算です。`,
+      payback,
+    ].filter(Boolean).join('\n');
     document.dispatchEvent(new Event('payment-cost-estimate-ready'));
   });
   form.addEventListener('input', () => { output.textContent = ''; });
