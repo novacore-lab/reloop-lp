@@ -66,6 +66,7 @@
     .holiday-draft textarea { display: block; margin-top: 6px; min-height: 12rem; resize: vertical; background: #fcfdfc; line-height: 1.62; }
     .holiday-hint { margin: 4px 0 8px; font-size: 14px; }
     .holiday-result-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; }
+    .holiday-result-actions a:not(.button), .holiday-offer .katteni-offer-actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
     .holiday-result-offer { display: grid; gap: 8px; margin-top: 16px; padding: 14px; border: 1px solid #d9e6dc; border-radius: 12px; background: #f4f9f5; }
     .holiday-result-offer h4 { font-size: 16px; }
     .holiday-result-offer p { font-size: 14px; color: #425d50; }
@@ -166,7 +167,11 @@
             <aside class="holiday-result-offer" aria-labelledby="holiday-result-offer-title">
               <h4 id="holiday-result-offer-title">【PR】カッテニで告知を予約する</h4>
               <p>初めての方は紹介リンクからのWeb申込みで14日間無料です。カード登録が必要で、体験期間内に解約しない場合は料金が自動で請求されます。</p>
-              <div class="holiday-result-actions"><a class="button outline" id="holiday-result-trial" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">Webで14日間の無料体験を始める</a><a href="#holiday-trial">無料体験の登録案内を見る</a></div>
+              <div class="holiday-result-actions">
+                <a class="button outline" id="holiday-result-trial" href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">Webで14日間の無料体験を始める</a>
+                <a href="katteni-trial.html#trial-apply">無料体験の登録手順</a>
+                <a href="katteni-trial.html#trial-cancel">Webの解約手順</a>
+              </div>
               <details data-katteni-browser-entry>
                 <summary>XやThreadsの画面からSafari・Chromeで開くには</summary>
                 <p>紹介リンクをコピーしてSafariやChromeのアドレス欄に貼り付けます。カード登録前に「14日間無料」を確認してください。申込み後はアプリでも同じアカウントを使えます。</p>
@@ -212,7 +217,8 @@
       <div class="katteni-offer-actions">
         <a class="button" id="holiday-guide-trial" data-katteni-trial href="https://katteni-app.com/partner/guide/code?code=QNTEJW7R33" rel="sponsored nofollow">14日間の無料体験へ</a>
         <a href="sns-cost.html#trial-schedule">SNS連携と予約投稿の手順</a>
-        <a href="sns-cost.html#trial-start">登録・解約の手順</a>
+        <a href="katteni-trial.html#trial-apply">無料体験の登録手順</a>
+        <a href="katteni-trial.html#trial-cancel">Webの解約手順</a>
       </div>
       <details data-katteni-browser-entry>
         <summary>SNSアプリの中で登録画面が開かないとき</summary>
