@@ -11,7 +11,7 @@
   <meta property="og:description" content="掲載料と応募対応の時間、面接につながった件数を並べて、次の募集方法を考えます。">
   <meta property="og:url" content="https://novacore-lab.github.io/reloop-lp/recruit-cost.html">
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
-  <script defer src="recruit-cost.js?v=20261204-recruit-metrics"></script>
+  <script defer src="recruit-cost.js?v=20261205-recruit-staff-time"></script>
   <script defer src="store-analytics.js?v=20261204-recruit-metrics"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
@@ -25,9 +25,13 @@
     .recruit-example { margin-block: 12px; padding: 14px; background: var(--mint); border-radius: 8px; }
     .recruit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin-block: 16px; }
     .recruit-fields label { display: grid; gap: 4px; font-weight: 600; }
-    .recruit-fields input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; font: inherit; }
+    .recruit-fields input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; font: inherit; font-size: 16px; }
     .recruit-fields input:focus-visible, #recruit-calculator button:focus-visible { outline: 3px solid #b56b1d; outline-offset: 3px; }
     #recruit-result { margin-block: 12px; font-weight: 700; }
+    .recruit-staff-fields, .recruit-staff-result { margin-block: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #f5faf6; }
+    .recruit-staff-fields summary { min-height: 44px; padding-block: 8px; font-weight: 700; cursor: pointer; }
+    .recruit-staff-result h3 { margin-block-end: 6px; font-size: 1rem; }
+    .recruit-staff-result p + p { margin-block-start: 5px; }
     .recruit-contact .button { margin-top: 12px; }
     #store-analytics { margin-top: 24px; font-size: .875rem; }
     #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
@@ -39,7 +43,7 @@
       <a href="./">UP TENPOの店舗支援</a>
       <h1>飲食店の求人費を見直す</h1>
       <p>次の求人を出す前に、前回の費用と、面接につながった件数を並べてみましょう。掲載料だけでは見えにくい応募対応の手間も確認します。</p>
-      <p><a href="#consult">求人費の見直しをLINEで相談する</a></p>
+      <p><a href="#examples">掲載費と作業時間を試算する</a> · <a href="#consult">求人費の見直しをLINEで相談する</a></p>
     </div>
   </header>
   <main class="recruit-guide recruit-wrap">
@@ -61,18 +65,33 @@
       </ul>
     </section>
     <section aria-labelledby="examples">
-      <h2 id="examples">面接1件にかかった費用を比べる</h2>
+      <h2 id="examples" tabindex="-1">面接1件にかかった費用を比べる</h2>
       <p class="recruit-example">仮例。掲載料が19,800円で面接が3件なら、掲載料は1件あたり6,600円です。同じ掲載料で面接が1件なら19,800円です。</p>
       <form id="recruit-calculator">
-        <p>同じ求人の掲載期間の数字を入れてください。費用は税込か税抜にそろえ、同じ人との面接が複数回あっても1人として数えます。店内の応募対応や面接の人件費はこの試算に含めません。</p>
+        <p>同じ求人の掲載期間の数字を入れてください。費用は税込か税抜にそろえ、同じ人との面接が複数回あっても1人として数えます。</p>
         <div class="recruit-fields">
           <label>掲載料（円）<input id="recruit-ad-cost" type="number" min="0" max="100000000" step="1" value="19800" required></label>
           <label>スカウトなどの追加費用（円）<input id="recruit-extra-cost" type="number" min="0" max="100000000" step="1" value="0" required></label>
           <label>応募した人数<input id="recruit-applicants" type="number" min="0" max="1000000" step="1" value="6" required></label>
           <label>面接を実施した人数<input id="recruit-interviewed" type="number" min="0" max="1000000" step="1" value="3" required></label>
         </div>
+        <details class="recruit-staff-fields" id="recruit-staff-fields">
+          <summary>応募対応・面接の作業時間も含める</summary>
+          <p id="recruit-staff-help">同じ募集について、応募者への連絡、日程調整、面接にかかった時間を担当者全員分足します。採用後の給与や研修費は別に見積もってください。</p>
+          <div class="recruit-fields" aria-describedby="recruit-staff-help">
+            <label>応募対応・面接の合計時間（分）<input id="recruit-staff-minutes" type="number" min="0" max="1000000" step="1" inputmode="numeric"></label>
+            <label>作業1時間あたりの費用（円）<input id="recruit-staff-hourly" type="number" min="0" max="100000" step="1" inputmode="numeric"></label>
+          </div>
+        </details>
         <button class="button outline" type="submit" disabled>応募・面接1人あたりの費用を計算する</button>
-        <p id="recruit-result" role="status" aria-atomic="true"></p>
+        <div role="status" aria-atomic="true">
+          <p id="recruit-result"></p>
+          <div class="recruit-staff-result" id="recruit-staff-result" hidden>
+            <h3>店内の作業時間を含めた費用</h3>
+            <p id="recruit-staff-total"></p>
+            <p id="recruit-staff-per-person"></p>
+          </div>
+        </div>
       </form>
       <p>掲載期間と募集職種が近い回で比べれば、どこを変えるべきか見えやすくなります。面接が0件のときは費用と件数をそのまま残し、次の募集では求人文や応募後の連絡など、見直す点を一つ決めてください。</p>
     </section>

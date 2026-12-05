@@ -1,14 +1,21 @@
 (() => {
   const form = document.querySelector('#recruit-calculator');
   const output = form.querySelector('#recruit-result');
+  const staffFields = form.querySelector('#recruit-staff-fields');
+  const staffMinutes = form.querySelector('#recruit-staff-minutes');
+  const staffHourly = form.querySelector('#recruit-staff-hourly');
+  const staffResult = form.querySelector('#recruit-staff-result');
   const fields = ['ad-cost', 'extra-cost', 'applicants', 'interviewed']
     .map(name => form.querySelector('#recruit-' + name));
   const number = new Intl.NumberFormat('ja-JP');
   const percent = new Intl.NumberFormat('ja-JP', { style: 'percent', maximumFractionDigits: 1 });
   const yen = amount => `${number.format(Math.round(amount))}円`;
 
+  staffFields?.addEventListener('invalid', () => { staffFields.open = true; }, true);
+
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (staffResult) staffResult.hidden = true;
     if (!form.checkValidity()) {
       output.textContent = '金額と人数は0以上の整数で入力してください。';
       return;
@@ -16,6 +23,14 @@
     const [adCost, extraCost, applicants, interviewed] = fields.map(field => field.valueAsNumber);
     if (interviewed > applicants) {
       output.textContent = '同じ求人について、応募した人数と面接を実施した人数を確認してください。';
+      return;
+    }
+
+    const includesStaff = staffFields && (staffMinutes.value !== '' || staffHourly.value !== '');
+    if (includesStaff && (!Number.isFinite(staffMinutes.valueAsNumber) || !Number.isFinite(staffHourly.valueAsNumber))) {
+      staffFields.open = true;
+      output.textContent = '作業時間も比較するときは、合計時間と1時間あたりの費用を両方入力してください。';
+      (staffMinutes.value === '' ? staffMinutes : staffHourly).focus();
       return;
     }
 
@@ -29,9 +44,22 @@
     }
     if (interviewed > 0) lines.push(`面接1人あたり${yen(total / interviewed)}。`);
     output.textContent = lines.join(' ');
+    if (includesStaff && staffResult) {
+      const workCost = staffMinutes.valueAsNumber * staffHourly.valueAsNumber / 60;
+      const combined = total + workCost;
+      staffResult.querySelector('#recruit-staff-total').textContent = `店内作業${number.format(staffMinutes.valueAsNumber)}分の費用換算は${yen(workCost)}。掲載料・追加費用と合わせて${yen(combined)}。`;
+      const unitCosts = [];
+      if (applicants > 0) unitCosts.push(`応募1人あたり${yen(combined / applicants)}。`);
+      if (interviewed > 0) unitCosts.push(`面接1人あたり${yen(combined / interviewed)}。`);
+      staffResult.querySelector('#recruit-staff-per-person').textContent = unitCosts.join(' ');
+      staffResult.hidden = false;
+    }
     document.dispatchEvent(new Event('recruit-estimate-ready'));
   });
 
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', () => {
+    output.textContent = '';
+    if (staffResult) staffResult.hidden = true;
+  });
   form.querySelector('button[type="submit"]').disabled = false;
 })();
