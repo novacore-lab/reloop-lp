@@ -22,7 +22,7 @@
   <script defer src="store-analytics.js?v=20261205-cost-consultations"></script>
   <script defer src="katteni-browser-entry.js?v=20261205-manual-trial-link"></script>
   <style>
-    html { scroll-padding-top: 0; }
+    html { scroll-behavior: auto; scroll-padding-top: 0; }
     .store-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
     .store-hero { background: var(--mint); padding-block: clamp(1.8rem, 5vw, 3.5rem); }
     .store-hero h1 { margin-block: .6rem; font-size: clamp(1.55rem, 5vw, 2.4rem); line-height: 1.4; }
@@ -39,6 +39,9 @@
     .cost-topic-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block-start: .8rem; }
     .cost-topic-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
     .store-guide [id] { scroll-margin-top: 1rem; }
+    .store-line-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-block-start: .8rem; }
+    .store-guide .store-line-actions .button { margin-block-start: 0; }
+    .store-line-actions a { display: inline-flex; align-items: center; min-height: 44px; }
     .store-trial-offer { margin-block: .95rem 1.25rem; padding: clamp(.9rem, 3vw, 1.4rem); background: #f5faf6; }
     .store-trial-offer .katteni-offer-actions { align-items: center; gap: .45rem 1rem; margin-block: .9rem .5rem; }
     .store-trial-offer .katteni-offer-actions .button { margin: 0; }
@@ -77,10 +80,15 @@
       <a href="./">UP TENPOの店舗支援</a>
       <h1>飲食店のコスト削減、どこから始める？</h1>
       <p>電気、通信、求人、予約、SNS。毎月の支払いを並べると、今月手を付ける費用が見えてきます。</p>
-      <p><a class="button" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E8%B2%BB%E7%94%A8%EF%BC%9A">公式LINEでコスト削減を相談する</a></p>
-      <p><a href="https://page.line.me/701coecn">LINEトークが開かない場合は、公式プロフィールへ</a></p>
+      <div class="store-line-actions">
+        <a class="button" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E8%B2%BB%E7%94%A8%EF%BC%9A">公式LINEでコスト削減を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
       <nav class="cost-topic-links" aria-label="見直す費用">
         <a href="#sort">毎月の固定費</a>
+        <a href="#reservation-migration">予約窓口の切替</a>
+        <a href="#payment-cost">決済手数料</a>
+        <a href="#payment-settlement">売上の入金日</a>
         <a href="#order-cost">注文受付の費用</a>
         <a href="#sns-promotions">SNS・販促費</a>
       </nav>
@@ -88,7 +96,7 @@
   </header>
   <main class="store-wrap store-guide">
     <section aria-labelledby="sort">
-      <h2 id="sort">直近3か月の明細を、項目ごとに分ける</h2>
+      <h2 id="sort" tabindex="-1">直近3か月の明細を、項目ごとに分ける</h2>
       <p>毎月決まって出る料金と、利用量や売上で変わる料金を分けます。電気代なら基本料金と使用量で変わる分です。契約更新月と解約・切替費用も書き添えます。</p>
       <dl>
         <dt>食材費・人件費・家賃</dt><dd>同じ月の売上と各費用を入れて、売上に占める割合を確認できます。 <a href="https://novacore-lab.github.io/restaurant-diagnosis/?from=store-cost">店舗の無料経営診断を使う</a></dd>
@@ -98,7 +106,7 @@
         <dt>求人・採用</dt><dd>掲載料に加え、応募対応や面接の時間を確認します。 <a href="recruit-cost.html">求人費の比べ方</a></dd>
         <dt>外国語メニュー</dt><dd>制作を頼む費用と、料理や価格を入れ替える費用を分けます。 <a href="#menu-language-cost">外国語メニューの年間費用を比べる</a></dd>
         <dt>ホームページ</dt><dd>初期費用・月額・解約後の公開条件を並べます。 <a href="#website-monthly">月額制作の支払総額を確認する</a></dd>
-        <dt id="sns-promotions">SNS・販促</dt>
+        <dt id="sns-promotions" tabindex="-1">SNS・販促</dt>
         <dd>
           <p>外注費やアプリ代、撮影・編集・投稿確認に使った時間を書き出します。 <a href="sns-cost.html#cost-calculator">SNS運用費を試算する（PRを含む）</a> · <a href="holiday-hours.html?from=holiday-store-cost#holiday-maker-title">年末年始の告知文を作る（無料）</a></p>
           <aside class="katteni-offer store-trial-offer" aria-labelledby="store-trial-title">
@@ -151,11 +159,13 @@
       <p class="store-example">初回10,000円、月額0円、変更1回1,500円で年4回なら、初年度は16,000円です。金額は見積もりを比べるための例です。</p>
       <p>原材料やアレルギーの情報は、厨房の担当者が実際の材料と調理器具の共用状況を確認してください。価格を変えたら、紙とスマートフォンの両方で新しい表示を確認します。 <a href="https://www.maff.go.jp/j/shokusan/gaisyoku/inbound29.html">農林水産省の飲食事業者向けガイド</a> · <a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/efforts/">消費者庁の外食・中食向け資料</a></p>
       <p id="menu-language-consult-help">LINEに相談の下書きが入ります。希望する言語、品数、紙・QRなどの形式、変更頻度のうち、分かる項目を記入してから送信してください。</p>
-      <a class="button" id="line-menu-language-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E5%A4%96%E5%9B%BD%E8%AA%9E%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%AE%E8%B2%BB%E7%94%A8%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E5%B8%8C%E6%9C%9B%E3%81%99%E3%82%8B%E8%A8%80%E8%AA%9E%EF%BC%9A%0A%E3%81%8A%E3%81%8A%E3%82%88%E3%81%9D%E3%81%AE%E5%93%81%E6%95%B0%EF%BC%9A%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84%E5%BD%A2%E5%BC%8F%EF%BC%88%E7%B4%99%E3%83%BBQR%E3%81%AA%E3%81%A9%EF%BC%89%EF%BC%9A%0A%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B%E9%A0%BB%E5%BA%A6%EF%BC%9A" aria-describedby="menu-language-consult-help">LINEで外国語メニューの費用を相談する</a>
-      <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
+      <div class="store-line-actions">
+        <a class="button" id="line-menu-language-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E5%A4%96%E5%9B%BD%E8%AA%9E%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%AE%E8%B2%BB%E7%94%A8%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E5%B8%8C%E6%9C%9B%E3%81%99%E3%82%8B%E8%A8%80%E8%AA%9E%EF%BC%9A%0A%E3%81%8A%E3%81%8A%E3%82%88%E3%81%9D%E3%81%AE%E5%93%81%E6%95%B0%EF%BC%9A%0A%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84%E5%BD%A2%E5%BC%8F%EF%BC%88%E7%B4%99%E3%83%BBQR%E3%81%AA%E3%81%A9%EF%BC%89%EF%BC%9A%0A%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B%E9%A0%BB%E5%BA%A6%EF%BC%9A" aria-describedby="menu-language-consult-help">LINEで外国語メニューの費用を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section aria-labelledby="reservation-migration">
-      <h2 id="reservation-migration">Yahoo!リザベーションマネージャーの終了前に、予約窓口を見直す</h2>
+      <h2 id="reservation-migration" tabindex="-1">Yahoo!リザベーションマネージャーの終了前に、予約窓口を見直す</h2>
       <p>Yahoo!リザベーションマネージャーは2026年11月30日に新規申込みを終了しました。既存店舗の新規予約受付と来店の最終日は2027年2月28日、サービス提供終了は2027年3月31日です。 <a href="https://reservation.yahoo.co.jp/business/">Yahoo! JAPANの終了案内</a></p>
       <ol>
         <li>旧予約リンクを置いた場所をメモします。ホームページ、SNSのプロフィール、公式LINEのメニュー、店頭QRなどを見ます。</li>
@@ -190,12 +200,14 @@
           <a class="button" href="https://brain-market.com/u/masahico/a/bykDO2cjMgoTZsNWa0JXY?from=b2cjM1YjMgojclNXd" rel="sponsored nofollow" data-motion-wordpress-material>Brainで記事移行教材の条件を見る（PR）</a>
         </article>
       </div>
-      <p>公式LINEに相談文が入ります。今の受付方法と、切り替えたい入口や確認できなかった通知を、分かる範囲で添えてください。</p>
-      <a class="button" id="line-reservation-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E4%BA%88%E7%B4%84%E7%AA%93%E5%8F%A3%E3%81%AE%E7%A7%BB%E8%A1%8C%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%E4%BB%8A%E3%81%AE%E5%8F%97%E4%BB%98%E6%96%B9%E6%B3%95%EF%BC%9A">LINEで予約窓口の切替を相談する</a>
-      <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
+      <p>スマホのLINEを開くと相談文が入ります。今の受付方法と、切り替えたい入口や確認できなかった通知を、分かる範囲で添えてください。</p>
+      <div class="store-line-actions">
+        <a class="button" id="line-reservation-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E4%BA%88%E7%B4%84%E7%AA%93%E5%8F%A3%E3%81%AE%E7%A7%BB%E8%A1%8C%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%E4%BB%8A%E3%81%AE%E5%8F%97%E4%BB%98%E6%96%B9%E6%B3%95%EF%BC%9A">LINEで予約窓口の切替を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section aria-labelledby="payment-cost">
-      <h2 id="payment-cost">キャッシュレス決済費を、1年分で試算する</h2>
+      <h2 id="payment-cost" tabindex="-1">キャッシュレス決済費を、1年分で試算する</h2>
       <p>月のキャッシュレス決済額と、現在・切替後の手数料率や月額費用を入れます。入力欄の数字は一例です。</p>
       <form id="payment-cost-form">
         <div class="cost-fields">
@@ -213,11 +225,13 @@
       <p>カードやQRなどで料率が違う場合、決済方法ごとの売上と手数料を確認してください。今の平均料率の目安は、明細の決済手数料合計をキャッシュレス決済額で割って100を掛けて求めます。試算では同じ売上が12か月続くと仮定し、入金の間隔や手数料の細かい端数は個別に確認します。</p>
       <p>見積もりを確認する際の公式料金表。 <a href="https://stores.fun/payments/pricing">STORES 決済</a> · <a href="https://squareup.com/jp/ja/payments/our-fees">Square</a></p>
       <p>相談文を入れた状態でLINEのトークが開きます。内容を確認して送信してください。</p>
-      <a class="button" id="line-payment-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%BA%E6%B8%88%E8%B2%BB%E3%81%AE%E8%A9%A6%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%B2%BB%E7%94%A8%E3%81%AE%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで決済費を相談する</a>
-      <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
+      <div class="store-line-actions">
+        <a class="button" id="line-payment-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%BA%E6%B8%88%E8%B2%BB%E3%81%AE%E8%A9%A6%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%B2%BB%E7%94%A8%E3%81%AE%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで決済費を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section aria-labelledby="payment-settlement">
-      <h2 id="payment-settlement">カード売上の入金は、仕入れの支払いに間に合う？</h2>
+      <h2 id="payment-settlement" tabindex="-1">カード売上の入金は、仕入れの支払いに間に合う？</h2>
       <p>たとえば、金曜の売上を月曜の仕入れに充てる場合です。決済会社の管理画面で振込予定日と手数料を引いた入金予定額を調べ、次の支払いと比べます。</p>
       <form id="payment-settlement-form">
         <div class="cost-fields">
@@ -233,11 +247,13 @@
       </form>
       <p>振込と支払いが同じ日なら、振込の反映時刻と支払期限の時刻まで確認します。休日を挟む週は、各社のカレンダーや振込一覧に出ている日付を使ってください。 <a href="https://squareup.com/help/jp/ja/article/3807-deposit-options-with-square">Squareの振込日</a> · <a href="https://faq.airpayment.jp/hc/ja/articles/219379377">Airペイの振込日</a></p>
       <p>LINEで相談する場合は、表示された文を確認して送信してください。試算に入力した金額は自動で入りません。</p>
-      <a class="button" id="line-settlement-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%BA%E6%B8%88%E3%81%AE%E6%8C%AF%E8%BE%BC%E6%97%A5%E3%81%A8%E6%94%AF%E6%89%95%E6%97%A5%E3%81%AE%E8%A9%A6%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E6%B1%BA%E6%B8%88%E8%B2%BB%E3%81%A8%E5%85%A5%E9%87%91%E3%81%AE%E3%82%BF%E3%82%A4%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで決済費と入金日を相談する</a>
-      <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
+      <div class="store-line-actions">
+        <a class="button" id="line-settlement-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%BA%E6%B8%88%E3%81%AE%E6%8C%AF%E8%BE%BC%E6%97%A5%E3%81%A8%E6%94%AF%E6%89%95%E6%97%A5%E3%81%AE%E8%A9%A6%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E6%B1%BA%E6%B8%88%E8%B2%BB%E3%81%A8%E5%85%A5%E9%87%91%E3%81%AE%E3%82%BF%E3%82%A4%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで決済費と入金日を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section aria-labelledby="order-cost">
-      <h2 id="order-cost">テイクアウトの注文を受ける費用を比べる</h2>
+      <h2 id="order-cost" tabindex="-1">テイクアウトの注文を受ける費用を比べる</h2>
       <p>電話やメッセージで注文を受けているお店は、まず1週間、注文の確認・転記・日時変更にかかった時間を記録します。注文を受け損ねた件数も、分かる範囲で別に数えておきます。</p>
       <p>注文システムを検討するなら、月額に決済手数料と、店に残る作業の費用を加えます。導入費や端末代がかかる場合は初年度に含めます。</p>
       <form id="order-cost-form">
@@ -274,16 +290,20 @@
       </details>
       <p>支払額には月額料・手数料を含め、初年度は導入費も加えます。作業時間込みの費用差には、受付時間を入力した1時間あたりの費用で換算した額を加えます。初年度は同じ条件が12か月続く場合の試算です。</p>
       <p>忙しい時間帯に試すなら、売り切れの表示、受け取れる時刻、厨房へ注文が届くかを優先して確認します。集客も担う予約・配達サービスを使っている場合は、そこから入る新規注文の価値も合わせて考えてください。</p>
-      <p>LINEに「注文受付」の相談文が入ります。今の受付方法と、分かる範囲で月の注文件数を書き足してから送信してください。</p>
+      <p>スマホのLINEを開くと「注文受付」の相談文が入ります。今の受付方法と、分かる範囲で月の注文件数を書き足してください。</p>
       <p id="order-line-source-note" hidden>相談文に、Xの投稿から試算を開いたことが入ります。送信前に編集できます。</p>
-      <a class="button" id="line-order-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B3%A8%E6%96%87%E5%8F%97%E4%BB%98%E3%81%AE%E8%B2%BB%E7%94%A8%E6%AF%94%E8%BC%83%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E4%BB%8A%E3%81%AE%E5%8F%97%E4%BB%98%E6%96%B9%E6%B3%95%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで注文受付の費用を相談する</a>
-      <p><a href="https://page.line.me/701coecn">トークが開かない場合は、公式LINEのプロフィールへ</a></p>
+      <div class="store-line-actions">
+        <a class="button" id="line-order-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B3%A8%E6%96%87%E5%8F%97%E4%BB%98%E3%81%AE%E8%B2%BB%E7%94%A8%E6%AF%94%E8%BC%83%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E4%BB%8A%E3%81%AE%E5%8F%97%E4%BB%98%E6%96%B9%E6%B3%95%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで注文受付の費用を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section id="line-consult" aria-labelledby="line-consult-title">
       <h2 id="line-consult-title">見直したい費用をLINEで相談する</h2>
       <p>気になる費用を一つ、LINEに表示される相談文に書き足して送ってください。月額の目安が分かれば一緒にお知らせください。</p>
-      <a class="button" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E8%B2%BB%E7%94%A8%EF%BC%9A">公式LINEでコスト削減を相談する</a>
-      <p><a href="https://page.line.me/701coecn">LINEトークが開かない場合は、公式プロフィールへ</a></p>
+      <div class="store-line-actions">
+        <a class="button" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E8%B2%BB%E7%94%A8%EF%BC%9A">公式LINEでコスト削減を相談する</a>
+        <a href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section id="store-analytics" data-track-trial-copy data-track-payment-cost data-track-payment-settlement data-track-order-estimate hidden aria-label="アクセス計測の設定">
       <p>許可すると、Google アナリティクスでページ閲覧、決済費・入金日・注文受付の試算完了、LINE相談・予約案内・教材へのリンクのクリック、カッテニの無料体験リンクのクリック・コピーを集計します。相談文や試算に入力した値は送りません。</p>
