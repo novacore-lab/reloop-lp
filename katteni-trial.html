@@ -66,7 +66,7 @@
     .trial-start .katteni-offer-actions { align-items: center; gap: 5px 14px; margin: 12px 0 4px; }
     #trial-quick-start { min-height: 48px; background: #165b43; border-color: #165b43; box-shadow: none; }
     #trial-quick-start:hover { background: #124633; }
-    .trial-plans a, .trial-help a, a.trial-cancel-link { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
+    .trial-plans a, .trial-help a, .trial-account-links a, a.trial-cancel-link { display: inline-flex; align-items: center; min-height: 44px; color: #165b43; }
     a.trial-cancel-link { font-size: .9rem; font-weight: 650; }
     .trial-cancel { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dce7d9; }
     .trial-wrap p.trial-plans { margin: 0; }
@@ -78,6 +78,8 @@
     .trial-help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid #dce7d9; list-style: none; }
     .trial-help li + li { margin-top: 0; }
     .trial-help a { padding-block: 3px; font-size: .9rem; font-weight: 650; }
+    .trial-account-options { padding-inline-start: 1.35rem; }
+    .trial-account-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
     .trial-practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; margin-block: 12px; }
     .trial-practice-actions a { display: inline-flex; align-items: center; min-height: 44px; }
     .trial-practice-actions .button { background: #165b43; border-color: #165b43; box-shadow: none; }
@@ -176,11 +178,15 @@
               <p role="status"></p>
             </div>
           </li>
-          <li>「14日間無料」と表示され、体験後の料金と支払い周期を確認できたら、カード登録へ進みます。7日間のままなら、申し込みを確定する前に<a href="https://katteni-app.com/faq">カッテニ公式の紹介コード案内</a>を確認してください。</li>
+          <li>「14日間無料」と表示され、体験後の料金と支払い周期を確認できたら、カード登録へ進みます。7日間のままなら、申込みを確定する前に<a href="https://katteni-app.com/contact">カッテニ公式に問い合わせる</a>か、<a href="https://katteni-app.com/faq">公式FAQの紹介コード案内</a>を確認してください。</li>
         </ol>
-        <h3 id="trial-existing">アプリでアカウントだけ作った場合</h3>
-        <p>まだ体験や有料プランを始めていなければ、<a href="#trial-apply">上の紹介ガイド</a>をSafariやChromeで開き、アプリで登録したメールアドレスまたはGoogleアカウントでログインします。プランを選ぶ画面でコードと「14日間無料」を確認します。</p>
-        <p>すでに体験・課金が始まっている場合は紹介コードを追加できません。お申し込みに使ったWeb版・App Store・Google Playでご契約を確認してください。 <a href="https://katteni-app.com/faq">公式の紹介コードと契約確認の案内</a></p>
+        <h3 id="trial-existing" tabindex="-1">アプリで先に登録した場合</h3>
+        <ul class="trial-account-options">
+          <li><strong>メールアドレス・Googleで登録した方。</strong> 体験や有料プランを始めていなければ、<a href="#trial-apply">紹介ガイド</a>をSafariやChromeで開き、登録に使った方法でログインします。プランを選ぶ画面で紹介コードと「14日間無料」を確認します。</li>
+          <li><strong>「Appleでサインイン」を使った方。</strong> 同じアカウントでWeb版に入れない場合は、申込み前にカッテニアプリの「設定」→「情報・その他」から、同じアカウントで使う方法を運営元に確認してください。</li>
+          <li><strong>すでに体験中・契約中の方。</strong> 紹介コードは追加できません。申込みに使ったWeb版・App Store・Google Playで現在の契約を確認してください。</li>
+        </ul>
+        <p class="trial-account-links"><a href="https://katteni-app.com/contact">カッテニ公式のお問い合わせ</a> <a href="https://katteni-app.com/faq">登録方法と契約確認の公式FAQ</a></p>
       </section>
       <section aria-labelledby="trial-channels">
         <h2 id="trial-channels">お店が使うSNSで、まず1回試す</h2>
