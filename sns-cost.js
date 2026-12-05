@@ -7,6 +7,7 @@
   const monthlyCreations = form.querySelector('#creations-per-month');
   const monthlyRemakes = form.querySelector('#remakes-per-month');
   const monthlyPosts = form.querySelector('#posts-per-month');
+  const monthlyStyles = form.querySelector('#styles-per-month');
   const minutesBefore = form.querySelector('#minutes-before');
   const minutesAfter = form.querySelector('#minutes-after');
   const hourlyCost = form.querySelector('#hourly-cost');
@@ -27,6 +28,7 @@
   const calculatorLine = form.querySelector('#sns-calculator-line-consultation');
   const costLine = document.querySelector('#sns-line-consultation');
   const ticketPrice = Number(form.dataset.ticketPrice);
+  const styleTicketPrice = Number(form.dataset.styleTicketPrice ?? 0);
   const prepaidMonths = 11;
   const planButtons = [...document.querySelectorAll('[data-plan-fee]')];
   let selectedPlan = toolFee.value === toolFee.defaultValue
@@ -56,14 +58,30 @@
   function planCost(plan) {
     const creations = monthlyCreations.valueAsNumber + monthlyRemakes.valueAsNumber;
     const tickets = Math.max(0, creations - Number(plan.planCapacity));
+    const styleTickets = Math.max(0, Number(monthlyStyles?.value ?? 0) - Number(plan.planStyleCapacity ?? 0));
     const monthlyBase = Number(plan.planFee);
-    const ticketCost = tickets * ticketPrice;
+    const ticketCost = tickets * ticketPrice + styleTickets * styleTicketPrice;
     return {
       plan,
       tickets,
+      styleTickets,
       fee: monthlyBase + ticketCost,
       annualFee: monthlyBase * prepaidMonths + ticketCost * 12,
     };
+  }
+
+  function addOnNote({ tickets, styleTickets }) {
+    const extras = [];
+    if (tickets) extras.push(`追加チケット${format.format(tickets)}本`);
+    if (styleTickets) extras.push(`スタイル登録の追加${format.format(styleTickets)}回分`);
+    return extras.length ? `（${extras.join('、')}込み）` : '';
+  }
+
+  function planComparisonInputs() {
+    const inputs = ['制作本数'];
+    if (monthlyPosts.value !== '') inputs.push('投稿回数');
+    if (Number(monthlyStyles?.value) > 0) inputs.push('スタイル登録回数');
+    return inputs.join(inputs.length > 2 ? '・' : 'と');
   }
 
   function eligiblePlans() {
@@ -84,14 +102,12 @@
     }
     if (!postLimitNotice() && lowest.fee >= current.fee) return;
     alternativePlan = lowest.plan;
-    const scope = monthlyPosts.value === '' ? '制作本数で比べると' : '制作本数と投稿回数で比べると';
-    const tickets = lowest.tickets ? `（追加チケット${format.format(lowest.tickets)}本込み）` : '';
-    alternative.textContent = `${scope}、掲載中の月払いでは${lowest.plan.planName}プランが最も安く、税込月${format.format(lowest.fee)}円${tickets}です。`;
+    alternative.textContent = `${planComparisonInputs()}で比べると、掲載中の月払いでは${lowest.plan.planName}プランが最も安く、税込月${format.format(lowest.fee)}円${addOnNote(lowest)}です。`;
     applyAlternative.textContent = `${lowest.plan.planName}プランで試算する`;
     applyAlternative.hidden = false;
   }
 
-  function showPlanBilling({ plan, tickets, fee, annualFee }, options) {
+  function showPlanBilling({ plan, fee, annualFee }, options) {
     if (!calculatorBilling) return;
     const monthlyBase = Number(plan.planFee);
     const twelvePayments = fee * 12;
@@ -107,8 +123,8 @@
       const annualDifference = format.format(twelvePayments - annualFee);
       billingDifference.textContent = `年払いは月払いより初回の基本料が${upfrontDifference}円多く、同じ条件で12か月利用した場合の支払総額は${annualDifference}円少なくなる試算です。`;
     }
-    billingTickets.hidden = tickets === 0;
-    billingTickets.textContent = tickets > 0
+    billingTickets.hidden = extra === 0;
+    billingTickets.textContent = extra > 0
       ? `追加チケット代は月払い・年払いとも基本料と別です。1年の合計には年間${format.format(extra)}円の追加チケット代を含めています。`
       : '';
     const annualAlternative = form.querySelector('#calculator-annual-alternative');
@@ -116,9 +132,8 @@
       const lowest = options.reduce((best, option) => option.annualFee < best.annualFee ? option : best, { plan, annualFee });
       const savesOnAnnual = lowest.annualFee < annualFee;
       annualAlternative.hidden = !savesOnAnnual;
-      const scope = monthlyPosts.value === '' ? '制作本数が同じなら' : '制作本数と投稿回数が同じなら';
       annualAlternative.textContent = savesOnAnnual
-        ? `${scope}、年払いでの1年間の支払額は${lowest.plan.planName}プランが税込${format.format(lowest.annualFee)}円で、表示中のプランより${format.format(annualFee - lowest.annualFee)}円少ない試算です。`
+        ? `${planComparisonInputs()}が同じなら、年払いでの1年間の支払額は${lowest.plan.planName}プランが税込${format.format(lowest.annualFee)}円で、表示中のプランより${format.format(annualFee - lowest.annualFee)}円少ない試算です。`
         : '';
     }
     calculatorBilling.hidden = false;
@@ -132,6 +147,7 @@
       `比較した料金は税込で月${format.format(toolFee.valueAsNumber)}円です。`,
       `月に動画・画像を${format.format(monthlyCreations.valueAsNumber)}件作り、作り直しは${format.format(monthlyRemakes.valueAsNumber)}回を想定しています。`,
       Number.isFinite(posts) ? `使う投稿枠は月${format.format(posts)}回です。` : '',
+      pricing && Number(monthlyStyles?.value) > 0 ? `スタイル登録は月${format.format(Number(monthlyStyles.value))}回、うち${format.format(pricing.styleTickets)}回分の追加チケットを見込んでいます。` : '',
       `1件の作業時間は現在${format.format(minutesBefore.valueAsNumber)}分で、ツール利用後は${format.format(minutesAfter.valueAsNumber)}分を想定しています。`,
     ].filter(Boolean).join('\n');
     calculatorMemo.hidden = false;
@@ -173,6 +189,10 @@
       return;
     }
     const pricing = selectedPlan ? planCost(selectedPlan) : null;
+    if (pricing && !Number.isSafeInteger(pricing.fee)) {
+      output.textContent = '入力した本数と回数を確認してください。';
+      return;
+    }
     const options = pricing ? eligiblePlans() : [];
     if (pricing) showPlanAlternative(pricing, options);
 
@@ -217,9 +237,7 @@
     }
     if (calculatorTrial) {
       if (pricing) {
-        const { tickets, fee } = pricing;
-        const ticketNote = tickets ? `（追加チケット${format.format(tickets)}本込み）` : '';
-        calculatorTrialPlan.textContent = `今回の試算は${selectedPlan.planName}プランのWeb月払い、税込${format.format(fee)}円／月${ticketNote}です。`;
+        calculatorTrialPlan.textContent = `今回の試算は${selectedPlan.planName}プランのWeb月払い、税込${format.format(pricing.fee)}円／月${addOnNote(pricing)}です。`;
         showPlanBilling(pricing, options);
       } else {
         calculatorTrialPlan.textContent = '今回の試算には手入力した料金を使っています。';
@@ -288,26 +306,26 @@
 
     const creations = monthlyCreations.valueAsNumber;
     const remakes = monthlyRemakes.valueAsNumber;
+    const styles = Number(monthlyStyles?.value ?? 0);
     planStatus.textContent = '';
-    if (!Number.isSafeInteger(creations) || creations < 1 || !Number.isSafeInteger(remakes) || remakes < 0) return;
+    if (!Number.isSafeInteger(creations) || creations < 1 || !Number.isSafeInteger(remakes) || remakes < 0 || !Number.isSafeInteger(styles) || styles < 0) return;
 
     const { planName } = selectedPlan;
-    const { tickets, fee } = planCost(selectedPlan);
+    const pricing = planCost(selectedPlan);
+    const { fee } = pricing;
     if (!Number.isSafeInteger(fee)) {
       toolFee.value = '';
       planStatus.textContent = '本数が大きすぎます。入力した数字を確認してください。';
       return;
     }
     toolFee.valueAsNumber = fee;
-    const charge = tickets > 0
-      ? `追加チケット${format.format(tickets)}本を含めて月${format.format(fee)}円`
-      : `月額${format.format(fee)}円`;
-    planStatus.textContent = postLimitNotice() || `${planName}プランの${charge}を入れました。`;
+    planStatus.textContent = postLimitNotice() || `${planName}プランの月額${format.format(fee)}円${addOnNote(pricing)}を入れました。`;
   }
 
   monthlyCreations.addEventListener('input', updatePlanFee);
   monthlyRemakes.addEventListener('input', updatePlanFee);
   monthlyPosts.addEventListener('input', updatePlanFee);
+  monthlyStyles?.addEventListener('input', updatePlanFee);
   planButtons.forEach(button => {
     button.addEventListener('click', () => {
       selectedPlan = button.dataset;
