@@ -43,7 +43,9 @@
     .holiday-fields label, .holiday-draft label { display: grid; gap: 4px; min-width: 0; font-size: 13px; font-weight: 700; }
     .holiday-fields input, .holiday-fields select, .holiday-draft textarea, .holiday-guide input[readonly] { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #839d8c; border-radius: 8px; padding: 6px 9px; color: var(--ink); background: #fcfdfb; font: inherit; font-size: 16px; font-weight: 500; }
     .holiday-guide :is(input, select, textarea):focus-visible { outline: 2px solid var(--holiday-accent); outline-offset: 2px; }
-    .holiday-optional, .holiday-guide [data-katteni-browser-entry] { padding: 0 10px; background: #f4f7f2; border: 1px solid #d8e6dc; border-radius: 9px; }
+    .holiday-optional, .holiday-reopen-hours, .holiday-guide [data-katteni-browser-entry] { padding: 0 10px; background: #f4f7f2; border: 1px solid #d8e6dc; border-radius: 9px; }
+    .holiday-reopen-hours { margin-top: 8px; }
+    .holiday-reopen-hours .holiday-pair { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); padding-block: 0 10px; }
     .holiday-guide summary { display: grid; grid-template-columns: minmax(0, 1fr) 9px; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 700; color: #254e3c; }
     .holiday-guide summary::-webkit-details-marker { display: none; }
     .holiday-guide summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
@@ -118,6 +120,13 @@
                 <label>営業再開日<input id="holiday-reopen-day" type="date" min="2000-01-01" max="2099-12-31" required></label>
                 <label>開店時刻<input id="holiday-reopen-time" type="time" required></label>
               </div>
+              <details class="holiday-reopen-hours">
+                <summary>再開日の閉店時刻を入れる（任意）</summary>
+                <div class="holiday-pair">
+                  <label>閉店時刻<input id="holiday-reopen-close-time" type="time"></label>
+                  <label>閉店する日<select id="holiday-reopen-close-day"><option value="same">営業再開日</option><option value="next">翌日</option></select></label>
+                </div>
+              </details>
             </fieldset>
           </div>
           <details class="holiday-optional">
@@ -278,6 +287,8 @@
       const closeTime = value('close-time');
       const lastOrder = value('last-order');
       const reopenTime = value('reopen-time');
+      const reopenCloseTime = value('reopen-close-time');
+      const reopenOvernight = value('reopen-close-day') === 'next';
       const overnight = value('close-day') === 'next';
       const orderNextDay = value('order-day') === 'next';
       const closingDay = lastDay + (overnight ? day : 0);
@@ -299,6 +310,14 @@
         showError('reopen-time', '閉店と営業再開が同じ日の場合は、閉店より後の時刻を選んでください。');
         return;
       }
+      if (reopenOvernight && !reopenCloseTime) {
+        showError('reopen-close-time', '翌日に閉店する場合は、閉店時刻を入力してください。');
+        return;
+      }
+      if (reopenCloseTime && !reopenOvernight && reopenCloseTime <= reopenTime) {
+        showError('reopen-close-time', '閉店時刻は開店より後にしてください。日付をまたぐ場合は閉店する日を「翌日」に設定します。');
+        return;
+      }
       if (lastOrder && ((!overnight && orderNextDay) || (overnight === orderNextDay && lastOrder > closeTime))) {
         showError('last-order', 'ラストオーダーを閉店時刻までに設定し、日付も確認してください。');
         return;
@@ -312,11 +331,15 @@
       const closingNotice = overnight
         ? `年内の最終営業日は${dateFormat.format(lastDay)}です。${openTime ? `開店は同日の${openTime}、` : ''}閉店は翌日${dateFormat.format(closingDay)}の${closeTime}です${orderNote}。`
         : `年内は${dateFormat.format(lastDay)}の${openTime ? `${openTime}から` : ''}${closeTime}まで営業します${orderNote}。`;
+      const reopenCloseNotice = reopenOvernight
+        ? `閉店は翌日${dateFormat.format(reopenDay + day)}の${reopenCloseTime}です。`
+        : `当日は${reopenCloseTime}まで営業します。`;
       message.value = [
         `いつも${shop}をご利用いただき、ありがとうございます。`,
         closingNotice,
         closureText(lastDay, reopenDay, overnight),
         `${dateFormat.format(reopenDay)}の${reopenTime}から営業を再開します。`,
+        reopenCloseTime && reopenCloseNotice,
         contact && `ご予約・お問い合わせは${contact}へ。`,
         '皆さまのご来店をお待ちしております。',
       ].filter(Boolean).join('\n');
