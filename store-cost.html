@@ -92,6 +92,7 @@
       </div>
       <nav class="cost-topic-links" aria-label="見直す費用">
         <a href="#sort">毎月の固定費</a>
+        <a href="#electricity-bill">電気代の明細</a>
         <a href="#reservation-migration">予約窓口の切替</a>
         <a href="#payment-cost">決済手数料</a>
         <a href="#payment-settlement">売上の入金日</a>
@@ -106,7 +107,7 @@
       <p>毎月決まって出る料金と、利用量や売上で変わる料金を分けます。電気代なら基本料金と使用量で変わる分です。契約更新月と解約・切替費用も書き添えます。</p>
       <dl>
         <dt>食材費・人件費・家賃</dt><dd>同じ月の売上と各費用を入れて、売上に占める割合を確認できます。 <a href="https://novacore-lab.github.io/restaurant-diagnosis/?from=store-cost">店舗の無料経営診断を使う</a></dd>
-        <dt>電気・ガス</dt><dd>基本料金、使用量、単価を確認します。営業時間や季節が近い月を比べます。</dd>
+        <dt>電気・ガス</dt><dd>基本料金、使用量、単価を確認します。営業時間や季節が近い月を比べます。 <a href="#electricity-bill">電気代の明細の比べ方を見る</a></dd>
         <dt>電話・インターネット</dt><dd>回線ごとの月額、端末の残債、使っているオプションを分けます。</dd>
         <dt>予約・注文・決済</dt><dd>月額と1件ごとの手数料に、電話対応やレジ締めの時間を加えて考えます。 <a href="#reservation-migration">予約窓口の切替を確認する</a> · <a href="#payment-cost">店舗の決済費を試算する</a> · <a href="#payment-settlement">入金が仕入れの支払いに間に合うか確認</a> · <a href="#order-cost">注文受付にかかる費用を比べる</a></dd>
         <dt>求人・採用</dt><dd>掲載料に加え、応募対応や面接の時間を確認します。 <a href="recruit-cost.html">求人費の比べ方</a></dd>
@@ -136,6 +137,28 @@
         <dt>仕入れ・消耗品</dt><dd>単価と廃棄の量を分けます。購入量や仕入れ先を変える場合は、品質や欠品時の対応を確認します。</dd>
       </dl>
       <p><a href="https://www.jfc.go.jp/n/finance/keiei/support-plus/detail/materials.html?id=446">固定費と変動費についての参考資料（日本政策金融公庫）</a></p>
+    </section>
+    <section aria-labelledby="electricity-bill">
+      <h2 id="electricity-bill" tabindex="-1">電気代が上がった月の明細を比べる</h2>
+      <p>同じ店舗の明細を2枚並べ、使用量と料金の内訳を順番に見ます。季節の影響が大きいときは、前年の同じ時期の明細も用意します。</p>
+      <dl>
+        <dt>最初に、ご使用期間と使用量（kWh）</dt>
+        <dd>請求額を比べる前に、明細に記載された日数を確かめます。期間の長さが違う場合は、使用量を日数で割って1日あたりで比べます。</dd>
+        <dt>次に、契約と電力量料金</dt>
+        <dd>プラン名、契約容量・契約電力、基本料金を見ます。電力量料金に段階別や時間帯別の単価がある場合は、使用量と単価を対応させます。</dd>
+        <dt>最後に、調整額・賦課金・値引き</dt>
+        <dd>燃料費調整額や市場価格に応じた調整、再エネ賦課金、値引きが表示されていれば、加算か差し引きかを確認します。契約によって、調整額が電力量料金に含まれることがあります。</dd>
+      </dl>
+      <div class="store-example">
+        <h3>使用量は増えたが、1日あたりでは同じ例</h3>
+        <p>1,200 kWhを30日で使った月も、1,320 kWhを33日で使った月も、1日あたりは<strong>40 kWh</strong>です。請求額の差を見るときは、日数とあわせて単価や調整額を確かめます。</p>
+      </div>
+      <p><a href="https://www.tepco.co.jp/ep/corporate/adjust2/index-j.html">法人向け電気料金・調整額の例（東京電力エナジーパートナー）</a></p>
+      <p id="electricity-consult-help">比べたい月と明細の使用量を、分かる範囲でLINEの下書きに書き足してから送信できます。</p>
+      <div class="store-line-actions">
+        <a class="button" id="line-electricity-consult" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E9%9B%BB%E6%B0%97%E4%BB%A3%E3%81%AE%E6%98%8E%E7%B4%B0%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%AF%94%E3%81%B9%E3%81%9F%E3%81%84%E6%9C%88%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%98%8E%E7%B4%B0%E3%81%AE%E4%BD%BF%E7%94%A8%E9%87%8F%EF%BC%88kWh%E3%83%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E7%82%B9%EF%BC%9A" aria-describedby="electricity-consult-help">LINEで電気代の見直しを相談する</a>
+        <a data-store-line-qr="store-general" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
+      </div>
     </section>
     <section aria-labelledby="total">
       <h2 id="total">1年の総額で、切替費用まで比べる</h2>
