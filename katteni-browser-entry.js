@@ -10,7 +10,11 @@
       status.textContent = `${instructions.label}をコピーしています。欄から手動でもコピーできます。`;
       try {
         await navigator.clipboard.writeText(field.value);
-        if (instructions.event) document.dispatchEvent(new Event(instructions.event));
+        if (instructions.event) {
+          document.dispatchEvent(new CustomEvent(instructions.event, {
+            detail: { linkId: guide.dataset.katteniBrowserEntry },
+          }));
+        }
         status.textContent = `${instructions.label}をコピーしました。${instructions.paste}`;
       } catch {
         field.focus();

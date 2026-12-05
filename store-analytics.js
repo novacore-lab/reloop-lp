@@ -309,9 +309,10 @@
     ['data-track-sns-estimate', 'store-sns-estimate-ready', 'store_sns_estimate_complete'],
   ]) {
     if (!settings.hasAttribute(attribute)) continue;
-    document.addEventListener(signal, () => {
+    document.addEventListener(signal, event => {
       if (!allowed || recordedActions.has(eventName)) return;
-      recordAction(eventName);
+      const linkId = event.detail?.linkId;
+      recordAction(eventName, signal === 'katteni-trial-link-copied' && trialPlacements.has(linkId) ? { link_id: linkId } : {});
       recordedActions.add(eventName);
     });
   }
