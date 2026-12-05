@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=20261205-manual-trial-link">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
+  <script defer src="electricity-bill.js?v=20261205-daily-use"></script>
   <script defer src="payment-cost.js?v=20261205-payment-memo"></script>
   <script defer src="order-cost.js?v=20261205-order-fee"></script>
   <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
@@ -72,6 +73,12 @@
     .store-consult-memo textarea { width: 100%; padding: .6rem; border: 1px solid var(--muted); border-radius: .4rem; font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
     .store-guide .store-consult-memo .button { min-height: 44px; margin-block: .55rem .75rem; }
     .store-consult-status:not(:empty) { margin-block: 0 1rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--mint); }
+    .electricity-usage .cost-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+    .electricity-usage fieldset { min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; }
+    .electricity-usage legend { padding-inline: .25rem; font-weight: 700; }
+    .electricity-usage label + label { margin-block-start: .55rem; }
+    .store-guide .electricity-usage .button { min-height: 44px; margin-block-start: 0; }
+    #electricity-usage-status:not(:empty) { margin-block-start: .65rem; font-weight: 700; overflow-wrap: anywhere; }
     #payment-result, #payment-settlement-result { white-space: pre-line; }
     .reservation-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: .8rem 1rem; }
     .reservation-option { min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
@@ -141,6 +148,33 @@
     <section aria-labelledby="electricity-bill">
       <h2 id="electricity-bill" tabindex="-1">電気代が上がった月の明細を比べる</h2>
       <p>同じ店舗の明細を2枚並べ、使用量と料金の内訳を順番に見ます。季節の影響が大きいときは、前年の同じ時期の明細も用意します。</p>
+      <form id="electricity-usage" class="electricity-usage" aria-labelledby="electricity-usage-title" hidden>
+        <h3 id="electricity-usage-title">2枚の明細で1日あたりの使用量を比べる</h3>
+        <div class="cost-fields">
+          <fieldset>
+            <legend>比較する前の明細</legend>
+            <label>使用期間（日）<input name="beforeDays" type="number" min="1" step="1" inputmode="numeric" required></label>
+            <label>使用量（kWh）<input name="beforeUsage" type="number" min="0" step="any" inputmode="decimal" required></label>
+          </fieldset>
+          <fieldset>
+            <legend>今回の明細</legend>
+            <label>使用期間（日）<input name="currentDays" type="number" min="1" step="1" inputmode="numeric" required></label>
+            <label>使用量（kWh）<input name="currentUsage" type="number" min="0" step="any" inputmode="decimal" required></label>
+          </fieldset>
+        </div>
+        <button class="button" type="submit">1日あたりの使用量を比べる</button>
+        <p id="electricity-usage-status" role="status"></p>
+      </form>
+      <div class="cost-result" id="electricity-usage-result" hidden>
+        <p id="electricity-usage-next"></p>
+      </div>
+      <details class="store-consult-memo" id="electricity-consult-memo" hidden>
+        <summary>電気代の相談用メモを見る</summary>
+        <label for="electricity-consult-text">1日あたりの使用量と、次に確認する項目</label>
+        <textarea id="electricity-consult-text" rows="5" readonly></textarea>
+        <button class="button outline" type="button" id="electricity-consult-copy">相談用メモをコピーする</button>
+        <p class="store-consult-status" id="electricity-consult-status" role="status"></p>
+      </details>
       <dl>
         <dt>最初に、ご使用期間と使用量（kWh）</dt>
         <dd>請求額を比べる前に、明細に記載された日数を確かめます。期間の長さが違う場合は、使用量を日数で割って1日あたりで比べます。</dd>
@@ -154,7 +188,7 @@
         <p>1,200 kWhを30日で使った月も、1,320 kWhを33日で使った月も、1日あたりは<strong>40 kWh</strong>です。請求額の差を見るときは、日数とあわせて単価や調整額を確かめます。</p>
       </div>
       <p><a href="https://www.tepco.co.jp/ep/corporate/adjust2/index-j.html">法人向け電気料金・調整額の例（東京電力エナジーパートナー）</a></p>
-      <p id="electricity-consult-help">比べたい月と明細の使用量を、分かる範囲でLINEの下書きに書き足してから送信できます。</p>
+      <p id="electricity-consult-help">試算した方は相談用メモをLINEの下書きに貼り付けられます。比べたい月や相談したい点を書き足して送信してください。</p>
       <div class="store-line-actions">
         <a class="button" id="line-electricity-consult" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E9%9B%BB%E6%B0%97%E4%BB%A3%E3%81%AE%E6%98%8E%E7%B4%B0%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%AF%94%E3%81%B9%E3%81%9F%E3%81%84%E6%9C%88%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%98%8E%E7%B4%B0%E3%81%AE%E4%BD%BF%E7%94%A8%E9%87%8F%EF%BC%88kWh%E3%83%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E7%82%B9%EF%BC%9A" aria-describedby="electricity-consult-help">LINEで電気代の見直しを相談する</a>
         <a data-store-line-qr="store-general" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
