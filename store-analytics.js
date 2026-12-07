@@ -263,7 +263,12 @@
   }
   for (const link of document.querySelectorAll(`a[data-store-line-qr][href="${costLineQrUrl}"]`)) {
     link.addEventListener('click', () => {
-      if (allowed) recordAction('store_line_qr_open', { link_id: link.dataset.storeLineQr });
+      if (!allowed) return;
+      recordAction('store_line_qr_open', { link_id: link.dataset.storeLineQr });
+      if (link.id === 'line-electricity-account') {
+        recordAction('store_cost_line_open');
+        recordAction('store_electricity_line_open');
+      }
     });
   }
   for (const [attribute, eventName] of [
