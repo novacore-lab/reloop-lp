@@ -189,6 +189,7 @@
           <p class="electricity-usage-note">日数の差は、前の明細と同じペースで使った場合を基準に換算します。小数第2位まで表示します。</p>
         </div>
         <p id="electricity-usage-next"></p>
+        <p><a href="#electricity-quote">今の契約と見積もりを比べる準備へ</a></p>
       </div>
       <details class="store-consult-memo" id="electricity-consult-memo" hidden>
         <summary>電気代の相談用メモを見る</summary>
@@ -210,9 +211,15 @@
         <p>1,200 kWhを30日で使った月も、1,320 kWhを33日で使った月も、1日あたりは<strong>40 kWh</strong>です。同じペースで3日長く使うと、合計は120 kWh増えます。請求額の差を見るときは、日数とあわせて単価や調整額を確かめます。</p>
       </div>
       <p>東京電力エナジーパートナーの調整額の例。<a href="https://www.tepco.co.jp/ep/private/fuelcost2/index-j.html">低圧の燃料費調整</a> · <a href="https://www.tepco.co.jp/ep/corporate/adjust2/index-j.html">高圧・特別高圧の燃料費・市場価格調整</a></p>
-      <p id="electricity-consult-help">試算した方は相談用メモをLINEの下書きに貼り付けられます。比べたい月や相談したい点を書き足して送信してください。</p>
+      <h3 id="electricity-quote" tabindex="-1">今の契約と見積もりを比べる</h3>
+      <ol>
+        <li><strong>店舗の市区町村と契約を確認する。</strong> 明細からプラン名と契約容量・契約電力を控えます。照明と厨房機器などで契約が分かれている場合は、見直したい契約を選びます。</li>
+        <li><strong>同じ使用量で年間の総額を比べる。</strong> 月ごとの使用量が分かれば、直近12か月分を使います。基本料金、調整費や賦課金、値引きが見積もりに含まれるかを確認し、税込総額をそろえます。</li>
+        <li><strong>切り替えにかかる費用も確かめる。</strong> 今の契約の解約費用と、新しい契約の開始費用・最低契約期間を確認します。</li>
+      </ol>
+      <p id="electricity-consult-help">LINEでは市区町村、プラン名、気になる点を分かる範囲でお知らせください。試算した方は相談用メモも貼り付けられます。初回は明細の画像やお客さま番号を送らずに相談できます。</p>
       <div class="store-line-actions">
-        <a class="button" id="line-electricity-consult" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E9%9B%BB%E6%B0%97%E4%BB%A3%E3%81%AE%E6%98%8E%E7%B4%B0%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E6%AF%94%E3%81%B9%E3%81%9F%E3%81%84%E6%9C%88%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%98%8E%E7%B4%B0%E3%81%AE%E4%BD%BF%E7%94%A8%E9%87%8F%EF%BC%88kWh%E3%83%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E7%82%B9%EF%BC%9A" aria-describedby="electricity-consult-help">LINEで電気代の見直しを相談する</a>
+        <a class="button" id="line-electricity-consult" data-store-cost-line href="https://line.me/R/oaMessage/%40701coecn/?%E3%81%8A%E5%BA%97%E3%81%AE%E9%9B%BB%E6%B0%97%E4%BB%A3%E3%81%AE%E6%98%8E%E7%B4%B0%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E8%A6%8B%E7%9B%B4%E3%81%97%E3%82%92%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%E5%BA%97%E8%88%97%E3%81%AE%E5%B8%82%E5%8C%BA%E7%94%BA%E6%9D%91%EF%BC%9A%0A%E7%8F%BE%E5%9C%A8%E3%81%AE%E3%83%97%E3%83%A9%E3%83%B3%E5%90%8D%E3%83%BB%E5%A5%91%E7%B4%84%E5%AE%B9%E9%87%8F%E3%81%BE%E3%81%9F%E3%81%AF%E5%A5%91%E7%B4%84%E9%9B%BB%E5%8A%9B%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%AF%94%E3%81%B9%E3%81%9F%E3%81%84%E6%9C%88%E3%83%BB%E4%BD%BF%E7%94%A8%E9%87%8F%EF%BC%88kWh%E3%80%81%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%EF%BC%89%EF%BC%9A%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%82%8B%E7%82%B9%EF%BC%9A" aria-describedby="electricity-consult-help">LINEで電気代の見直しを相談する</a>
         <a data-store-line-qr="store-general" href="https://line.me/R/ti/p/%40701coecn">PCで公式LINEのQRコードを表示</a>
       </div>
     </section>
