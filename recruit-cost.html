@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="style.css?v=20261202-sns-video">
   <script defer src="store-consult-memo.js?v=20261205-payment-memo"></script>
   <script defer src="recruit-cost.js?v=20261205-recruit-memo-tax"></script>
-  <script defer src="store-analytics.js?v=20261205-consent-handoff"></script>
+  <script defer src="store-analytics.js?v=20261207-store-line-account"></script>
   <style>
     .recruit-wrap { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
     .recruit-header { background: var(--mint); padding-block: clamp(28px, 5vw, 52px); }
@@ -47,8 +47,7 @@
     .recruit-memo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
     .recruit-memo-actions > * { display: inline-flex; align-items: center; min-height: 44px; }
     #recruit-consult-status:empty { display: none; }
-    .recruit-contact .button { margin-top: 12px; }
-    .recruit-contact .consultation-qr { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; }
+    .recruit-contact .recruit-memo-actions { margin-top: 12px; }
     #store-analytics { margin-top: 24px; font-size: .875rem; }
     #store-analytics button { margin: 8px 8px 0 0; padding: 6px 10px; }
   </style>
@@ -59,7 +58,7 @@
       <a href="./">UP TENPOの店舗支援</a>
       <h1>飲食店の求人費を見直す</h1>
       <p>次の求人を出す前に、前回の費用と、面接につながった件数を並べてみましょう。掲載料だけでは見えにくい応募対応の手間も確認します。</p>
-      <p><a href="#examples">掲載費と作業時間を試算する</a> · <a href="#consult">求人費の見直しをLINEで相談する</a></p>
+      <p><a href="#examples">掲載費と作業時間を試算する</a> · <a href="#retention">入社後30日の振り返り</a> · <a href="#consult">LINEで相談する</a></p>
     </div>
   </header>
   <main class="recruit-guide recruit-wrap">
@@ -130,11 +129,23 @@
       <p id="recruit-consult-status" role="status"></p>
       <p>掲載期間と募集職種が近い回で、費用と応募・面接の人数を比べてください。日程調整中の応募は、面接を実施した後に集計へ加えます。</p>
     </section>
+    <section aria-labelledby="retention">
+      <h2 id="retention" tabindex="-1">同じ欠員で募集を繰り返すなら、入社後30日を振り返る</h2>
+      <p>店舗・職種ごとに直近の採用を振り返ります。入社後30日が経った人について、30日目に在籍していた人数を数えてください。</p>
+      <ul>
+        <li><strong>初出勤まで。</strong> シフト、集合場所、持ち物の案内は間に合ったか。</li>
+        <li><strong>最初の1週間。</strong> 教える担当者と、最初に覚える業務が決まっていたか。</li>
+        <li><strong>1か月まで。</strong> 募集時に伝えた曜日・時間帯と実際のシフトに差がなかったか。困りごとを聞く機会があったか。</li>
+      </ul>
+      <p>初日や1週間目に同じつまずきがあれば、次の募集の前にその案内や教え方を見直します。外部の育成・定着支援を比較する場合は、ヒアリングの対象人数、店側の作業、支援期間と費用を確認します。<a href="#consult">求人費や入社後の状況を相談する</a></p>
+    </section>
     <aside class="katteni-offer recruit-contact" id="consult" aria-labelledby="recruit-contact-title">
-      <h2 id="recruit-contact-title">求人費の見直しをLINEで相談</h2>
-      <p>「求人費の比較ページを見ました」という相談文が入ります。分かる範囲で店舗数と募集したい職種を書き足し、確認してから送信してください。</p>
-      <a class="button" id="recruit-line-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%82%E4%BA%BA%E8%B2%BB%E3%81%AE%E6%AF%94%E8%BC%83%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E5%8B%9F%E9%9B%86%E3%81%97%E3%81%9F%E3%81%84%E8%81%B7%E7%A8%AE%E3%81%A8%E6%8E%B2%E8%BC%89%E8%B2%BB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LINEで求人費を相談する</a>
-      <p><a class="consultation-qr" id="recruit-line-qr" data-store-line-qr="recruit-cost" href="https://line.me/R/ti/p/%40701coecn" target="_blank" rel="noopener noreferrer">PCで公式LINEのQRコードを表示（別タブ）</a></p>
+      <h2 id="recruit-contact-title">求人費や入社後の受け入れをLINEで相談</h2>
+      <p>店舗数、募集職種、相談したい点を分かる範囲でお知らせください。PCでは公式LINEの画面に表示されるQRコードをスマホで読み取れます。</p>
+      <div class="recruit-memo-actions">
+        <a class="button" id="recruit-line-qr" data-store-line-qr="recruit-cost" data-store-line-consult="recruit-line-consult" href="https://line.me/R/ti/p/%40701coecn">公式LINEのアカウントを開く</a>
+        <a class="button outline" id="recruit-line-consult" href="https://line.me/R/oaMessage/%40701coecn/?%E6%B1%82%E4%BA%BA%E8%B2%BB%E3%81%AE%E6%AF%94%E8%BC%83%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%E5%BA%97%E8%88%97%E6%95%B0%EF%BC%9A%0A%E5%8B%9F%E9%9B%86%E8%81%B7%E7%A8%AE%EF%BC%9A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E7%82%B9%EF%BC%88%E6%B1%82%E4%BA%BA%E8%B2%BB%E3%83%BB%E5%85%A5%E7%A4%BE%E5%BE%8C%E3%81%AE%E5%8F%97%E3%81%91%E5%85%A5%E3%82%8C%E3%81%AA%E3%81%A9%EF%BC%89%EF%BC%9A">スマホのLINEで相談文を開く</a>
+      </div>
     </aside>
     <section id="store-analytics" data-track-recruit-estimate hidden aria-label="アクセス計測の設定">
       <p>計測を許可すると、閲覧、試算ができた回数、LINE相談リンクと公式LINEのQRコードを開いた回数をGoogle アナリティクスで集計します。試算の入力値はブラウザ内で処理します。</p>
