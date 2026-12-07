@@ -265,6 +265,9 @@
     link.addEventListener('click', () => {
       if (!allowed) return;
       recordAction('store_line_qr_open', { link_id: link.dataset.storeLineQr });
+      if (link.hasAttribute('data-store-line-consult')) {
+        recordAction(lineEvents.get(link.dataset.storeLineConsult) ?? 'store_cost_line_open');
+      }
       if (link.id === 'line-electricity-account') {
         recordAction('store_cost_line_open');
         recordAction('store_electricity_line_open');
